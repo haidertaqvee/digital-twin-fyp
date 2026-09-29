@@ -22,3 +22,7 @@ envs/
 satnerf/
 sat-bundleadjust/
 results/predict_pretrained-smoke.log
+
+# Microsoft Office temporary lock files
+~$*
+*.tmp

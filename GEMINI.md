@@ -8,6 +8,7 @@
   - Mashaf Majeed Janjua (Reg. No. 230601017)
 - **Supervisor:** Dr. Munawar Ali Shah
 - **Institution:** Institute of Space Technology (IST), Islamabad
+- **Academic Window:** 8 Months (Fall 2026 – Spring 2027 / Two Semesters) · **Version:** 3.0
 - **Core Pipeline (Version 3.0):**
   1. Satellite building footprint extraction & SAM 2 boundary refinement (`src/data_prep/`, `src/models/`)
   2. 3D digital twin reconstruction with DEM terrain, GBA height priors, and USGS 3DEP LiDAR validation (`src/geometry/`)

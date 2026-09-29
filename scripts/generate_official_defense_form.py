@@ -9,7 +9,7 @@ Version 3.0 Architecture:
 - Title: Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery
 - Core Research: 3D Geospatial Digital Twin Reconstruction from Satellite Data (SpaceNet 2 + GBA + USGS 3DEP LiDAR)
 - Downstream Application: Multi-Agent UAV Flight Simulation & Autonomous Navigation (MAPPO)
-- Strict 6-Month Timeline (Months 1 to 6)
+- 8-Month Timeline (Months 1 to 8 / Fall 2026 – Spring 2027)
 - Defensible, grounded data sources: SpaceNet 2 footprints, GlobalBuildingAtlas heights, USGS 3DEP LiDAR validation, AWS DEM terrain
 - Realistic hardware constraints: NVIDIA GTX 1660 Super (6 GB VRAM)
 - Standard, relative evaluation metrics (IoU, Height MAE/RMSE vs 3DEP, Mesh Validity, FPS, Collision Rate)
@@ -244,7 +244,7 @@ def build_proposal_document(output_docx_path):
     proj_meta_data = [
         ("A. Project Title:", True, proj_title_v3, True),
         ("B. Project Start Date:", True, "September 01, 2026  (Fall Semester 2026)", False),
-        ("C. Project Finish Date:", True, "February 28, 2027  (6-Month Timeline)", False)
+        ("C. Project Finish Date:", True, "April 30, 2027  (8-Month Timeline / Two Semesters)", False)
     ]
     
     for r_idx, (lbl, l_bold, val, v_bold) in enumerate(proj_meta_data):
@@ -459,32 +459,36 @@ def build_proposal_document(output_docx_path):
         rd.font.size = Pt(9.5)
 
     p_g_lbl = doc.add_paragraph()
-    p_g_lbl.paragraph_format.space_before = Pt(8)
-    p_g_lbl.paragraph_format.space_after = Pt(3)
-    r_g_lbl = p_g_lbl.add_run("G. Key Milestones of the Project with Dates (6-Month Schedule):")
+    p_g_lbl.paragraph_format.space_before = Pt(6)
+    p_g_lbl.paragraph_format.space_after = Pt(2)
+    r_g_lbl = p_g_lbl.add_run("G. Key Milestones of the Project with Dates (8-Month Schedule):")
     r_g_lbl.font.bold = True
-    r_g_lbl.font.size = Pt(11)
+    r_g_lbl.font.size = Pt(10.5)
     
-    # Strict 6-Month Timeline Table
-    t_mile = doc.add_table(rows=7, cols=4)
+    # 8-Month Timeline Table (header + 8 months = 9 rows)
+    t_mile = doc.add_table(rows=9, cols=4)
     t_mile.alignment = WD_TABLE_ALIGNMENT.CENTER
     t_mile.autofit = False
     
-    m_widths = [Inches(0.6), Inches(1.5), Inches(2.3), Inches(2.7)]
+    m_widths = [Inches(0.55), Inches(1.45), Inches(2.3), Inches(2.8)]
     m_headers = [("S.No.", True), ("Elapsed Time & Dates", True), ("Milestone", True), ("Key Deliverables", True)]
     m_rows = [
-        [("1.", False), ("Month 1\n(Sep 2026)", False), ("Dataset Preparation & Building Extraction", True),
-         ("SpaceNet 2 Las Vegas data pipeline, preprocessing, and trained U-Net building footprint extraction baseline.", False)],
-        [("2.", False), ("Month 2\n(Oct 2026)", False), ("Polygon Regularization & Height Pipeline", True),
-         ("SAM 2 edge refinement, building vectorization, GBA height priors, and USGS 3DEP LiDAR validation.", False)],
-        [("3.", False), ("Month 3\n(Nov 2026)", False), ("3D Building & Terrain Reconstruction", True),
-         ("Automated Blender Python scripts, 3D building extrusion, DEM terrain integration, and clean mesh generation.", False)],
-        [("4.", False), ("Month 4\n(Dec 2026)", False), ("Obstacle Integration & Unreal Engine Setup", True),
-         ("Trees and tower obstacles added; Blender-to-Unreal Engine 5 asset export and collision mesh configuration.", False)],
-        [("5.", False), ("Month 5\n(Jan 2027)", False), ("Unreal Digital Twin & UAV Flight Simulator", True),
-         ("Completed 3D digital twin in Unreal Engine 5, 3D quadrotor kinematic model, and LiDAR range sensor emulation.", False)],
-        [("6.", False), ("Month 6\n(Feb 2027)", False), ("MAPPO Swarm Navigation & Thesis Defense", True),
-         ("Trained MAPPO swarm navigation policy, comparative benchmark against 3D A*, final thesis manuscript, and defense.", False)]
+        [("1.", False), ("Month 1\n(Sep 2026)", False), ("Dataset Preparation & Extraction Baseline", True),
+         ("SpaceNet 2 Las Vegas pipeline, preprocessing, and trained U-Net (ResNet-34) building footprint baseline.", False)],
+        [("2.", False), ("Month 2\n(Oct 2026)", False), ("Edge Refinement & Polygon Regularization", True),
+         ("SAM 2 boundary refinement, building vectorization, and Douglas-Peucker orthogonal simplification.", False)],
+        [("3.", False), ("Month 3\n(Nov 2026)", False), ("Elevation Fusion & LiDAR Validation", True),
+         ("GlobalBuildingAtlas height priors, solar shadow geometry, and USGS 3DEP LiDAR ground-truth validation.", False)],
+        [("4.", False), ("Month 4\n(Dec 2026)", False), ("3D Building & Terrain Reconstruction", True),
+         ("Automated Blender Python scripts, 3D building extrusion, DEM terrain integration, and manifold verification.", False)],
+        [("5.", False), ("Month 5\n(Jan 2027)", False), ("Obstacle Integration & Unreal Engine Setup", True),
+         ("Environmental obstacles (trees, towers) added; Blender-to-UE5 export and simplified collision hull setup.", False)],
+        [("6.", False), ("Month 6\n(Feb 2027)", False), ("Unreal Digital Twin & UAV Flight Simulator", True),
+         ("Completed 3D digital twin in Unreal Engine 5, 3D quadrotor kinematic model, and LiDAR rangefinder emulation.", False)],
+        [("7.", False), ("Month 7\n(Mar 2027)", False), ("MAPPO Swarm Navigation Training", True),
+         ("Trained MAPPO swarm policy (CTDE) for cooperative coverage, obstacle avoidance, and telemetry streaming.", False)],
+        [("8.", False), ("Month 8\n(Apr 2027)", False), ("Comparative Benchmarking & Thesis Defense", True),
+         ("Quantitative benchmark against 3D A*, 3D WebGL dashboard, final thesis report, and defense presentation.", False)]
     ]
     
     for c_idx, (text, bold) in enumerate(m_headers):
@@ -493,14 +497,14 @@ def build_proposal_document(output_docx_path):
         p = cell.paragraphs[0]
         p.text = text
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER if c_idx == 0 else WD_ALIGN_PARAGRAPH.LEFT
-        p.paragraph_format.space_before = Pt(2)
-        p.paragraph_format.space_after = Pt(2)
+        p.paragraph_format.space_before = Pt(1)
+        p.paragraph_format.space_after = Pt(1)
         run = p.runs[0]
         run.font.bold = True
-        run.font.size = Pt(9.5)
+        run.font.size = Pt(9)
         set_all_borders(cell, sz=6, color='333333')
         set_cell_shading(cell, 'E2E8F0')
-        set_cell_margins(cell, top=50, bottom=50, left=75, right=75)
+        set_cell_margins(cell, top=35, bottom=35, left=65, right=65)
         
     for r_idx, r_data in enumerate(m_rows):
         for c_idx, (text, bold) in enumerate(r_data):
@@ -509,23 +513,23 @@ def build_proposal_document(output_docx_path):
             p = cell.paragraphs[0]
             p.text = text
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if c_idx == 0 else WD_ALIGN_PARAGRAPH.LEFT
-            p.paragraph_format.space_before = Pt(2)
-            p.paragraph_format.space_after = Pt(2)
-            p.paragraph_format.line_spacing = 1.05
+            p.paragraph_format.space_before = Pt(1)
+            p.paragraph_format.space_after = Pt(1)
+            p.paragraph_format.line_spacing = 1.02
             run = p.runs[0]
             run.font.name = 'Times New Roman'
-            run.font.size = Pt(9)
+            run.font.size = Pt(8.5)
             run.font.bold = bold
             set_all_borders(cell, sz=5, color='475569')
-            set_cell_margins(cell, top=40, bottom=40, left=75, right=75)
+            set_cell_margins(cell, top=25, bottom=25, left=65, right=65)
             if r_idx % 2 == 1:
                 set_cell_shading(cell, 'F8FAFC')
 
     # Milestone Note on Scope Safeguard
     p_note = doc.add_paragraph()
-    p_note.paragraph_format.space_before = Pt(4)
+    p_note.paragraph_format.space_before = Pt(3)
     p_note.paragraph_format.space_after = Pt(0)
-    r_note = p_note.add_run("Scope Protection Rule: If the 3D environment is not fully operational by Month 4, the MADRL scope will be streamlined to focus on standard multi-UAV navigation benchmarks.")
+    r_note = p_note.add_run("Scope Protection Rule: If the 3D environment is not fully operational by Month 5, the MADRL scope will be streamlined to focus on standard multi-UAV navigation benchmarks.")
     r_note.font.size = Pt(8.5)
     r_note.font.italic = True
     r_note.font.color.rgb = RGBColor(100, 116, 139)

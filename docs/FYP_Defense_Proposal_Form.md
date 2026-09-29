@@ -38,7 +38,7 @@
 **September 01, 2026** (Fall Semester 2026)
 
 ### C. Project Finish Date
-**February 28, 2027** (6-Month Project Window)
+**April 30, 2027** (8-Month Project Window / Two Semesters)
 
 ---
 
@@ -80,18 +80,20 @@
 
 ---
 
-### G. Key Milestones of the Project with Dates (6-Month Schedule)
+### G. Key Milestones of the Project with Dates (8-Month Schedule)
 
 | S.No. | Elapsed Time & Dates | Milestone | Key Deliverables |
 | :---: | :--- | :--- | :--- |
-| **1.** | **Month 1**<br>*(Sep 2026)* | **Dataset Preparation & Building Extraction** | SpaceNet 2 Las Vegas data pipeline, preprocessing, and trained U-Net building footprint extraction baseline. |
-| **2.** | **Month 2**<br>*(Oct 2026)* | **Polygon Regularization & Height Pipeline** | SAM 2 edge refinement, building vectorization, GBA height priors, and USGS 3DEP LiDAR validation. |
-| **3.** | **Month 3**<br>*(Nov 2026)* | **3D Building & Terrain Reconstruction** | Automated Blender Python scripts, 3D building extrusion, DEM terrain integration, and clean mesh generation. |
-| **4.** | **Month 4**<br>*(Dec 2026)* | **Obstacle Integration & Unreal Engine Setup** | Trees and tower obstacles added; Blender-to-Unreal Engine 5 asset export and collision mesh configuration. |
-| **5.** | **Month 5**<br>*(Jan 2027)* | **Unreal Digital Twin & UAV Flight Simulator** | Completed 3D digital twin in Unreal Engine 5, 3D quadrotor kinematic model, and LiDAR range sensor emulation. |
-| **6.** | **Month 6**<br>*(Feb 2027)* | **MAPPO Swarm Navigation & Thesis Defense** | Trained MAPPO swarm navigation policy, comparative benchmark against 3D A*, final thesis manuscript, and defense. |
+| **1.** | **Month 1**<br>*(Sep 2026)* | **Dataset Preparation & Extraction Baseline** | SpaceNet 2 Las Vegas data pipeline, preprocessing, and trained U-Net (ResNet-34) building footprint baseline. |
+| **2.** | **Month 2**<br>*(Oct 2026)* | **Edge Refinement & Polygon Regularization** | SAM 2 boundary refinement, building vectorization, and Douglas-Peucker orthogonal simplification. |
+| **3.** | **Month 3**<br>*(Nov 2026)* | **Elevation Fusion & LiDAR Validation** | GlobalBuildingAtlas height priors, solar shadow geometry, and USGS 3DEP LiDAR ground-truth validation. |
+| **4.** | **Month 4**<br>*(Dec 2026)* | **3D Building & Terrain Reconstruction** | Automated Blender Python scripts, 3D building extrusion, DEM terrain integration, and manifold verification. |
+| **5.** | **Month 5**<br>*(Jan 2027)* | **Obstacle Integration & Unreal Engine Setup** | Environmental obstacles (trees, towers) added; Blender-to-UE5 export and simplified collision hull setup. |
+| **6.** | **Month 6**<br>*(Feb 2027)* | **Unreal Digital Twin & UAV Flight Simulator** | Completed 3D digital twin in Unreal Engine 5, 3D quadrotor kinematic model, and LiDAR rangefinder emulation. |
+| **7.** | **Month 7**<br>*(Mar 2027)* | **MAPPO Swarm Navigation Training** | Trained MAPPO swarm policy (CTDE) for cooperative coverage, obstacle avoidance, and telemetry streaming. |
+| **8.** | **Month 8**<br>*(Apr 2027)* | **Comparative Benchmarking & Thesis Defense** | Quantitative benchmark against 3D A*, 3D WebGL dashboard, final thesis report, and defense presentation. |
 
-> *Scope Protection Rule:* If the 3D environment is not fully operational by Month 4, the MADRL scope will be streamlined to focus on standard multi-UAV navigation benchmarks.
+> *Scope Protection Rule:* If the 3D environment is not fully operational by Month 5, the MADRL scope will be streamlined to focus on standard multi-UAV navigation benchmarks.
 
 ---
 

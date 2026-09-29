@@ -3,7 +3,7 @@
 **Department of Space Science, Institute of Space Technology (IST), Islamabad**  
 **Authors / Team:** Haider Taqveen (Reg. No. 230601020), Mashaf Majeed Janjua (Reg. No. 230601017)  
 **Supervisor:** Dr. Munawar Ali Shah  
-**Academic Window:** 6 Months (Fall 2026 – Spring 2027) · **Version:** 3.0
+**Academic Window:** 8 Months (Fall 2026 – Spring 2027 / Two Semesters) · **Version:** 3.0
 
 ---
 

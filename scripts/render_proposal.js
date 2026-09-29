@@ -602,7 +602,7 @@ a:hover {
     </tr>
     <tr>
       <td class="meta-lbl">Academic Year:</td>
-      <td class="meta-val">2026–2027 &nbsp;·&nbsp; Version 3.0 (Defensible 6-Month 3D Digital Twin Architecture)</td>
+      <td class="meta-val">2026–2027 &nbsp;·&nbsp; Version 3.0 (Defensible 8-Month 3D Digital Twin Architecture)</td>
     </tr>
     <tr>
       <td class="meta-lbl">Target Simulators:</td>

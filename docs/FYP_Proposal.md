@@ -3,7 +3,7 @@
 ### Final Year Project Proposal — BS Space Science
 **Department of Space Science, Institute of Space Technology (IST), Islamabad**  
 **Authors / Team:** Haider Taqveen (Reg. No. 230601020), Mashaf Majeed Janjua (Reg. No. 230601017) · **Supervisor:** Dr. Munawar Ali Shah  
-**Academic Year:** 2026–2027 · **Version:** 3.0 (Defensible 6-Month 3D Digital Twin Architecture)  
+**Academic Year:** 2026–2027 · **Version:** 3.0 (Defensible 8-Month 3D Digital Twin Architecture)  
 **Repository:** `E:\digital-twin-fyp` · **Target Simulators:** Blender 4.x / Unreal Engine 5.4  
 
 ---
@@ -43,7 +43,7 @@
    - 8.4 [MADRL Swarm Navigation & Mission Metrics](#84-madrl-swarm-navigation--mission-metrics)
 9. [Risk Assessment & Mitigation Matrix](#9-risk-assessment--mitigation-matrix)
 10. [Work Plan, Milestone Schedule & Gantt Alignment](#10-work-plan-milestone-schedule--gantt-alignment)
-    - 10.1 [Strict 6-Month Project Schedule & Contingency Safeguard](#101-strict-6-month-project-schedule--contingency-safeguard)
+    - 10.1 [Strict 8-Month Project Schedule & Contingency Safeguard](#101-strict-8-month-project-schedule--contingency-safeguard)
     - 10.2 [Division of Responsibilities & Team Work Breakdown](#102-division-of-responsibilities--team-work-breakdown)
 11. [Expected Academic Deliverables & Contributions](#11-expected-academic-deliverables--contributions)
     - 11.1 [Tangible Deliverables](#111-tangible-deliverables)
@@ -101,7 +101,7 @@ Existing research typically isolates one segment of the problem: computer vision
 
 ### 3.1 Aim
 
-To develop, validate, and demonstrate an automated engineering pipeline that reconstructs an accurate 3D geospatial digital twin from satellite imagery and elevation datasets, and demonstrates its simulation utility by training a cooperative multi-UAV swarm using Multi-Agent Deep Reinforcement Learning (MADRL) for collision-free low-altitude urban navigation within a strict 6-month timeline.
+To develop, validate, and demonstrate an automated engineering pipeline that reconstructs an accurate 3D geospatial digital twin from satellite imagery and elevation datasets, and demonstrates its simulation utility by training a cooperative multi-UAV swarm using Multi-Agent Deep Reinforcement Learning (MADRL) for collision-free low-altitude urban navigation within an 8-month academic timeline spanning two semesters.
 
 ### 3.2 Measurable Objectives (Mapped to Work Breakdown Structure)
 
@@ -131,7 +131,7 @@ $$\text{nDSM} = \text{DSM} - \text{DTM}$$
 
 However, standard optical satellite benchmark datasets—including SpaceNet 2 Las Vegas—consist of single-look, monocular nadir/off-nadir collections rather than synchronous stereo image pairs. Claiming stereo DSM height extraction from monocular imagery is scientifically unsupportable.
 
-To resolve this limitation rigorously within a 6-month academic timeframe, this thesis adopts a multimodal, defensible elevation framework:
+To resolve this limitation rigorously within an 8-month academic timeframe, this thesis adopts a multimodal, defensible elevation framework:
 
 1. **Bare-Earth Digital Terrain Model (DTM):** Topographic terrain elevation is sampled directly from the **AWS Open Data Terrarium Digital Elevation Model (DEM)**, which provides globally consistent bare-earth ground heights at 10 m to 30 m resolution;
 2. **GlobalBuildingAtlas (GBA) Height Priors:** The recently released **GlobalBuildingAtlas** (GBA; 2024) provides an unprecedented open dataset of over 2.75 billion building polygons with standardized height estimates and Level of Detail 1 (LoD1) 3D building models at global scale. GBA provides robust initial height priors across the study area;
@@ -158,7 +158,7 @@ To resolve this limitation rigorously within a 6-month academic timeframe, this 
 
 ### 4.3 Environmental Micro-Obstacle Representation (Trees and Towers)
 
-Low-altitude UAV swarm operations encounter environmental obstacles beyond building structures. To ensure flight realism without overcomplicating the 6-month project scope, obstacles are prioritized into three categories:
+Low-altitude UAV swarm operations encounter environmental obstacles beyond building structures. To ensure flight realism without overcomplicating the 8-month project scope, obstacles are prioritized into three categories:
 
 1. **Must-Have Core Obstacles (Buildings, Terrain, Trees):**
    - Buildings: Extruded solid 3D manifold structures anchored to ground elevation;
@@ -344,7 +344,7 @@ The overall project methodology follows a clean, 4-stage pipeline that places 3D
 ```
 
 1. **3D Quadrotor Kinematic Model:**
-   To ensure stability and rapid simulation iterations within the 6-month timeline, UAVs are modeled using 3D quadrotor kinematics:
+   To ensure stability and rapid simulation iterations within the 8-month timeline, UAVs are modeled using 3D quadrotor kinematics:
    $$\mathbf{\dot{p}}_i = \mathbf{v}_i$$
    $$\mathbf{\dot{v}}_i = \frac{1}{m} \mathbf{F}_i - \mathbf{g} - \mathbf{D} \mathbf{v}_i$$
    where $\mathbf{p}_i = [x_i, y_i, z_i]^T$ is the world position, $\mathbf{v}_i$ is the linear velocity, $\mathbf{F}_i$ is the commanded thrust vector, $\mathbf{g} = [0, 0, 9.81]^T$ is gravity, and $\mathbf{D} = \text{diag}(d_x, d_y, d_z)$ is the drag tensor. (Full 6-DOF dynamics are treated as an optional secondary extension if the environment pipeline finishes ahead of schedule).
@@ -446,52 +446,60 @@ Evaluated across 200 standardized simulation episodes:
 
 ## 10. Work Plan, Milestone Schedule & Gantt Alignment
 
-### 10.1 Strict 6-Month Project Schedule & Contingency Safeguard
+### 10.1 Strict 8-Month Project Schedule & Contingency Safeguard
 
-The project strictly follows a **6-month execution timeline** (September 01, 2026 to February 28, 2027) divided into six focused monthly milestones:
+The project strictly follows an **8-month execution timeline** (September 01, 2026 to April 30, 2027) spanning two continuous academic semesters, divided into eight focused monthly milestones:
 
 ```
 ====================================================================================================
-                        STRICT 6-MONTH FYP IMPLEMENTATION TIMELINE
+                        STRICT 8-MONTH FYP IMPLEMENTATION TIMELINE
 ====================================================================================================
 
-Month 1 (Sep 2026): Dataset Preparation & Building Extraction
+Month 1 (Sep 2026): Dataset Preparation & Extraction Baseline
   ├── Ingest SpaceNet 2 Las Vegas 0.3 m WorldView-3 imagery and GeoJSON labels
   ├── Implement preprocessing, tile splitting, and augmentations
   └── Fine-tune lightweight U-Net (ResNet-34) baseline on 6 GB VRAM GPU
 
-Month 2 (Oct 2026): Polygon Regularization & Height Pipeline
+Month 2 (Oct 2026): Edge Refinement & Polygon Regularization
   ├── Integrate SAM 2 boundary refinement for sharp roofline contours
   ├── Implement Douglas-Peucker orthogonalization into regularized GIS polygons
-  ├── Query GlobalBuildingAtlas (GBA) height priors and compute solar shadow lengths
+  └── Evaluate extraction precision (Target IoU ≥ 0.80, F1-Score ≥ 0.88)
+
+Month 3 (Nov 2026): Elevation Modeling & LiDAR Validation
+  ├── Query GlobalBuildingAtlas (GBA) height priors across the study corridor
+  ├── Calculate complementary solar shadow lengths from ephemeris metadata
   └── Ingest USGS 3DEP LiDAR point clouds for independent Las Vegas height validation
 
-Month 3 (Nov 2026): 3D Building & Terrain Reconstruction
+Month 4 (Dec 2026): 3D Building & Terrain Reconstruction
   ├── Ingest AWS Terrarium DEM bare-earth terrain surface
   ├── Develop automated Blender Python (bpy) scripts for building extrusion
   ├── Execute automated watertight manifold verification (closed solid geometry)
   └── Place environmental obstacles (trees via SAVI and communication towers)
 
-Month 4 (Dec 2026): Obstacle Integration & Unreal Engine Setup
+Month 5 (Jan 2027): Obstacle Integration & Unreal Engine Setup
   ├── Export reconstructed 3D assets (.OBJ/.FBX) from Blender to Unreal Engine 5.4
   ├── Configure simplified convex collision hulls and Nanite terrain rendering
   ├── Verify steady real-time simulation framerate (≥ 60 FPS)
   └── [SCOPE PROTECTION CHECKPOINT: Environment verified operational before MADRL expansion]
 
-Month 5 (Jan 2027): Unreal Digital Twin & UAV Flight Simulator
+Month 6 (Feb 2027): Unreal Digital Twin & Multi-UAV Flight Simulator
   ├── Implement 3D quadrotor kinematic motion model in Unreal Engine 5
   ├── Emulate multi-beam ray-cast LiDAR distance sensors (16–32 range rays)
   └── Implement ad-hoc inter-agent telemetry broadcast module
 
-Month 6 (Feb 2027): MAPPO Swarm Navigation & Thesis Defense
-  ├── Train MAPPO multi-agent policy for cooperative area coverage and obstacle avoidance
-  ├── Execute comparative benchmarking against standard 3D A* search
+Month 7 (Mar 2027): MAPPO Swarm Navigation Training
+  ├── Train MAPPO multi-agent policy (CTDE) for cooperative area coverage and obstacle avoidance
+  ├── Reward function optimization and collision avoidance buffer tuning
+  └── Execute comparative benchmarking against standard 3D A* search
+
+Month 8 (Apr 2027): Comparative Benchmarking, Dashboard & Defense
   ├── Compile experimental metrics (IoU, Height RMSE, FPS, Collision Rate, Path Length)
-  └── Finalize BS thesis manuscript and oral defense presentation
+  ├── Deploy interactive 3D WebGL mission control dashboard
+  └── Finalize BS thesis dissertation manuscript and oral defense presentation
 ====================================================================================================
 ```
 
-> **Scope Protection Rule:** *If the 3D digital twin environment is not fully operational by the end of Month 4, the MADRL scope will be streamlined to focus on standard multi-UAV navigation benchmarks, ensuring the thesis remains centered on its primary contribution: 3D geospatial reconstruction.*
+> **Scope Protection Rule:** *If the 3D digital twin environment is not fully operational by the end of Month 5, the MADRL scope will be streamlined to focus on standard multi-UAV navigation benchmarks, ensuring the thesis remains centered on its primary contribution: 3D geospatial reconstruction.*
 
 ### 10.2 Division of Responsibilities & Team Work Breakdown
 
