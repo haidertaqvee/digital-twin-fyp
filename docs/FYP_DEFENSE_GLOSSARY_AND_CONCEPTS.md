@@ -1,6 +1,6 @@
 # FYP Defense Synopsis: Technical Glossary & Plain-English Defense Guide
 
-**Project Title:** Multi-Agent Deep Reinforcement Learning for UAV Swarm Navigation in a Geospatial Digital Twin  
+**Project Title:** Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery  
 **Students:** Haider Taqveen (230601020) & Mashaf Majeed Janjua (230601017)  
 **Supervisor:** Dr. Munawar Ali Shah  
 **Department:** Department of Space Science, Institute of Space Technology (IST), Islamabad  
@@ -81,22 +81,34 @@ This document translates every advanced term used in your **FYP Defense Proposal
 
 ---
 
-### 2.5 DEM (Digital Elevation Model) & nDSM (Normalized Digital Surface Model)
-* **Plain English:**
-  * **DEM:** A 3D map of the bare ground terrain (hills, valleys, mountains) with all buildings and trees removed.
-  * **nDSM:** The height of *objects above the bare ground* (Building Height = Total Surface Height minus Bare Ground Elevation).
-* **Analogy:** If you stand on top of a 500-meter mountain in a 10-meter tall house:
-  * The DEM says the mountain ground is at 500 meters.
-  * The nDSM says the house itself is 10 meters tall.
-* **Role in Your FYP:** Queries AWS Terrarium DEM ground elevations and uses nDSM so buildings sit properly on the terrain rather than floating in mid-air or sinking into the ground.
-* **Defense Answer:** *"DEM provides bare-earth ground elevation, while nDSM isolates the above-ground height of structures so we know exactly how tall each obstacle is."*
+### 2.5 GlobalBuildingAtlas (GBA) Height Priors
+* **Plain English:** A massive, modern open global dataset containing building footprints and standardized structural height estimates for over 2.75 billion buildings worldwide.
+* **Analogy:** A global database of building heights that gives you an initial estimate for how tall buildings are in any major city on Earth.
+* **Role in Your FYP:** Provides initial building height estimates (priors) for the Las Vegas study area so you don't have to manually measure building heights or assume flat roofs.
+* **Defense Answer:** *"GlobalBuildingAtlas is an open global dataset of over 2.75 billion buildings providing standardized height estimates and 3D reference models, which we use as initial height priors."*
 
 ---
 
-### 2.6 Shadow Trigonometry ($h = L_{\text{shadow}} \cdot \tan \theta_s$)
+### 2.6 USGS 3DEP Airborne LiDAR
+* **Plain English:** Free, public, high-precision 3D laser-scanning point cloud data collected by aircraft flown by the United States Geological Survey (USGS) over Las Vegas.
+* **Analogy:** An extremely accurate 3D tape measure that records the exact elevation of the ground and every roof to within centimeters.
+* **Role in Your FYP:** Serves as the independent ground truth to scientifically evaluate and validate the error (MAE and RMSE) of your estimated building heights.
+* **Defense Answer:** *"USGS 3DEP provides publicly accessible airborne LiDAR point clouds with sub-decimeter vertical accuracy, serving as our independent ground-truth benchmark to validate estimated building heights."*
+
+---
+
+### 2.7 DEM (Digital Elevation Model) & Terrain Topography
+* **Plain English:** A digital 3D map of the bare ground terrain (hills, valleys, surface elevation) with buildings and trees removed.
+* **Analogy:** The bare ground surface of the Earth before any houses or skyscrapers were built on it.
+* **Role in Your FYP:** Queries AWS Terrarium DEM ground elevations so every building sits properly on the terrain rather than floating in mid-air or sinking below ground.
+* **Defense Answer:** *"The DEM provides the bare-earth ground elevation, ensuring that 3D buildings are accurately anchored to the physical terrain surface."*
+
+---
+
+### 2.8 Shadow Trigonometry ($h = L_{\text{shadow}} \cdot \tan \theta_s$)
 * **Plain English:** Calculating the height of a building by measuring how long its shadow is on the ground and knowing the angle of the sun in the sky when the satellite took the picture.
 * **Analogy:** On a sunny afternoon, a taller person casts a longer shadow. If you know the sun angle, measuring the shadow tells you their exact height.
-* **Role in Your FYP:** Used to double-check building heights when stereoscopic 3D elevation data has gaps or noise.
+* **Role in Your FYP:** Provides an independent, physics-grounded check on building heights directly from the satellite's solar metadata.
 * **Defense Answer:** *"Shadow trigonometry validates building heights by multiplying shadow length by the tangent of the sun's elevation angle at the moment of satellite capture."*
 
 ---

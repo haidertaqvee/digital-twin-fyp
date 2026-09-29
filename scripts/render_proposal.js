@@ -585,16 +585,16 @@ a:hover {
 <div class="academic-banner">
   <div class="inst-title">Institute of Space Technology (IST), Islamabad</div>
   <div class="dept-title">Department of Space Science · BS Space Science Final Year Project</div>
-  <div class="thesis-title">Multi-Agent Deep Reinforcement Learning for UAV Swarm Navigation in a Geospatial Digital Twin</div>
+  <div class="thesis-title">Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery</div>
 
   <table class="metadata-table">
     <tr>
       <td class="meta-lbl">Project Title:</td>
-      <td class="meta-val">Multi-Agent Deep Reinforcement Learning for UAV Swarm Navigation in a Geospatial Digital Twin</td>
+      <td class="meta-val">Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery</td>
     </tr>
     <tr>
       <td class="meta-lbl">Authors / Team:</td>
-      <td class="meta-val"><strong>Haider Taqveen</strong> (Reg. No. 230601020) &nbsp;|&nbsp; <strong>Mashaf Majeed</strong> (Reg. No. 230601017)</td>
+      <td class="meta-val"><strong>Haider Taqveen</strong> (Reg. No. 230601020) &nbsp;|&nbsp; <strong>Mashaf Majeed Janjua</strong> (Reg. No. 230601017)</td>
     </tr>
     <tr>
       <td class="meta-lbl">Supervisor:</td>
@@ -602,11 +602,11 @@ a:hover {
     </tr>
     <tr>
       <td class="meta-lbl">Academic Year:</td>
-      <td class="meta-val">2026–2027 &nbsp;·&nbsp; Version 2.0 (Engineering Architecture Revision)</td>
+      <td class="meta-val">2026–2027 &nbsp;·&nbsp; Version 3.0 (Defensible 6-Month 3D Digital Twin Architecture)</td>
     </tr>
     <tr>
       <td class="meta-lbl">Target Simulators:</td>
-      <td class="meta-val">Blender 4.x / Unreal Engine 5.4 (Chaos Physics)</td>
+      <td class="meta-val">Blender 4.x / Unreal Engine 5.4</td>
     </tr>
     <tr>
       <td class="meta-lbl">Repository:</td>

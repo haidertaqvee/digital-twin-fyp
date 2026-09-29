@@ -1,31 +1,32 @@
-# Multi-Agent Deep Reinforcement Learning for UAV Swarm Navigation in a Geospatial Digital Twin
+# Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery
 
 **Department of Space Science, Institute of Space Technology (IST), Islamabad**  
-**Authors / Team:** Haider Taqveen (Reg. No. 230601020), Mashaf Majeed (Reg. No. 230601017)  
+**Authors / Team:** Haider Taqveen (Reg. No. 230601020), Mashaf Majeed Janjua (Reg. No. 230601017)  
 **Supervisor:** Dr. Munawar Ali Shah  
+**Academic Window:** 6 Months (Fall 2026 – Spring 2027) · **Version:** 3.0
 
 ---
 
 ## 🛰️ Project Overview
 
-This repository hosts the official research codebase for the BS Space Science Final Year Project (FYP). The thesis develops an automated, end-to-end framework that converts high-resolution optical satellite imagery into geometrically faithful, simulation-ready 3D digital twins, providing the real-world operational environment for **Multi-Agent Deep Reinforcement Learning (MADRL)** autonomous UAV swarm navigation, target search, and collision avoidance.
+This repository hosts the official research codebase for the BS Space Science Final Year Project (FYP). The thesis develops an automated, reproducible engineering pipeline that reconstructs an accurate **3D Geospatial Digital Twin** directly from optical satellite Earth observation data (SpaceNet 2 Las Vegas) and elevation datasets (GlobalBuildingAtlas, USGS 3DEP LiDAR, and AWS Terrarium DEM), demonstrating its operational simulation utility through **Multi-Agent Deep Reinforcement Learning (MADRL)** autonomous UAV swarm navigation.
 
 ### Research Workflow
 
 ```
-[Raw Optical Satellite Imagery (SpaceNet 2)]
+[Raw Optical Satellite Imagery (SpaceNet 2 0.3m)]     [Elevation & LiDAR Ground Truth]
+                    │                                                │
+                    ▼                                                │
+[Stage 1: Building Footprint Extraction (U-Net + SAM 2)]            │
+                    │                                                │
+                    ▼                                                ▼
+[Stage 2: Footprint Regularization & Elevation Fusion] ◄── [AWS DEM + GBA + USGS 3DEP LiDAR]
                     │
                     ▼
-[Stage 1: Deep Semantic Segmentation (U-Net ResNet-34)]  ──► Test IoU: 0.8062 | F1: 0.8927
+[Stage 3: 3D Digital Twin Obstacle & Terrain Generation] ──► Blender (`bpy`) to Unreal Engine 5
                     │
                     ▼
-[Stage 2: Footprint Vectorization & Height Attribution] ──► Round-trip IoU: 0.994
-                    │
-                    ▼
-[Stage 3: 3D Digital Twin Obstacle & Terrain Reconstruction] ──► AWS Terrarium DEM + OBJ Meshes
-                    │
-                    ▼
-[Stage 4: Multi-Agent Deep Reinforcement Learning Simulation] ──► Cooperative Swarm Path Planning
+[Stage 4: Multi-Agent Deep Reinforcement Learning (MAPPO)] ──► Autonomous Swarm Demonstration
 ```
 
 ---

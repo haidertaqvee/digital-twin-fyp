@@ -2,17 +2,17 @@
 
 ## 1. Project Overview
 **BS Space Science Final Year Project Thesis**
-- **Thesis Title:** Multi-Agent Deep Reinforcement Learning for UAV Swarm Navigation in a Geospatial Digital Twin
+- **Thesis Title:** Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery
 - **Authors / Team:**
   - Haider Taqveen (Reg. No. 230601020)
-  - Mashaf Majeed (Reg. No. 230601017)
+  - Mashaf Majeed Janjua (Reg. No. 230601017)
 - **Supervisor:** Dr. Munawar Ali Shah
 - **Institution:** Institute of Space Technology (IST), Islamabad
-- **Core Pipeline:**
-  1. Satellite semantic feature extraction & instance segmentation (`src/data_prep/`, `src/models/`)
-  2. 3D digital twin mesh reconstruction & DEM ground elevation (`src/geometry/`)
-  3. Real-time physics simulation & Unity URP export (`src/physics_sim/`)
-  4. Multi-agent reinforcement learning (MADRL) for cooperative UAV swarm navigation
+- **Core Pipeline (Version 3.0):**
+  1. Satellite building footprint extraction & SAM 2 boundary refinement (`src/data_prep/`, `src/models/`)
+  2. 3D digital twin reconstruction with DEM terrain, GBA height priors, and USGS 3DEP LiDAR validation (`src/geometry/`)
+  3. Real-time 3D simulation integration in Unreal Engine 5 (`src/physics_sim/`)
+  4. Multi-agent reinforcement learning (MAPPO) swarm navigation demonstration (`src/models/`)
 
 ## 2. Antigravity Environment Setup
 - **Python Environment:** `E:\digital-twin-fyp\envs\digital-twin\python.exe`

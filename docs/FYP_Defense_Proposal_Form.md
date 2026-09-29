@@ -32,112 +32,117 @@
 ## 3. Final Year Project Details
 
 ### A. Project Title
-**Multi-Agent Deep Reinforcement Learning for UAV Swarm Navigation in a Geospatial Digital Twin**
+**Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery**
 
 ### B. Project Start Date
 **September 01, 2026** (Fall Semester 2026)
 
 ### C. Project Finish Date
-**June 30, 2027** (Spring Semester 2027)
+**February 28, 2027** (6-Month Project Window)
 
 ---
 
 ### D. Project Summary *(less than 200 words)*
-> Drones are increasingly vital for disaster management, search and rescue, and environmental monitoring. However, flying a team of multiple autonomous drones (a swarm) in crowded cities is challenging because drones can easily collide with buildings, power lines, or each other. Testing real drones in physical cities is also expensive and dangerous. 
+> Autonomous Unmanned Aerial Vehicle (UAV) swarms require realistic, simulation-ready 3D environments to validate navigation and obstacle-avoidance algorithms safely before real-world flight. However, manual 3D modeling of urban terrain is labor-intensive and difficult to scale. This project develops an automated engineering pipeline to reconstruct 3D geospatial digital twins directly from optical satellite imagery and elevation datasets for multi-UAV simulation.
 > 
-> This project creates a **'Geospatial Digital Twin'**—a realistic 3D computer model of a real city built directly from satellite images and ground elevation data. Inside this virtual world, we use Artificial Intelligence (Multi-Agent Reinforcement Learning) to teach a team of drones how to fly together autonomously. The drones learn by practice how to coordinate search patterns, avoid obstacles like buildings and overhead wires, and locate emergency rescue sound beacons without human pilots. 
+> Using 0.3 m WorldView-3 imagery from SpaceNet 2 Las Vegas, building footprints are extracted using a lightweight convolutional segmentation model (U-Net ResNet-34) and refined with SAM 2 boundary processing. Building heights are estimated using GlobalBuildingAtlas priors, solar shadow geometry, and validated against independent USGS 3DEP LiDAR point clouds, while terrain topography is derived from DEM surfaces. The reconstructed buildings, terrain, and environmental obstacles (trees and towers) are converted into solid 3D assets via automated Blender scripts and imported into Unreal Engine 5.
 > 
-> We evaluate swarm performance by measuring mission completion time, area coverage, battery efficiency, and collision-free safety. Finally, an interactive 3D computer dashboard is developed so mission operators can observe the drones and track flight telemetry in real time.
+> Finally, the digital twin is demonstrated by simulating a multi-UAV swarm navigating cooperatively using Multi-Agent Reinforcement Learning (MAPPO) with simulated distance sensors, evaluating mission completion, collision avoidance, and flight efficiency.
 > 
-> *[Word Count: 161 words | Verified strictly < 200 words]*
+> *[Word Count: 171 words | Verified strictly < 200 words]*
 
 ---
 
 ### E. Project Objectives
-1. **Build a 3D Virtual City (Digital Twin):** Automatically convert high-resolution optical satellite imagery and elevation data into a realistic 3D virtual environment with accurate building shapes, terrain heights, and low-altitude hazards such as power lines.
-2. **Simulate Realistic Drone Flight:** Simulate multiple quadcopter drones with realistic physical movement, motor thrust, battery energy limits, distance-measuring laser sensors (LiDAR), and emergency sound detectors.
-3. **Train AI for Drone Teamwork:** Train an artificial intelligence framework (Multi-Agent Deep Reinforcement Learning) where drones learn to fly together as a cooperative team without colliding with obstacles or each other.
-4. **Test Under Challenging Scenarios:** Test the drone swarm under difficult disaster conditions, including moving obstacles, windy weather, single-drone motor failures, and weak communication signals.
-5. **Measure and Compare Performance:** Evaluate swarm success using clear practical metrics (search speed, area covered, battery usage, and zero crashes) and compare the AI against traditional flight navigation methods.
-6. **Build a 3D Mission Control Screen:** Develop an interactive 3D visual dashboard where operators can see drone locations, watch live flight paths, and monitor mission progress in real time.
+
+1. **Automated Building Footprint Extraction:** Extract high-resolution building footprints from SpaceNet 2 (0.3 m WorldView-3 optical satellite imagery) using a maintainable segmentation model (U-Net with ResNet-34) and SAM 2 boundary refinement, targeting benchmark IoU $\ge$ 0.80 and F1-score $\ge$ 0.88 against annotated ground truth.
+2. **Multimodal Height Estimation & LiDAR Ground-Truth Validation:** Estimate building heights by combining GlobalBuildingAtlas (GBA) height priors with solar shadow geometry, and validate accuracy quantitatively against independent USGS 3DEP LiDAR elevation data (targeting Mean Absolute Error MAE $\le$ 2.5 m and RMSE $\le$ 4.0 m).
+3. **Automated 3D Environment Generation in Blender:** Develop automated Python scripts in Blender to extrude 2D polygons into clean 3D solid structures, combine them with bare-earth DEM terrain elevation, and place environmental obstacles (trees and communication towers).
+4. **Simulation-Ready Digital Twin Integration in Unreal Engine 5:** Export reconstructed 3D assets to Unreal Engine 5 to create an interactive digital twin environment featuring accurate collision boundaries and maintainable real-time rendering performance.
+5. **Autonomous Multi-UAV Swarm Navigation Demonstration:** Implement a multi-UAV simulation using 3D quadrotor kinematics, simulated distance-measuring laser sensors (LiDAR), and Multi-Agent Reinforcement Learning (MAPPO) to achieve collision-free cooperative area coverage and obstacle avoidance.
+6. **Performance Benchmarking & Evaluation Dashboard:** Quantitatively evaluate swarm performance against standard pathfinding algorithms (such as 3D A*) across mission completion time, collision count, and path efficiency, displaying telemetry on an interactive 3D visual dashboard.
 
 ---
 
 ### F. Project Implementation Method
 
-* **Stage 1 — Satellite Image Processing & Terrain Mapping (`src/data_prep/`):**  
-  We take high-resolution satellite imagery from SpaceNet 2 and train an AI computer-vision model (U-Net) to detect and trace rooftop outlines. These outlines are turned into digital map shapes tagged with real GPS coordinates. Next, we use ground elevation maps (DEM) and calculate building heights from satellite shadows so each building sits accurately on the ground at its true real-world height.
+* **Stage 1 — Geospatial Feature Extraction & Regularization (`src/data_prep/`):**  
+  We utilize 0.3 m pansharpened optical imagery from SpaceNet 2 Las Vegas along with human-annotated building polygons. A lightweight deep learning model (U-Net with ResNet-34 backbone, pre-trained on ImageNet and fine-tuned on SpaceNet) extracts initial building masks, which are refined using Segment Anything Model 2 (SAM 2) to sharpen edges. Raster masks are vectorized into georeferenced polygons in WGS84 (EPSG:4326) and regularized with Douglas-Peucker simplification to eliminate boundary noise and ensure orthogonal geometry.
 
-* **Stage 2 — Creating the 3D Virtual City & Hazards (`src/geometry/`):**  
-  Using 3D modeling tools (Blender and Python scripts), we extrude the flat 2D building outlines into solid 3D structures. We ensure the 3D models are "watertight"—meaning they have clean, solid walls with no gaps so simulated drones cannot accidentally fly through them. We also place common low-altitude flight hazards into the air, including curved overhead electrical power lines and tall trees.
+* **Stage 2 — Elevation Fusion & 3D Building Reconstruction (`src/geometry/`):**  
+  Because SpaceNet 2 optical imagery does not provide stereo pairs, building heights are obtained by combining GlobalBuildingAtlas (GBA) height priors with solar shadow geometry ($h = L_{\text{shadow}} \cdot \tan \theta_s$). Heights are independently validated against high-precision public USGS 3DEP LiDAR point clouds available for Las Vegas. Bare-earth terrain elevation is sampled from AWS Terrarium DEM tiles using bilinear interpolation. Automated Blender Python (`bpy`) scripts extrude 2D polygons into clean 3D solid structures and place environmental obstacles (trees and communication towers) onto the terrain.
 
-* **Stage 3 — Realistic Drone Flight Physics & Sensors (`src/physics_sim/`):**  
-  We place quadcopter drones into the virtual 3D city using a physics simulation engine (Unreal Engine 5). The drones obey natural physics, including motor lift, air resistance, gravity, and battery discharge. Each drone is fitted with virtual distance sensors (32-beam laser LiDAR) that scan 360 degrees around the drone to detect walls, and an audio sensor that listens for emergency rescue chirps.
+* **Stage 3 — Simulation Environment Integration (`src/physics_sim/`):**  
+  The reconstructed 3D city assets, terrain drape, and obstacles are imported from Blender into Unreal Engine 5. A real-time 3D simulation environment is established with simplified collision meshes so simulated UAVs interact realistically with buildings and terrain. Quadrotor drones are modeled using standard 3D kinematics (position, velocity, orientation, and battery usage) and equipped with simulated ray-cast LiDAR distance sensors that detect obstacles in real time.
 
-* **Stage 4 — Teaching the Drones with AI (`src/models/`):**  
-  We train the drone swarm using Multi-Agent Reinforcement Learning (MAPPO). In this approach, drones learn by trial and error: they get positive points for searching new areas and reaching targets, and heavy negative penalty points for crashing into walls or other drones. During training, a central computer monitors the entire area to guide learning. Once trained, each drone makes its own independent flight decisions using only its onboard sensors and short-range radio signals.
-
-* **Stage 5 — Comparison Testing & 3D Visual Interface:**  
-  We test the trained AI drone swarm against standard textbook pathfinding methods (such as A* and RRT* algorithms) to demonstrate that our AI flies smoother, safer, and completes missions faster. Finally, we display the live drone flights on an interactive 3D web dashboard so operators can easily observe drone positions, battery levels, and mission progress.
+* **Stage 4 — Multi-Agent Reinforcement Learning (MADRL) Swarm Demonstration (`src/models/`):**  
+  As the primary downstream application, a team of autonomous UAV agents is trained using Multi-Agent Proximal Policy Optimization (MAPPO) with Centralized Training and Decentralized Execution (CTDE). Drones receive local sensor observations and relative teammate positions to learn cooperative search and collision avoidance. Swarm flight trajectories are benchmarked against traditional 3D A* pathfinding. An interactive 3D WebGL dashboard displays live drone positions, flight trails, and mission completion statistics.
 
 ---
 
-### G. Key Milestones of the Project with Dates
+### G. Key Milestones of the Project with Dates (6-Month Schedule)
 
 | S.No. | Elapsed Time & Dates | Milestone | Key Deliverables |
 | :---: | :--- | :--- | :--- |
-| **1.** | **Month 1**<br>*(Sep 2026)* | **Literature Review & System Design** | Summary of existing research papers, drone flight equations, and overall system design plan. |
-| **2.** | **Months 2–3**<br>*(Oct–Nov 2026)* | **Satellite Image Processing & 3D Virtual City** | Trained building detection AI, digitized building map, height model, and completed 3D virtual city. |
-| **3.** | **Months 4–5**<br>*(Dec 2026–Jan 2027)* | **Drone Simulation & AI Swarm Training** | Flight physics simulation with sensor rangefinders and a trained AI model for multi-drone coordination. |
-| **4.** | **Months 6–7**<br>*(Feb–Mar 2027)* | **Challenging Scenario Testing & Performance Study** | Experimental flight tests under wind, obstacle, and failure conditions; comparison against standard methods. |
-| **5.** | **Month 8**<br>*(Apr–May 2027)* | **3D Visual Dashboard & Final Thesis Defense** | Live 3D mission control dashboard, complete software codebase, final thesis report, and presentation defense. |
+| **1.** | **Month 1**<br>*(Sep 2026)* | **Dataset Preparation & Building Extraction** | SpaceNet 2 Las Vegas data pipeline, preprocessing, and trained U-Net building footprint extraction baseline. |
+| **2.** | **Month 2**<br>*(Oct 2026)* | **Polygon Regularization & Height Pipeline** | SAM 2 edge refinement, building vectorization, GBA height priors, and USGS 3DEP LiDAR validation. |
+| **3.** | **Month 3**<br>*(Nov 2026)* | **3D Building & Terrain Reconstruction** | Automated Blender Python scripts, 3D building extrusion, DEM terrain integration, and clean mesh generation. |
+| **4.** | **Month 4**<br>*(Dec 2026)* | **Obstacle Integration & Unreal Engine Setup** | Trees and tower obstacles added; Blender-to-Unreal Engine 5 asset export and collision mesh configuration. |
+| **5.** | **Month 5**<br>*(Jan 2027)* | **Unreal Digital Twin & UAV Flight Simulator** | Completed 3D digital twin in Unreal Engine 5, 3D quadrotor kinematic model, and LiDAR range sensor emulation. |
+| **6.** | **Month 6**<br>*(Feb 2027)* | **MAPPO Swarm Navigation & Thesis Defense** | Trained MAPPO swarm navigation policy, comparative benchmark against 3D A*, final thesis manuscript, and defense. |
+
+> *Scope Protection Rule:* If the 3D environment is not fully operational by Month 4, the MADRL scope will be streamlined to focus on standard multi-UAV navigation benchmarks.
 
 ---
 
 ### H. Final Deliverable of the Project
-1. **Complete Simulation Software:** A software program that converts satellite imagery into 3D city models and simulates multi-drone flight.
-2. **Trained AI Flight Models:** Saved artificial intelligence models that allow multiple drones to fly autonomously as a coordinated team.
-3. **Comparative Performance Report:** A structured experimental study comparing our AI drone swarm against standard flight path methods.
-4. **Interactive 3D Visual Dashboard:** A user-friendly 3D web screen showing real-time drone locations, flight paths, and mission statistics.
+
+1. **Automated 3D Reconstruction Pipeline:** Open, reproducible software toolchain converting optical satellite imagery and elevation datasets into simulation-ready 3D city environments.
+2. **Reconstructed 3D Geospatial Digital Twin:** High-fidelity 3D digital twin of the Las Vegas study area with buildings, DEM terrain, and environmental obstacles hosted in Unreal Engine 5.
+3. **Multi-UAV Swarm Simulation Engine:** Physics-based multi-UAV simulation platform with 3D quadrotor kinematics, simulated LiDAR rangefinding, and MAPPO multi-agent coordination.
+4. **Benchmark Study & Interactive 3D Dashboard:** Quantitative performance comparison between MAPPO and standard 3D A* navigation, accompanied by an interactive 3D mission control dashboard.
 
 ---
 
 ### I. Please Specify Technical Details of Final Deliverable
-1. **Virtual 3D City Environment:** Accurate 3D city map created from satellite photos with realistic building shapes, ground elevation, and no-fly zones.
-2. **Digital Twin State Manager:** Software module that continuously tracks building changes, weather, and real-time drone coordinates.
-3. **Multi-Drone Flight Simulator:** Physics-based flight engine that simulates quadcopter movement, motor lift, drag, and battery drain.
-4. **AI Swarm Controller:** Multi-agent reinforcement learning algorithm (MAPPO) that controls individual drone speed, direction, and team spacing.
-5. **Dynamic Hazard Module:** Scenario tool that adds moving obstacles, wind gusts, thin overhead power lines, and drone motor dropouts.
-6. **Mission Planning Module:** Sets search-and-rescue mission goals, distributes search zones among drones, and manages return-to-base.
-7. **Automatic Evaluation Module:** Automatically logs flight duration, search area covered, battery consumed, and safety metrics.
-8. **3D Visual Control Dashboard:** Interactive web screen displaying 3D flight paths, individual drone status cards, and live mission progress.
-9. **Standard Comparison Test Suite:** Test suite comparing our AI drone swarm against standard textbook algorithms (like A* and RRT*).
+
+1. **Satellite Extraction Module:** U-Net with ResNet-34 backbone for building footprint extraction from 0.3 m WorldView-3 imagery, refined via SAM 2 boundary processing.
+2. **Elevation & Height Fusion:** Combines GlobalBuildingAtlas (GBA) height priors with solar shadow geometry, validated against independent USGS 3DEP LiDAR point clouds.
+3. **Bare-Earth Terrain DTM:** AWS Terrarium DEM surface queried via bilinear interpolation to accurately anchor buildings to ground elevation.
+4. **Automated 3D Mesh Generator:** Blender Python (`bpy`) automation converting regularized 2D polygons into solid 3D building meshes (.OBJ/.FBX).
+5. **Environmental Obstacles:** Procedural placement of tree canopy volumes and communication towers within the flight volume.
+6. **Unreal Engine 5 Digital Twin:** Real-time 3D simulation environment with collision meshes and maintainable rendering performance.
+7. **Multi-UAV Kinematics:** 3D quadrotor motion model tracking position, velocity, orientation, and battery energy consumption.
+8. **Simulated LiDAR Sensor:** Ray-cast distance sensor providing multi-directional obstacle proximity vectors for each UAV agent.
+9. **MAPPO Coordination & Telemetry HUD:** Multi-Agent PPO policy for cooperative coverage and collision avoidance, paired with a WebGL 3D mission control dashboard.
 
 ---
 
 ### J. Equipment Required for Making Prototype / Working Model
-1. **Standard Computer / Laptop:** A development laptop or desktop computer with a multi-core processor and 16 GB of RAM.
-2. **Graphics Card (NVIDIA GPU):** Dedicated NVIDIA graphics card (GeForce RTX/GTX series) to run AI training and smooth 3D simulation.
-3. **Free & Open-Source Software:** Python, PyTorch (AI library), GIS mapping tools, Blender, and Unreal Engine simulation tools.
-4. **Public Datasets & Internet:** Internet access to download free public satellite imagery (SpaceNet 2) and ground elevation data.
-5. **Physical Drone Demonstration (Optional):** If laboratory drone hardware is available, real flight telemetry can be connected to the simulation for demonstration.
+
+1. **Development Workstation:** Standard workstation or laptop equipped with an Intel Core i7 processor and 16 GB RAM.
+2. **GPU Compute Capability:** NVIDIA GeForce GTX 1660 Super (6 GB VRAM) with CUDA acceleration for model fine-tuning, SAM 2 inference, and 3D simulation rendering.
+3. **Software & Simulation Stack:** Python 3.10+, PyTorch, GDAL, Rasterio, GeoPandas, Shapely, Blender 4.x (`bpy` automation), and Unreal Engine 5.
+4. **Earth Observation & LiDAR Data:** Free public access to SpaceNet 2 Las Vegas imagery, GlobalBuildingAtlas height products, USGS 3DEP LiDAR point clouds, and AWS Terrarium DEM tiles.
+5. **Hardware-in-the-Loop Demonstration (Optional):** An optional physical quadrotor or Pixhawk flight controller telemetry link may be incorporated if lab equipment is available.
 
 ---
 
 ### K. Benefits of the Project
-1. **Zero Risk and Low Cost:** Allows developing and testing drone swarm coordination safely on a computer without risking expensive drone crashes or physical injuries.
-2. **Repeatable Testing:** Allows running the exact same disaster mission dozens of times under controlled conditions to systematically test and improve the AI.
-3. **Prepares Drones for Real Hazards:** Trains drones to safely handle unexpected emergencies like sudden wind gusts, moving obstacles, thin overhead power lines, and motor failures.
-4. **Connects Satellite Data with Robotics:** Demonstrates a practical way to use Space Science satellite photos and elevation maps directly in autonomous drone navigation.
-5. **Useful for Disaster Relief & Search and Rescue:** Helps search-and-rescue teams locate survivors, map earthquake damage, or assess flooded areas quickly.
-6. **Saves Flight Time and Battery:** Teaches drones to pick efficient flight paths, helping them complete missions faster and extend battery life.
-7. **Foundation for Future IST Projects:** Creates a reusable 3D simulation platform that future students and faculty at IST can use for subsequent drone and AI research.
+
+1. **Risk-Free, Low-Cost UAV Swarm Development:** Allows developing and testing autonomous multi-UAV navigation in an accurate virtual environment without the cost and safety risks of physical drone crashes.
+2. **Scientific Repeatability:** Provides a controlled, reproducible 3D simulation testbed where flight experiments can be repeated under identical environmental conditions for rigorous evaluation.
+3. **Integration of Space Science & Autonomous Robotics:** Demonstrates a practical, automated workflow for converting satellite Earth observation data and elevation models directly into operational assets for autonomous aerial systems.
+4. **Grounded, Defensible Elevation Modeling:** Solves the building height problem cleanly by using GlobalBuildingAtlas priors validated against USGS 3DEP LiDAR, establishing a credible academic methodology.
+5. **Search and Rescue & Disaster Assessment Utility:** Reconstructed digital twins can be rapidly generated for post-disaster scenarios (earthquake damage, flood monitoring) to plan safe autonomous drone flight corridors.
+6. **Energy-Efficient Swarm Navigation:** Multi-agent reinforcement learning optimizes flight paths to minimize battery consumption and ensure collision-free operational safety.
+7. **Permanent Research Asset for IST:** Delivers an open, modular 3D geospatial reconstruction and UAV simulation pipeline that future students and faculty at IST can extend.
 
 ---
 
 ## 4. Certification & Formal Undertaking
 
-It is certified that the FYP titled **“Multi-Agent Deep Reinforcement Learning for UAV Swarm Navigation in a Geospatial Digital Twin”** has been approved and is being undertaken by the above-mentioned students (**Mashaf Majeed Janjua**, Reg. No. **230601017**, and **Haider Taqveen**, Reg. No. **230601020**) as their Final Year Project.
+It is certified that the FYP titled **“Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery”** has been approved and is being undertaken by the above-mentioned students (**Mashaf Majeed Janjua**, Reg. No. **230601017**, and **Haider Taqveen**, Reg. No. **230601020**) as their Final Year Project.
 
 It is undertaken that the undersigned have understood the **“terms & conditions”** of the program, and further reiterate that, if the subject FYP is approved for funding, the disbursed funds shall be utilized as per **“terms & conditions”** and the undersigned will be liable to reimburse/refund the unutilized amount and other cost not approved by the IST, if any.
 

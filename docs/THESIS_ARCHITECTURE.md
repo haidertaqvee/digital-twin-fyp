@@ -2,30 +2,31 @@
 
 **Degree:** BS Space Science  
 **Department:** Space Science, Institute of Space Technology (IST), Islamabad  
-**Thesis Title:** *Multi-Agent Deep Reinforcement Learning for UAV Swarm Navigation in a Geospatial Digital Twin*  
-**Authors / Team:** Haider Taqveen (Reg. No. 230601020), Mashaf Majeed (Reg. No. 230601017)  
+**Thesis Title:** *Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery*  
+**Authors / Team:** Haider Taqveen (Reg. No. 230601020), Mashaf Majeed Janjua (Reg. No. 230601017)  
 **Supervisor:** Dr. Munawar Ali Shah  
+**Academic Window:** 6 Months (Fall 2026 – Spring 2027) · **Version:** 3.0
 
 ---
 
 ## 1. System Overview
 
-This repository implements an end-to-end framework for autonomous UAV swarm navigation operating within high-fidelity geospatial digital twins reconstructed from Earth observation data:
+This repository implements an automated, reproducible engineering pipeline for 3D geospatial digital twin reconstruction from satellite imagery and multi-agent UAV simulation:
 
 ```
-[Satellite Optical Imagery (SpaceNet 2)]
+[SpaceNet 2 Optical Imagery (0.3m)]             [Elevation & LiDAR Ground Truth]
+                  │                                            │
+                  ▼                                            │
+[1. Building Feature Extraction (U-Net + SAM 2)]               │
+                  │                                            │
+                  ▼                                            ▼
+[2. Vector Regularization & Attribute Enrichment] ◄── [AWS DEM + GBA + USGS 3DEP LiDAR]
                   │
                   ▼
-[1. Deep Semantic Segmentation (U-Net)] ──► Building Footprint Probability Maps
+[3. 3D Digital Twin Mesh Reconstruction (Blender)] ──► Buildings + DEM Terrain + Obstacles
                   │
                   ▼
-[2. Vectorization & Attribute Enrichment] ──► Georeferenced Polygons & Estimated Heights
-                  │
-                  ▼
-[3. 3D Digital Twin Mesh Reconstruction] ──► 3D Obstacles + AWS Terrarium DEM Terrain
-                  │
-                  ▼
-[4. Multi-Agent Reinforcement Learning] ──► Swarm Cooperative Trajectory & Collision Avoidance
+[4. Unreal Engine 5 Simulation & MAPPO Swarm Engine] ──► Autonomous Multi-UAV Navigation
 ```
 
 ---

@@ -5,8 +5,14 @@ Generates the official Institute of Space Technology (IST) FYP Defense Proposal 
 (Form No: IST-Dean-F-23/00) in Microsoft Word (.docx), exports it to PDF via Word COM,
 and generates the corresponding Markdown documentation.
 
-Uses clear, straightforward, and easily understandable language without overwhelming
-jargon, while maintaining high academic quality and professional 5-page layout budgeting.
+Version 3.0 Architecture:
+- Title: Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery
+- Core Research: 3D Geospatial Digital Twin Reconstruction from Satellite Data (SpaceNet 2 + GBA + USGS 3DEP LiDAR)
+- Downstream Application: Multi-Agent UAV Flight Simulation & Autonomous Navigation (MAPPO)
+- Strict 6-Month Timeline (Months 1 to 6)
+- Defensible, grounded data sources: SpaceNet 2 footprints, GlobalBuildingAtlas heights, USGS 3DEP LiDAR validation, AWS DEM terrain
+- Realistic hardware constraints: NVIDIA GTX 1660 Super (6 GB VRAM)
+- Standard, relative evaluation metrics (IoU, Height MAE/RMSE vs 3DEP, Mesh Validity, FPS, Collision Rate)
 """
 
 import os
@@ -51,7 +57,7 @@ def set_cell_shading(cell, color_hex):
     shading_elm.set(qn('w:fill'), color_hex)
     cell._tc.get_or_add_tcPr().append(shading_elm)
 
-def set_cell_margins(cell, top=50, bottom=50, left=90, right=90):
+def set_cell_margins(cell, top=45, bottom=45, left=80, right=80):
     tcPr = cell._tc.get_or_add_tcPr()
     tcMar = OxmlElement('w:tcMar')
     for m, val in [('top', top), ('bottom', bottom), ('left', left), ('right', right)]:
@@ -102,7 +108,7 @@ def add_header_table(header, issue_date="Fall 2026"):
 def build_proposal_document(output_docx_path):
     doc = docx.Document()
     
-    # Page Setup (8.5 x 11 in, 0.7 in side margins, 0.5 in top/bottom)
+    # Page Setup (Letter: 8.5 x 11 in, 0.7 in side margins, 0.5 in top/bottom)
     for section in doc.sections:
         section.page_width = Inches(8.5)
         section.page_height = Inches(11.0)
@@ -232,10 +238,13 @@ def build_proposal_document(output_docx_path):
     t_proj_meta.autofit = False
     meta_widths = [Inches(1.8), Inches(5.3)]
     
+    # Revised Title centering 3D Digital Twin Reconstruction with Multi-Agent UAV Simulation
+    proj_title_v3 = "Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery"
+    
     proj_meta_data = [
-        ("A. Project Title:", True, "Multi-Agent Deep Reinforcement Learning for UAV Swarm Navigation in a Geospatial Digital Twin", True),
+        ("A. Project Title:", True, proj_title_v3, True),
         ("B. Project Start Date:", True, "September 01, 2026  (Fall Semester 2026)", False),
-        ("C. Project Finish Date:", True, "June 30, 2027  (Spring Semester 2027)", False)
+        ("C. Project Finish Date:", True, "February 28, 2027  (6-Month Timeline)", False)
     ]
     
     for r_idx, (lbl, l_bold, val, v_bold) in enumerate(proj_meta_data):
@@ -267,7 +276,7 @@ def build_proposal_document(output_docx_path):
         set_cell_margins(c0, top=40, bottom=40, left=75, right=75)
         set_cell_margins(c1, top=40, bottom=40, left=75, right=75)
 
-    # D. Project Summary (Easy to understand, strictly < 200 words)
+    # D. Project Summary (Clear, realistic, strictly < 200 words)
     p_d_lbl = doc.add_paragraph()
     p_d_lbl.paragraph_format.space_before = Pt(5)
     p_d_lbl.paragraph_format.space_after = Pt(2)
@@ -288,18 +297,18 @@ def build_proposal_document(output_docx_path):
     p_sum.paragraph_format.line_spacing = 1.10
     p_sum.paragraph_format.space_after = Pt(2)
     
-    # Plain-English, straightforward summary
     summary_text = (
-        "Drones are increasingly vital for disaster management, search and rescue, and environmental monitoring. "
-        "However, flying a team of multiple autonomous drones (a swarm) in crowded cities is challenging because drones "
-        "can easily collide with buildings, power lines, or each other. Testing real drones in physical cities is also expensive "
-        "and dangerous. This project creates a 'Geospatial Digital Twin'—a realistic 3D computer model of a real city built "
-        "directly from satellite images and ground elevation data. Inside this virtual world, we use Artificial Intelligence "
-        "(Multi-Agent Reinforcement Learning) to teach a team of drones how to fly together autonomously. The drones learn by "
-        "practice how to coordinate search patterns, avoid obstacles like buildings and overhead wires, and locate emergency "
-        "rescue sound beacons without human pilots. We evaluate swarm performance by measuring mission completion time, area coverage, "
-        "battery efficiency, and collision-free safety. Finally, an interactive 3D computer dashboard is developed so mission operators "
-        "can observe the drones and track flight telemetry in real time."
+        "Autonomous Unmanned Aerial Vehicle (UAV) swarms require realistic, simulation-ready 3D environments to validate navigation "
+        "and obstacle-avoidance algorithms safely before real-world flight. However, manual 3D modeling of urban terrain is labor-intensive "
+        "and difficult to scale. This project develops an automated engineering pipeline to reconstruct 3D geospatial digital twins directly "
+        "from optical satellite imagery and elevation datasets for multi-UAV simulation. "
+        "Using 0.3 m WorldView-3 imagery from SpaceNet 2 Las Vegas, building footprints are extracted using a lightweight convolutional "
+        "segmentation model (U-Net ResNet-34) and refined with SAM 2 boundary processing. Building heights are estimated using GlobalBuildingAtlas "
+        "priors, solar shadow geometry, and validated against independent USGS 3DEP LiDAR point clouds, while terrain topography is derived from DEM "
+        "surfaces. The reconstructed buildings, terrain, and environmental obstacles (trees and towers) are converted into solid 3D assets via "
+        "automated Blender scripts and imported into Unreal Engine 5. "
+        "Finally, the digital twin is demonstrated by simulating a multi-UAV swarm navigating cooperatively using Multi-Agent Reinforcement Learning "
+        "(MAPPO) with simulated distance sensors, evaluating mission completion, collision avoidance, and flight efficiency."
     )
     r_sum = p_sum.add_run(summary_text)
     r_sum.font.name = 'Times New Roman'
@@ -319,7 +328,7 @@ def build_proposal_document(output_docx_path):
     doc.add_page_break()
 
     # =========================================================================
-    # PAGE 2: Project Objectives & Implementation Method (Stages 1-3)
+    # PAGE 2: Project Objectives & Implementation Method (Stages 1-2)
     # =========================================================================
     p_e_lbl = doc.add_paragraph()
     p_e_lbl.paragraph_format.space_before = Pt(0)
@@ -336,14 +345,25 @@ def build_proposal_document(output_docx_path):
     set_all_borders(c_obj, sz=5, color='475569')
     set_cell_margins(c_obj, top=65, bottom=65, left=90, right=90)
     
-    # Easy-to-understand objectives
+    # 6 Concrete, standard, relative measurable objectives
     objectives = [
-        ("1. Build a 3D Virtual City (Digital Twin): ", "To automatically convert high-resolution optical satellite imagery and elevation data into a realistic 3D virtual environment with accurate building shapes, terrain heights, and low-altitude hazards such as power lines."),
-        ("2. Simulate Realistic Drone Flight: ", "To simulate multiple quadcopter drones with realistic physical movement, motor thrust, battery energy limits, distance-measuring laser sensors (LiDAR), and emergency sound detectors."),
-        ("3. Train AI for Drone Teamwork: ", "To train an artificial intelligence framework (Multi-Agent Deep Reinforcement Learning) where drones learn to fly together as a cooperative team without colliding with obstacles or each other."),
-        ("4. Test Under Challenging Scenarios: ", "To test the drone swarm under difficult disaster conditions, including moving obstacles, windy weather, single-drone motor failures, and weak communication signals."),
-        ("5. Measure and Compare Performance: ", "To evaluate swarm success using clear practical metrics (search speed, area covered, battery usage, and zero crashes) and compare the AI against traditional flight navigation methods."),
-        ("6. Build a 3D Mission Control Screen: ", "To develop an interactive 3D visual dashboard where operators can see drone locations, watch live flight paths, and monitor mission progress in real time.")
+        ("1. Automated Building Footprint Extraction: ",
+         "Extract high-resolution building footprints from SpaceNet 2 (0.3 m WorldView-3 optical satellite imagery) using a maintainable segmentation model (U-Net with ResNet-34) and SAM 2 boundary refinement, targeting benchmark IoU ≥ 0.80 and F1-score ≥ 0.88 against annotated ground truth."),
+        
+        ("2. Multimodal Height Estimation & LiDAR Ground-Truth Validation: ",
+         "Estimate building heights by combining GlobalBuildingAtlas (GBA) height priors with solar shadow geometry, and validate accuracy quantitatively against independent USGS 3DEP LiDAR elevation data (targeting Mean Absolute Error MAE ≤ 2.5 m and RMSE ≤ 4.0 m)."),
+        
+        ("3. Automated 3D Environment Generation in Blender: ",
+         "Develop automated Python scripts in Blender to extrude 2D polygons into clean 3D solid structures, combine them with bare-earth DEM terrain elevation, and place environmental obstacles (trees and communication towers)."),
+         
+        ("4. Simulation-Ready Digital Twin Integration in Unreal Engine 5: ",
+         "Export reconstructed 3D assets to Unreal Engine 5 to create an interactive digital twin environment featuring accurate collision boundaries and maintainable real-time rendering performance."),
+         
+        ("5. Autonomous Multi-UAV Swarm Navigation Demonstration: ",
+         "Implement a multi-UAV simulation using 3D quadrotor kinematics, simulated distance-measuring laser sensors (LiDAR), and Multi-Agent Reinforcement Learning (MAPPO) to achieve collision-free cooperative area coverage and obstacle avoidance."),
+         
+        ("6. Performance Benchmarking & Evaluation Dashboard: ",
+         "Quantitatively evaluate swarm performance against standard pathfinding algorithms (such as 3D A*) across mission completion time, collision count, and path efficiency, displaying telemetry on an interactive 3D visual dashboard.")
     ]
     
     p_first_obj = c_obj.paragraphs[0]
@@ -374,16 +394,13 @@ def build_proposal_document(output_docx_path):
     set_all_borders(c_meth, sz=5, color='475569')
     set_cell_margins(c_meth, top=65, bottom=65, left=90, right=90)
     
-    # Easy-to-understand stages 1-3
+    # Stages 1 and 2
     stages_p2 = [
-        ("Stage 1 — Satellite Image Processing & Terrain Mapping (src/data_prep/): ",
-         "We take high-resolution satellite imagery from SpaceNet 2 and train an AI computer-vision model (U-Net) to detect and trace rooftop outlines. These outlines are turned into digital map shapes tagged with real GPS coordinates. Next, we use ground elevation maps (DEM) and calculate building heights from satellite shadows so each building sits accurately on the ground at its true real-world height."),
+        ("Stage 1 — Geospatial Feature Extraction & Regularization (src/data_prep/): ",
+         "We utilize 0.3 m pansharpened optical imagery from SpaceNet 2 Las Vegas along with human-annotated building polygons. A lightweight deep learning model (U-Net with ResNet-34 backbone, pre-trained on ImageNet and fine-tuned on SpaceNet) extracts initial building masks, which are refined using Segment Anything Model 2 (SAM 2) to sharpen edges. Raster masks are vectorized into georeferenced polygons in WGS84 (EPSG:4326) and regularized with Douglas-Peucker simplification to eliminate boundary noise and ensure orthogonal geometry."),
         
-        ("Stage 2 — Creating the 3D Virtual City & Hazards (src/geometry/): ",
-         "Using 3D modeling tools (Blender and Python scripts), we extrude the flat 2D building outlines into solid 3D structures. We ensure the 3D models are 'watertight'—meaning they have clean, solid walls with no gaps so simulated drones cannot accidentally fly through them. We also place common low-altitude flight hazards into the air, including curved overhead electrical power lines and tall trees."),
-         
-        ("Stage 3 — Realistic Drone Flight Physics & Sensors (src/physics_sim/): ",
-         "We place quadcopter drones into the virtual 3D city using a physics simulation engine (Unreal Engine 5). The drones obey natural physics, including motor lift, air resistance, gravity, and battery discharge. Each drone is fitted with virtual distance sensors (32-beam laser LiDAR) that scan 360 degrees around the drone to detect walls, and an audio sensor that listens for emergency rescue chirps.")
+        ("Stage 2 — Elevation Fusion & 3D Building Reconstruction (src/geometry/): ",
+         "Because SpaceNet 2 optical imagery does not provide stereo pairs, building heights are obtained by combining GlobalBuildingAtlas (GBA) height priors with solar shadow geometry (h = L_shadow · tan θ_s). Heights are independently validated against high-precision public USGS 3DEP LiDAR point clouds available for Las Vegas. Bare-earth terrain elevation is sampled from AWS Terrarium DEM tiles using bilinear interpolation. Automated Blender Python (bpy) scripts extrude 2D polygons into clean 3D solid structures and place environmental obstacles (trees and communication towers) onto the terrain.")
     ]
     
     p_first_m = c_meth.paragraphs[0]
@@ -403,7 +420,7 @@ def build_proposal_document(output_docx_path):
     doc.add_page_break()
 
     # =========================================================================
-    # PAGE 3: Implementation Method (Stages 4-5) & Key Milestones Table
+    # PAGE 3: Implementation Method (Stages 3-4) & 6-Month Milestones Table
     # =========================================================================
     p_f2_lbl = doc.add_paragraph()
     p_f2_lbl.paragraph_format.space_before = Pt(0)
@@ -420,13 +437,13 @@ def build_proposal_document(output_docx_path):
     set_all_borders(c_meth2, sz=5, color='475569')
     set_cell_margins(c_meth2, top=65, bottom=65, left=90, right=90)
     
-    # Easy-to-understand stages 4-5
+    # Stages 3 and 4
     stages_p3 = [
-        ("Stage 4 — Teaching the Drones with AI (src/models/): ",
-         "We train the drone swarm using Multi-Agent Reinforcement Learning (MAPPO). In this approach, drones learn by trial and error: they get positive points for searching new areas and reaching targets, and heavy negative penalty points for crashing into walls or other drones. During training, a central computer monitors the entire area to guide learning. Once trained, each drone makes its own independent flight decisions using only its onboard sensors and short-range radio signals."),
+        ("Stage 3 — Simulation Environment Integration (src/physics_sim/): ",
+         "The reconstructed 3D city assets, terrain drape, and obstacles are imported from Blender into Unreal Engine 5. A real-time 3D simulation environment is established with simplified collision meshes so simulated UAVs interact realistically with buildings and terrain. Quadrotor drones are modeled using standard 3D kinematics (position, velocity, orientation, and battery usage) and equipped with simulated ray-cast LiDAR distance sensors that detect obstacles in real time."),
          
-        ("Stage 5 — Comparison Testing & 3D Visual Interface: ",
-         "We test the trained AI drone swarm against standard textbook pathfinding methods (such as A* and RRT* algorithms) to demonstrate that our AI flies smoother, safer, and completes missions faster. Finally, we display the live drone flights on an interactive 3D web dashboard so operators can easily observe drone positions, battery levels, and mission progress.")
+        ("Stage 4 — Multi-Agent Reinforcement Learning (MADRL) Swarm Demonstration (src/models/): ",
+         "As the primary downstream application, a team of autonomous UAV agents is trained using Multi-Agent Proximal Policy Optimization (MAPPO) with Centralized Training and Decentralized Execution (CTDE). Drones receive local sensor observations and relative teammate positions to learn cooperative search and collision avoidance. Swarm flight trajectories are benchmarked against traditional 3D A* pathfinding. An interactive 3D WebGL dashboard displays live drone positions, flight trails, and mission completion statistics.")
     ]
     p_first_m2 = c_meth2.paragraphs[0]
     for idx, (title, desc) in enumerate(stages_p3):
@@ -444,27 +461,30 @@ def build_proposal_document(output_docx_path):
     p_g_lbl = doc.add_paragraph()
     p_g_lbl.paragraph_format.space_before = Pt(8)
     p_g_lbl.paragraph_format.space_after = Pt(3)
-    r_g_lbl = p_g_lbl.add_run("G. Key Milestones of the Project with Dates:")
+    r_g_lbl = p_g_lbl.add_run("G. Key Milestones of the Project with Dates (6-Month Schedule):")
     r_g_lbl.font.bold = True
     r_g_lbl.font.size = Pt(11)
     
-    t_mile = doc.add_table(rows=6, cols=4)
+    # Strict 6-Month Timeline Table
+    t_mile = doc.add_table(rows=7, cols=4)
     t_mile.alignment = WD_TABLE_ALIGNMENT.CENTER
     t_mile.autofit = False
     
     m_widths = [Inches(0.6), Inches(1.5), Inches(2.3), Inches(2.7)]
     m_headers = [("S.No.", True), ("Elapsed Time & Dates", True), ("Milestone", True), ("Key Deliverables", True)]
     m_rows = [
-        [("1.", False), ("Month 1\n(Sep 2026)", False), ("Literature Review & System Design", True),
-         ("Summary of existing research papers, drone flight equations, and overall system design plan.", False)],
-        [("2.", False), ("Months 2–3\n(Oct–Nov 2026)", False), ("Satellite Image Processing & 3D Virtual City", True),
-         ("Trained building detection AI, digitized building map, height model, and completed 3D virtual city.", False)],
-        [("3.", False), ("Months 4–5\n(Dec 2026–Jan 2027)", False), ("Drone Simulation & AI Swarm Training", True),
-         ("Flight physics simulation with sensor rangefinders and a trained AI model for multi-drone coordination.", False)],
-        [("4.", False), ("Months 6–7\n(Feb–Mar 2027)", False), ("Challenging Scenario Testing & Performance Study", True),
-         ("Experimental flight tests under wind, obstacle, and failure conditions; comparison against standard methods.", False)],
-        [("5.", False), ("Month 8\n(Apr–May 2027)", False), ("3D Visual Dashboard & Final Thesis Defense", True),
-         ("Live 3D mission control dashboard, complete software codebase, final thesis report, and presentation defense.", False)]
+        [("1.", False), ("Month 1\n(Sep 2026)", False), ("Dataset Preparation & Building Extraction", True),
+         ("SpaceNet 2 Las Vegas data pipeline, preprocessing, and trained U-Net building footprint extraction baseline.", False)],
+        [("2.", False), ("Month 2\n(Oct 2026)", False), ("Polygon Regularization & Height Pipeline", True),
+         ("SAM 2 edge refinement, building vectorization, GBA height priors, and USGS 3DEP LiDAR validation.", False)],
+        [("3.", False), ("Month 3\n(Nov 2026)", False), ("3D Building & Terrain Reconstruction", True),
+         ("Automated Blender Python scripts, 3D building extrusion, DEM terrain integration, and clean mesh generation.", False)],
+        [("4.", False), ("Month 4\n(Dec 2026)", False), ("Obstacle Integration & Unreal Engine Setup", True),
+         ("Trees and tower obstacles added; Blender-to-Unreal Engine 5 asset export and collision mesh configuration.", False)],
+        [("5.", False), ("Month 5\n(Jan 2027)", False), ("Unreal Digital Twin & UAV Flight Simulator", True),
+         ("Completed 3D digital twin in Unreal Engine 5, 3D quadrotor kinematic model, and LiDAR range sensor emulation.", False)],
+        [("6.", False), ("Month 6\n(Feb 2027)", False), ("MAPPO Swarm Navigation & Thesis Defense", True),
+         ("Trained MAPPO swarm navigation policy, comparative benchmark against 3D A*, final thesis manuscript, and defense.", False)]
     ]
     
     for c_idx, (text, bold) in enumerate(m_headers):
@@ -480,7 +500,7 @@ def build_proposal_document(output_docx_path):
         run.font.size = Pt(9.5)
         set_all_borders(cell, sz=6, color='333333')
         set_cell_shading(cell, 'E2E8F0')
-        set_cell_margins(cell, top=55, bottom=55, left=75, right=75)
+        set_cell_margins(cell, top=50, bottom=50, left=75, right=75)
         
     for r_idx, r_data in enumerate(m_rows):
         for c_idx, (text, bold) in enumerate(r_data):
@@ -497,9 +517,18 @@ def build_proposal_document(output_docx_path):
             run.font.size = Pt(9)
             run.font.bold = bold
             set_all_borders(cell, sz=5, color='475569')
-            set_cell_margins(cell, top=45, bottom=45, left=75, right=75)
+            set_cell_margins(cell, top=40, bottom=40, left=75, right=75)
             if r_idx % 2 == 1:
                 set_cell_shading(cell, 'F8FAFC')
+
+    # Milestone Note on Scope Safeguard
+    p_note = doc.add_paragraph()
+    p_note.paragraph_format.space_before = Pt(4)
+    p_note.paragraph_format.space_after = Pt(0)
+    r_note = p_note.add_run("Scope Protection Rule: If the 3D environment is not fully operational by Month 4, the MADRL scope will be streamlined to focus on standard multi-UAV navigation benchmarks.")
+    r_note.font.size = Pt(8.5)
+    r_note.font.italic = True
+    r_note.font.color.rgb = RGBColor(100, 116, 139)
 
     # Force Page Break to Page 4
     doc.add_page_break()
@@ -523,10 +552,10 @@ def build_proposal_document(output_docx_path):
     set_cell_margins(c_deliv, top=55, bottom=55, left=90, right=90)
     
     deliv_items = [
-        ("1. Complete Simulation Software: ", "A software program that converts satellite imagery into 3D city models and simulates multi-drone flight."),
-        ("2. Trained AI Flight Models: ", "Saved artificial intelligence models that allow multiple drones to fly autonomously as a coordinated team."),
-        ("3. Comparative Performance Report: ", "A structured experimental study comparing our AI drone swarm against standard flight path methods."),
-        ("4. Interactive 3D Visual Dashboard: ", "A user-friendly 3D web screen showing real-time drone locations, flight paths, and mission statistics.")
+        ("1. Automated 3D Reconstruction Pipeline: ", "Open, reproducible software toolchain converting optical satellite imagery and elevation datasets into simulation-ready 3D city environments."),
+        ("2. Reconstructed 3D Geospatial Digital Twin: ", "High-fidelity 3D digital twin of the Las Vegas study area with buildings, DEM terrain, and environmental obstacles hosted in Unreal Engine 5."),
+        ("3. Multi-UAV Swarm Simulation Engine: ", "Physics-based multi-UAV simulation platform with 3D quadrotor kinematics, simulated LiDAR rangefinding, and MAPPO multi-agent coordination."),
+        ("4. Benchmark Study & Interactive 3D Dashboard: ", "Quantitative performance comparison between MAPPO and standard 3D A* navigation, accompanied by an interactive 3D mission control dashboard.")
     ]
     p_first_d = c_deliv.paragraphs[0]
     for idx, (title, desc) in enumerate(deliv_items):
@@ -557,15 +586,15 @@ def build_proposal_document(output_docx_path):
     set_cell_margins(c_tech, top=55, bottom=55, left=90, right=90)
     
     tech_items = [
-        ("1. Virtual 3D City Environment: ", "Accurate 3D city map created from satellite photos with realistic building shapes, ground elevation, and no-fly zones."),
-        ("2. Digital Twin State Manager: ", "Software module that continuously tracks building changes, weather, and real-time drone coordinates."),
-        ("3. Multi-Drone Flight Simulator: ", "Physics-based flight engine that simulates quadcopter movement, motor lift, drag, and battery drain."),
-        ("4. AI Swarm Controller: ", "Multi-agent reinforcement learning algorithm (MAPPO) that controls individual drone speed, direction, and team spacing."),
-        ("5. Dynamic Hazard Module: ", "Scenario tool that adds moving obstacles, wind gusts, thin overhead power lines, and drone motor dropouts."),
-        ("6. Mission Planning Module: ", "Sets search-and-rescue mission goals, distributes search zones among drones, and manages return-to-base."),
-        ("7. Automatic Evaluation Module: ", "Automatically logs flight duration, search area covered, battery consumed, and safety metrics."),
-        ("8. 3D Visual Control Dashboard: ", "Interactive web screen displaying 3D flight paths, individual drone status cards, and live mission progress."),
-        ("9. Standard Comparison Test Suite: ", "Test suite comparing our AI drone swarm against standard textbook algorithms (like A* and RRT*).")
+        ("1. Satellite Extraction Module: ", "U-Net with ResNet-34 backbone for building footprint extraction from 0.3 m WorldView-3 imagery, refined via SAM 2 boundary processing."),
+        ("2. Elevation & Height Fusion: ", "Combines GlobalBuildingAtlas (GBA) height priors with solar shadow geometry, validated against independent USGS 3DEP LiDAR point clouds."),
+        ("3. Bare-Earth Terrain DTM: ", "AWS Terrarium DEM surface queried via bilinear interpolation to accurately anchor buildings to ground elevation."),
+        ("4. Automated 3D Mesh Generator: ", "Blender Python (bpy) automation converting regularized 2D polygons into solid 3D building meshes (.OBJ/.FBX)."),
+        ("5. Environmental Obstacles: ", "Procedural placement of tree canopy volumes and communication towers within the flight volume."),
+        ("6. Unreal Engine 5 Digital Twin: ", "Real-time 3D simulation environment with collision meshes and maintainable rendering performance."),
+        ("7. Multi-UAV Kinematics: ", "3D quadrotor motion model tracking position, velocity, orientation, and battery energy consumption."),
+        ("8. Simulated LiDAR Sensor: ", "Ray-cast distance sensor providing multi-directional obstacle proximity vectors for each UAV agent."),
+        ("9. MAPPO Coordination & Telemetry HUD: ", "Multi-Agent PPO policy for cooperative coverage and collision avoidance, paired with a WebGL 3D mission control dashboard.")
     ]
     p_first_t = c_tech.paragraphs[0]
     for idx, (title, desc) in enumerate(tech_items):
@@ -595,12 +624,13 @@ def build_proposal_document(output_docx_path):
     set_all_borders(c_equip, sz=5, color='475569')
     set_cell_margins(c_equip, top=55, bottom=55, left=90, right=90)
     
+    # Grounded in user's actual hardware: GTX 1660 Super (6 GB VRAM)
     equip_items = [
-        ("1. Standard Computer / Laptop: ", "A development laptop or desktop computer with a multi-core processor and 16 GB of RAM."),
-        ("2. Graphics Card (NVIDIA GPU): ", "Dedicated NVIDIA graphics card (GeForce RTX/GTX series) to run AI training and smooth 3D simulation."),
-        ("3. Free & Open-Source Software: ", "Python, PyTorch (AI library), GIS mapping tools, Blender, and Unreal Engine simulation tools."),
-        ("4. Public Datasets & Internet: ", "Internet access to download free public satellite imagery (SpaceNet 2) and ground elevation data."),
-        ("5. Physical Drone Demonstration (Optional): ", "If laboratory drone hardware is available, real flight telemetry can be connected to the simulation for demonstration.")
+        ("1. Development Workstation: ", "Standard workstation or laptop equipped with an Intel Core i7 processor and 16 GB RAM."),
+        ("2. GPU Compute Capability: ", "NVIDIA GeForce GTX 1660 Super (6 GB VRAM) with CUDA acceleration for model fine-tuning, SAM 2 inference, and 3D simulation rendering."),
+        ("3. Software & Simulation Stack: ", "Python 3.10+, PyTorch, GDAL, Rasterio, GeoPandas, Shapely, Blender 4.x (bpy automation), and Unreal Engine 5."),
+        ("4. Earth Observation & LiDAR Data: ", "Free public access to SpaceNet 2 Las Vegas imagery, GlobalBuildingAtlas height products, USGS 3DEP LiDAR point clouds, and AWS Terrarium DEM tiles."),
+        ("5. Hardware-in-the-Loop Demonstration (Optional): ", "An optional physical quadrotor or Pixhawk flight controller telemetry link may be incorporated if lab equipment is available.")
     ]
     p_first_eq = c_equip.paragraphs[0]
     for idx, (title, desc) in enumerate(equip_items):
@@ -637,13 +667,13 @@ def build_proposal_document(output_docx_path):
     set_cell_margins(c_ben, top=55, bottom=55, left=90, right=90)
     
     benefits = [
-        ("1. Zero Risk and Low Cost: ", "Allows developing and testing drone swarm coordination safely on a computer without risking expensive drone crashes or physical injuries."),
-        ("2. Repeatable Testing: ", "Allows running the exact same disaster mission dozens of times under controlled conditions to systematically test and improve the AI."),
-        ("3. Prepares Drones for Real Hazards: ", "Trains drones to safely handle unexpected emergencies like sudden wind gusts, moving obstacles, thin overhead power lines, and motor failures."),
-        ("4. Connects Satellite Data with Robotics: ", "Demonstrates a practical way to use Space Science satellite photos and elevation maps directly in autonomous drone navigation."),
-        ("5. Useful for Disaster Relief & Search and Rescue: ", "Helps search-and-rescue teams locate survivors, map earthquake damage, or assess flooded areas quickly."),
-        ("6. Saves Flight Time and Battery: ", "Teaches drones to pick efficient flight paths, helping them complete missions faster and extend battery life."),
-        ("7. Foundation for Future IST Projects: ", "Creates a reusable 3D simulation platform that future students and faculty at IST can use for subsequent drone and AI research.")
+        ("1. Risk-Free, Low-Cost UAV Swarm Development: ", "Allows developing and testing autonomous multi-UAV navigation in an accurate virtual environment without the cost and safety risks of physical drone crashes."),
+        ("2. Scientific Repeatability: ", "Provides a controlled, reproducible 3D simulation testbed where flight experiments can be repeated under identical environmental conditions for rigorous evaluation."),
+        ("3. Integration of Space Science & Autonomous Robotics: ", "Demonstrates a practical, automated workflow for converting satellite Earth observation data and elevation models directly into operational assets for autonomous aerial systems."),
+        ("4. Grounded, Defensible Elevation Modeling: ", "Solves the building height problem cleanly by using GlobalBuildingAtlas priors validated against USGS 3DEP LiDAR, establishing a credible academic methodology."),
+        ("5. Search and Rescue & Disaster Assessment Utility: ", "Reconstructed digital twins can be rapidly generated for post-disaster scenarios (earthquake damage, flood monitoring) to plan safe autonomous drone flight corridors."),
+        ("6. Energy-Efficient Swarm Navigation: ", "Multi-agent reinforcement learning optimizes flight paths to minimize battery consumption and ensure collision-free operational safety."),
+        ("7. Permanent Research Asset for IST: ", "Delivers an open, modular 3D geospatial reconstruction and UAV simulation pipeline that future students and faculty at IST can extend.")
     ]
     p_first_b = c_ben.paragraphs[0]
     for idx, (title, desc) in enumerate(benefits):
@@ -665,7 +695,7 @@ def build_proposal_document(output_docx_path):
     p_cert.paragraph_format.line_spacing = 1.10
     
     cert_text1 = (
-        "It is certified that the FYP titled “Multi-Agent Deep Reinforcement Learning for UAV Swarm Navigation in a Geospatial Digital Twin” "
+        f"It is certified that the FYP titled “{proj_title_v3}” "
         "has been approved and is being undertaken by the above-mentioned students (Mashaf Majeed Janjua, Reg. No. 230601017, and Haider Taqveen, "
         "Reg. No. 230601020) as their Final Year Project."
     )
@@ -758,7 +788,7 @@ def build_proposal_document(output_docx_path):
     # Save DOCX
     os.makedirs(os.path.dirname(output_docx_path), exist_ok=True)
     doc.save(output_docx_path)
-    print(f"SUCCESS: Generated simplified DOCX at {output_docx_path}")
+    print(f"SUCCESS: Generated Version 3.0 DOCX at {output_docx_path}")
 
 def convert_docx_to_pdf(docx_path, pdf_path):
     """Uses Word COM automation to export pristine PDF."""
@@ -772,7 +802,7 @@ def convert_docx_to_pdf(docx_path, pdf_path):
         doc = word.Documents.Open(abs_docx)
         doc.SaveAs(abs_pdf, FileFormat=17) # 17 = wdFormatPDF
         doc.Close(False)
-        print(f"SUCCESS: Exported simplified PDF at {pdf_path}")
+        print(f"SUCCESS: Exported Version 3.0 PDF at {pdf_path}")
     finally:
         word.Quit()
 
