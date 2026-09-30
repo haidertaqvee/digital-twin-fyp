@@ -1,0 +1,16 @@
+{
+  "name": "Las_Vegas_Urban_Core_ROI",
+  "center": [
+    -115.26536777294595,
+    36.12829769972975
+  ],
+  "bbox_wgs84": [
+    -115.27336777294595,
+    36.12129769972975,
+    -115.25736777294595,
+    36.13529769972975
+  ],
+  "approx_area_km2": 2.25,
+  "primary_tile": "buildings_AOI_2_Vegas_img1480.geojson",
+  "seed_buildings": 75
+}

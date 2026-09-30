@@ -2,6 +2,10 @@ data/raw/
 data/interim/*
 !data/interim/.gitkeep
 data/processed/*
+data/roi/imagery/
+data/roi/masks/
+data/roi/vectors/
+data/roi/dem/
 models/
 terratwin_sos_archive/
 __pycache__/
