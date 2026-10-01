@@ -153,12 +153,12 @@ def extract_roi():
 
     # 3. Clip USGS 1m DEM to ROI
     print("\n[Step 3] Clipping USGS 1m DEM Terrain to Development ROI...")
-    dem_src_path = os.path.join(DATA_DIR, "dem", "USGS_1M_11_x65y400_NV_Las_Vegas_Region_2016_A16.tif")
+    dem_filename = config.get("dem_tile", "USGS_1M_11_x66y402_NV_Las_Vegas_Region_2016_A16.tif")
+    dem_src_path = os.path.join(DATA_DIR, "dem", dem_filename)
     dem_roi_path = os.path.join(out_dem_dir, "usgs_1m_dem_las_vegas_roi.tif")
     
     with rasterio.open(dem_src_path) as dem_src:
         dem_crs = dem_src.crs
-        # Reproject WGS84 bbox to DEM CRS (EPSG:26911)
         utm_bbox = transform_bounds("EPSG:4326", dem_crs, bbox[0], bbox[1], bbox[2], bbox[3])
         window = from_bounds(*utm_bbox, transform=dem_src.transform)
         dem_data = dem_src.read(1, window=window)
@@ -178,7 +178,32 @@ def extract_roi():
         print(f"  --> Elevation Range in ROI: {float(dem_data.min()):.2f}m to {float(dem_data.max()):.2f}m NAVD88")
         print(f"  --> Saved to: {dem_roi_path}")
 
-    # 4. Save ROI Manifest
+    # 4. Clip USGS 2016 QL1 LiDAR to ROI
+    print("\n[Step 4] Clipping USGS 2016 QL1 LiDAR Point Cloud to Development ROI...")
+    import laspy
+    from pyproj import Transformer
+    out_lidar_dir = os.path.join(ROI_DIR, "lidar")
+    os.makedirs(out_lidar_dir, exist_ok=True)
+    lidar_filename = config.get("lidar_tile", "USGS_LPC_NV_Las_Vegas_Region_2016_A16_12431.laz")
+    lidar_src_path = os.path.join(DATA_DIR, "lidar", lidar_filename)
+    lidar_roi_path = os.path.join(out_lidar_dir, "usgs_ql1_lidar_las_vegas_roi.laz")
+
+    with laspy.open(lidar_src_path) as l_reader:
+        trans_to_lidar = Transformer.from_crs("EPSG:4326", "EPSG:6521", always_xy=True)
+        roi_lidar_min = trans_to_lidar.transform(bbox[0], bbox[1])
+        roi_lidar_max = trans_to_lidar.transform(bbox[2], bbox[3])
+        
+        # Read points & subset
+        las = l_reader.read()
+        mask_x = (las.x >= roi_lidar_min[0]) & (las.x <= roi_lidar_max[0])
+        mask_y = (las.y >= roi_lidar_min[1]) & (las.y <= roi_lidar_max[1])
+        roi_las = las[mask_x & mask_y]
+        roi_las.write(lidar_roi_path)
+
+        print(f"  --> LiDAR Points in ROI: {len(roi_las):,d} (Ground & Building 3D returns)")
+        print(f"  --> Saved to: {lidar_roi_path}")
+
+    # 5. Save ROI Manifest
     manifest = {
         "roi_name": config["name"],
         "bbox_wgs84": bbox,
@@ -186,6 +211,8 @@ def extract_roi():
         "total_tiles": len(processed_records),
         "total_buildings": total_buildings,
         "dem_file": os.path.basename(dem_roi_path),
+        "lidar_file": os.path.basename(lidar_roi_path),
+        "lidar_points": len(roi_las),
         "tiles": processed_records
     }
     manifest_path = os.path.join(ROI_DIR, "roi_manifest.json")

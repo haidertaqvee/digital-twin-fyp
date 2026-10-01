@@ -1,435 +1,619 @@
 {
-  "roi_name": "Las_Vegas_Urban_Core_ROI",
+  "roi_name": "Las_Vegas_North_Summerlin_ROI",
   "bbox_wgs84": [
-    -115.27336777294595,
-    36.12129769972975,
-    -115.25736777294595,
-    36.13529769972975
+    -115.20754,
+    36.24673,
+    -115.18898,
+    36.26153
   ],
   "bbox_utm11n": [
-    655358.2360490575,
-    3998782.714003368,
-    656825.8721631517,
-    4000361.481044371
+    661023.0292600841,
+    4012804.7887491696,
+    662721.2071882107,
+    4014477.6632366576
   ],
-  "total_tiles": 32,
-  "total_buildings": 1278,
+  "total_tiles": 46,
+  "total_buildings": 1609,
   "dem_file": "usgs_1m_dem_las_vegas_roi.tif",
+  "lidar_file": "usgs_ql1_lidar_las_vegas_roi.laz",
+  "lidar_points": 50138267,
   "tiles": [
     {
-      "tile_id": "AOI_2_Vegas_img1167",
-      "rgb_file": "rgb_AOI_2_Vegas_img1167.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1167.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1167.geojson",
-      "building_count": 4,
+      "tile_id": "AOI_2_Vegas_img3896",
+      "rgb_file": "rgb_AOI_2_Vegas_img3896.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img3896.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img3896.geojson",
+      "building_count": 5,
       "bounds": [
-        -115.2741726,
-        36.1282976997,
-        -115.2724176,
-        36.1300526997
+        -115.2092376,
+        36.2581677,
+        -115.2074826,
+        36.2599227
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1170",
-      "rgb_file": "rgb_AOI_2_Vegas_img1170.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1170.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1170.geojson",
-      "building_count": 38,
+      "tile_id": "AOI_2_Vegas_img3971",
+      "rgb_file": "rgb_AOI_2_Vegas_img3971.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img3971.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img3971.geojson",
+      "building_count": 36,
       "bounds": [
-        -115.2741726,
-        36.1335626997,
-        -115.2724176,
-        36.1353176997
+        -115.2074826,
+        36.2493927,
+        -115.2057276,
+        36.2511477
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1233",
-      "rgb_file": "rgb_AOI_2_Vegas_img1233.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1233.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1233.geojson",
-      "building_count": 62,
+      "tile_id": "AOI_2_Vegas_img3972",
+      "rgb_file": "rgb_AOI_2_Vegas_img3972.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img3972.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img3972.geojson",
+      "building_count": 49,
       "bounds": [
-        -115.2724176,
-        36.1318076997,
-        -115.2706626,
-        36.1335626997
+        -115.2074826,
+        36.2511477,
+        -115.2057276,
+        36.2529027
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1234",
-      "rgb_file": "rgb_AOI_2_Vegas_img1234.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1234.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1234.geojson",
-      "building_count": 58,
+      "tile_id": "AOI_2_Vegas_img3974",
+      "rgb_file": "rgb_AOI_2_Vegas_img3974.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img3974.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img3974.geojson",
+      "building_count": 47,
       "bounds": [
-        -115.2724176,
-        36.1335626997,
-        -115.2706626,
-        36.1353176997
+        -115.2074826,
+        36.2546577,
+        -115.2057276,
+        36.2564127
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1292",
-      "rgb_file": "rgb_AOI_2_Vegas_img1292.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1292.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1292.geojson",
-      "building_count": 9,
-      "bounds": [
-        -115.2706626,
-        36.1247876997,
-        -115.2689076,
-        36.1265426997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1293",
-      "rgb_file": "rgb_AOI_2_Vegas_img1293.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1293.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1293.geojson",
-      "building_count": 40,
-      "bounds": [
-        -115.2706626,
-        36.1265426997,
-        -115.2689076,
-        36.1282976997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1294",
-      "rgb_file": "rgb_AOI_2_Vegas_img1294.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1294.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1294.geojson",
-      "building_count": 34,
-      "bounds": [
-        -115.2706626,
-        36.1282976997,
-        -115.2689076,
-        36.1300526997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1295",
-      "rgb_file": "rgb_AOI_2_Vegas_img1295.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1295.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1295.geojson",
-      "building_count": 53,
-      "bounds": [
-        -115.2706626,
-        36.1300526997,
-        -115.2689076,
-        36.1318076997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1357",
-      "rgb_file": "rgb_AOI_2_Vegas_img1357.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1357.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1357.geojson",
-      "building_count": 59,
-      "bounds": [
-        -115.2689076,
-        36.1282976997,
-        -115.2671526,
-        36.1300526997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1358",
-      "rgb_file": "rgb_AOI_2_Vegas_img1358.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1358.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1358.geojson",
-      "building_count": 67,
-      "bounds": [
-        -115.2689076,
-        36.1300526997,
-        -115.2671526,
-        36.1318076997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1359",
-      "rgb_file": "rgb_AOI_2_Vegas_img1359.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1359.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1359.geojson",
-      "building_count": 48,
-      "bounds": [
-        -115.2689076,
-        36.1318076997,
-        -115.2671526,
-        36.1335626997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1418",
-      "rgb_file": "rgb_AOI_2_Vegas_img1418.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1418.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1418.geojson",
-      "building_count": 70,
-      "bounds": [
-        -115.2671526,
-        36.1265426997,
-        -115.2653976,
-        36.1282976997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1419",
-      "rgb_file": "rgb_AOI_2_Vegas_img1419.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1419.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1419.geojson",
-      "building_count": 62,
-      "bounds": [
-        -115.2671526,
-        36.1282976997,
-        -115.2653976,
-        36.1300526997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1420",
-      "rgb_file": "rgb_AOI_2_Vegas_img1420.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1420.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1420.geojson",
-      "building_count": 68,
-      "bounds": [
-        -115.2671526,
-        36.1300526997,
-        -115.2653976,
-        36.1318076997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1480",
-      "rgb_file": "rgb_AOI_2_Vegas_img1480.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1480.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1480.geojson",
-      "building_count": 75,
-      "bounds": [
-        -115.2653976,
-        36.1265426997,
-        -115.2636426,
-        36.1282976997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1481",
-      "rgb_file": "rgb_AOI_2_Vegas_img1481.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1481.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1481.geojson",
-      "building_count": 60,
-      "bounds": [
-        -115.2653976,
-        36.1282976997,
-        -115.2636426,
-        36.1300526997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1483",
-      "rgb_file": "rgb_AOI_2_Vegas_img1483.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1483.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1483.geojson",
-      "building_count": 44,
-      "bounds": [
-        -115.2653976,
-        36.1318076997,
-        -115.2636426,
-        36.1335626997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1484",
-      "rgb_file": "rgb_AOI_2_Vegas_img1484.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1484.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1484.geojson",
-      "building_count": 37,
-      "bounds": [
-        -115.2653976,
-        36.1335626997,
-        -115.2636426,
-        36.1353176997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1541",
-      "rgb_file": "rgb_AOI_2_Vegas_img1541.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1541.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1541.geojson",
-      "building_count": 19,
-      "bounds": [
-        -115.2636426,
-        36.1247876997,
-        -115.2618876,
-        36.1265426997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1542",
-      "rgb_file": "rgb_AOI_2_Vegas_img1542.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1542.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1542.geojson",
-      "building_count": 61,
-      "bounds": [
-        -115.2636426,
-        36.1265426997,
-        -115.2618876,
-        36.1282976997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1544",
-      "rgb_file": "rgb_AOI_2_Vegas_img1544.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1544.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1544.geojson",
-      "building_count": 57,
-      "bounds": [
-        -115.2636426,
-        36.1300526997,
-        -115.2618876,
-        36.1318076997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1545",
-      "rgb_file": "rgb_AOI_2_Vegas_img1545.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1545.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1545.geojson",
-      "building_count": 42,
-      "bounds": [
-        -115.2636426,
-        36.1318076997,
-        -115.2618876,
-        36.1335626997
-      ]
-    },
-    {
-      "tile_id": "AOI_2_Vegas_img1546",
-      "rgb_file": "rgb_AOI_2_Vegas_img1546.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1546.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1546.geojson",
+      "tile_id": "AOI_2_Vegas_img3975",
+      "rgb_file": "rgb_AOI_2_Vegas_img3975.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img3975.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img3975.geojson",
       "building_count": 45,
       "bounds": [
-        -115.2636426,
-        36.1335626997,
-        -115.2618876,
-        36.1353176997
+        -115.2074826,
+        36.2564127,
+        -115.2057276,
+        36.2581677
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1603",
-      "rgb_file": "rgb_AOI_2_Vegas_img1603.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1603.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1603.geojson",
-      "building_count": 7,
+      "tile_id": "AOI_2_Vegas_img4049",
+      "rgb_file": "rgb_AOI_2_Vegas_img4049.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4049.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4049.geojson",
+      "building_count": 52,
       "bounds": [
-        -115.2618876,
-        36.1247876997,
-        -115.2601326,
-        36.1265426997
+        -115.2057276,
+        36.2476377,
+        -115.2039726,
+        36.2493927
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1604",
-      "rgb_file": "rgb_AOI_2_Vegas_img1604.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1604.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1604.geojson",
-      "building_count": 23,
+      "tile_id": "AOI_2_Vegas_img4050",
+      "rgb_file": "rgb_AOI_2_Vegas_img4050.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4050.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4050.geojson",
+      "building_count": 53,
       "bounds": [
-        -115.2618876,
-        36.1265426997,
-        -115.2601326,
-        36.1282976997
+        -115.2057276,
+        36.2493927,
+        -115.2039726,
+        36.2511477
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1605",
-      "rgb_file": "rgb_AOI_2_Vegas_img1605.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1605.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1605.geojson",
-      "building_count": 22,
+      "tile_id": "AOI_2_Vegas_img4051",
+      "rgb_file": "rgb_AOI_2_Vegas_img4051.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4051.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4051.geojson",
+      "building_count": 58,
       "bounds": [
-        -115.2618876,
-        36.1282976997,
-        -115.2601326,
-        36.1300526997
+        -115.2057276,
+        36.2511477,
+        -115.2039726,
+        36.2529027
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1606",
-      "rgb_file": "rgb_AOI_2_Vegas_img1606.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1606.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1606.geojson",
-      "building_count": 28,
+      "tile_id": "AOI_2_Vegas_img4052",
+      "rgb_file": "rgb_AOI_2_Vegas_img4052.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4052.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4052.geojson",
+      "building_count": 55,
       "bounds": [
-        -115.2618876,
-        36.1300526997,
-        -115.2601326,
-        36.1318076997
+        -115.2057276,
+        36.2529027,
+        -115.2039726,
+        36.2546577
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1668",
-      "rgb_file": "rgb_AOI_2_Vegas_img1668.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1668.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1668.geojson",
-      "building_count": 23,
+      "tile_id": "AOI_2_Vegas_img4127",
+      "rgb_file": "rgb_AOI_2_Vegas_img4127.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4127.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4127.geojson",
+      "building_count": 21,
       "bounds": [
-        -115.2601326,
-        36.1300526997,
-        -115.2583776,
-        36.1318076997
+        -115.2039726,
+        36.2458827,
+        -115.2022176,
+        36.2476377
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1669",
-      "rgb_file": "rgb_AOI_2_Vegas_img1669.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1669.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1669.geojson",
+      "tile_id": "AOI_2_Vegas_img4128",
+      "rgb_file": "rgb_AOI_2_Vegas_img4128.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4128.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4128.geojson",
+      "building_count": 51,
+      "bounds": [
+        -115.2039726,
+        36.2476377,
+        -115.2022176,
+        36.2493927
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4130",
+      "rgb_file": "rgb_AOI_2_Vegas_img4130.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4130.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4130.geojson",
+      "building_count": 43,
+      "bounds": [
+        -115.2039726,
+        36.2511477,
+        -115.2022176,
+        36.2529027
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4133",
+      "rgb_file": "rgb_AOI_2_Vegas_img4133.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4133.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4133.geojson",
+      "building_count": 65,
+      "bounds": [
+        -115.2039726,
+        36.2564127,
+        -115.2022176,
+        36.2581677
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4206",
+      "rgb_file": "rgb_AOI_2_Vegas_img4206.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4206.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4206.geojson",
+      "building_count": 24,
+      "bounds": [
+        -115.2022176,
+        36.2458827,
+        -115.2004626,
+        36.2476377
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4207",
+      "rgb_file": "rgb_AOI_2_Vegas_img4207.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4207.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4207.geojson",
+      "building_count": 52,
+      "bounds": [
+        -115.2022176,
+        36.2476377,
+        -115.2004626,
+        36.2493927
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4208",
+      "rgb_file": "rgb_AOI_2_Vegas_img4208.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4208.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4208.geojson",
+      "building_count": 48,
+      "bounds": [
+        -115.2022176,
+        36.2493927,
+        -115.2004626,
+        36.2511477
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4209",
+      "rgb_file": "rgb_AOI_2_Vegas_img4209.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4209.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4209.geojson",
+      "building_count": 45,
+      "bounds": [
+        -115.2022176,
+        36.2511477,
+        -115.2004626,
+        36.2529027
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4210",
+      "rgb_file": "rgb_AOI_2_Vegas_img4210.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4210.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4210.geojson",
+      "building_count": 46,
+      "bounds": [
+        -115.2022176,
+        36.2529027,
+        -115.2004626,
+        36.2546577
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4211",
+      "rgb_file": "rgb_AOI_2_Vegas_img4211.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4211.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4211.geojson",
+      "building_count": 47,
+      "bounds": [
+        -115.2022176,
+        36.2546577,
+        -115.2004626,
+        36.2564127
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4286",
+      "rgb_file": "rgb_AOI_2_Vegas_img4286.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4286.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4286.geojson",
+      "building_count": 52,
+      "bounds": [
+        -115.2004626,
+        36.2476377,
+        -115.1987076,
+        36.2493927
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4287",
+      "rgb_file": "rgb_AOI_2_Vegas_img4287.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4287.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4287.geojson",
+      "building_count": 56,
+      "bounds": [
+        -115.2004626,
+        36.2493927,
+        -115.1987076,
+        36.2511477
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4288",
+      "rgb_file": "rgb_AOI_2_Vegas_img4288.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4288.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4288.geojson",
+      "building_count": 43,
+      "bounds": [
+        -115.2004626,
+        36.2511477,
+        -115.1987076,
+        36.2529027
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4290",
+      "rgb_file": "rgb_AOI_2_Vegas_img4290.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4290.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4290.geojson",
+      "building_count": 55,
+      "bounds": [
+        -115.2004626,
+        36.2546577,
+        -115.1987076,
+        36.2564127
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4291",
+      "rgb_file": "rgb_AOI_2_Vegas_img4291.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4291.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4291.geojson",
+      "building_count": 59,
+      "bounds": [
+        -115.2004626,
+        36.2564127,
+        -115.1987076,
+        36.2581677
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4369",
+      "rgb_file": "rgb_AOI_2_Vegas_img4369.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4369.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4369.geojson",
+      "building_count": 45,
+      "bounds": [
+        -115.1987076,
+        36.2546577,
+        -115.1969526,
+        36.2564127
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4370",
+      "rgb_file": "rgb_AOI_2_Vegas_img4370.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4370.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4370.geojson",
+      "building_count": 39,
+      "bounds": [
+        -115.1987076,
+        36.2564127,
+        -115.1969526,
+        36.2581677
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4371",
+      "rgb_file": "rgb_AOI_2_Vegas_img4371.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4371.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4371.geojson",
       "building_count": 27,
       "bounds": [
-        -115.2601326,
-        36.1318076997,
-        -115.2583776,
-        36.1335626997
+        -115.1987076,
+        36.2581677,
+        -115.1969526,
+        36.2599227
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1727",
-      "rgb_file": "rgb_AOI_2_Vegas_img1727.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1727.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1727.geojson",
-      "building_count": 1,
+      "tile_id": "AOI_2_Vegas_img4447",
+      "rgb_file": "rgb_AOI_2_Vegas_img4447.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4447.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4447.geojson",
+      "building_count": 15,
       "bounds": [
-        -115.2583776,
-        36.1247876997,
-        -115.2566226,
-        36.1265426997
+        -115.1969526,
+        36.2529027,
+        -115.1951976,
+        36.2546577
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1730",
-      "rgb_file": "rgb_AOI_2_Vegas_img1730.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1730.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1730.geojson",
+      "tile_id": "AOI_2_Vegas_img4448",
+      "rgb_file": "rgb_AOI_2_Vegas_img4448.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4448.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4448.geojson",
+      "building_count": 38,
+      "bounds": [
+        -115.1969526,
+        36.2546577,
+        -115.1951976,
+        36.2564127
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4449",
+      "rgb_file": "rgb_AOI_2_Vegas_img4449.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4449.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4449.geojson",
+      "building_count": 37,
+      "bounds": [
+        -115.1969526,
+        36.2564127,
+        -115.1951976,
+        36.2581677
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4450",
+      "rgb_file": "rgb_AOI_2_Vegas_img4450.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4450.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4450.geojson",
+      "building_count": 41,
+      "bounds": [
+        -115.1969526,
+        36.2581677,
+        -115.1951976,
+        36.2599227
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4524",
+      "rgb_file": "rgb_AOI_2_Vegas_img4524.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4524.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4524.geojson",
+      "building_count": 7,
+      "bounds": [
+        -115.1951976,
+        36.2493927,
+        -115.1934426,
+        36.2511477
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4525",
+      "rgb_file": "rgb_AOI_2_Vegas_img4525.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4525.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4525.geojson",
+      "building_count": 7,
+      "bounds": [
+        -115.1951976,
+        36.2511477,
+        -115.1934426,
+        36.2529027
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4526",
+      "rgb_file": "rgb_AOI_2_Vegas_img4526.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4526.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4526.geojson",
+      "building_count": 11,
+      "bounds": [
+        -115.1951976,
+        36.2529027,
+        -115.1934426,
+        36.2546577
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4528",
+      "rgb_file": "rgb_AOI_2_Vegas_img4528.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4528.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4528.geojson",
+      "building_count": 27,
+      "bounds": [
+        -115.1951976,
+        36.2564127,
+        -115.1934426,
+        36.2581677
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4602",
+      "rgb_file": "rgb_AOI_2_Vegas_img4602.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4602.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4602.geojson",
+      "building_count": 26,
+      "bounds": [
+        -115.1934426,
+        36.2476377,
+        -115.1916876,
+        36.2493927
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4606",
+      "rgb_file": "rgb_AOI_2_Vegas_img4606.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4606.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4606.geojson",
+      "building_count": 27,
+      "bounds": [
+        -115.1934426,
+        36.2546577,
+        -115.1916876,
+        36.2564127
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4607",
+      "rgb_file": "rgb_AOI_2_Vegas_img4607.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4607.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4607.geojson",
+      "building_count": 34,
+      "bounds": [
+        -115.1934426,
+        36.2564127,
+        -115.1916876,
+        36.2581677
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4608",
+      "rgb_file": "rgb_AOI_2_Vegas_img4608.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4608.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4608.geojson",
+      "building_count": 32,
+      "bounds": [
+        -115.1934426,
+        36.2581677,
+        -115.1916876,
+        36.2599227
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4682",
+      "rgb_file": "rgb_AOI_2_Vegas_img4682.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4682.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4682.geojson",
+      "building_count": 25,
+      "bounds": [
+        -115.1916876,
+        36.2493927,
+        -115.1899326,
+        36.2511477
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4684",
+      "rgb_file": "rgb_AOI_2_Vegas_img4684.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4684.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4684.geojson",
+      "building_count": 8,
+      "bounds": [
+        -115.1916876,
+        36.2529027,
+        -115.1899326,
+        36.2546577
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4685",
+      "rgb_file": "rgb_AOI_2_Vegas_img4685.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4685.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4685.geojson",
       "building_count": 18,
       "bounds": [
-        -115.2583776,
-        36.1300526997,
-        -115.2566226,
-        36.1318076997
+        -115.1916876,
+        36.2546577,
+        -115.1899326,
+        36.2564127
       ]
     },
     {
-      "tile_id": "AOI_2_Vegas_img1731",
-      "rgb_file": "rgb_AOI_2_Vegas_img1731.tif",
-      "mask_file": "mask_bin_AOI_2_Vegas_img1731.tif",
-      "vector_file": "buildings_AOI_2_Vegas_img1731.geojson",
-      "building_count": 17,
+      "tile_id": "AOI_2_Vegas_img4762",
+      "rgb_file": "rgb_AOI_2_Vegas_img4762.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4762.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4762.geojson",
+      "building_count": 15,
       "bounds": [
-        -115.2583776,
-        36.1318076997,
-        -115.2566226,
-        36.1335626997
+        -115.1899326,
+        36.2511477,
+        -115.1881776,
+        36.2529027
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4764",
+      "rgb_file": "rgb_AOI_2_Vegas_img4764.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4764.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4764.geojson",
+      "building_count": 4,
+      "bounds": [
+        -115.1899326,
+        36.2546577,
+        -115.1881776,
+        36.2564127
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4765",
+      "rgb_file": "rgb_AOI_2_Vegas_img4765.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4765.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4765.geojson",
+      "building_count": 12,
+      "bounds": [
+        -115.1899326,
+        36.2564127,
+        -115.1881776,
+        36.2581677
+      ]
+    },
+    {
+      "tile_id": "AOI_2_Vegas_img4766",
+      "rgb_file": "rgb_AOI_2_Vegas_img4766.tif",
+      "mask_file": "mask_bin_AOI_2_Vegas_img4766.tif",
+      "vector_file": "buildings_AOI_2_Vegas_img4766.geojson",
+      "building_count": 7,
+      "bounds": [
+        -115.1899326,
+        36.2581677,
+        -115.1881776,
+        36.2599227
       ]
     }
   ]

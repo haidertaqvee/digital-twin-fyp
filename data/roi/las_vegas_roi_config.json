@@ -1,16 +1,23 @@
 {
-  "name": "Las_Vegas_Urban_Core_ROI",
+  "name": "Las_Vegas_North_Summerlin_ROI",
   "center": [
-    -115.26536777294595,
-    36.12829769972975
+    -115.19826,
+    36.25413
   ],
   "bbox_wgs84": [
-    -115.27336777294595,
-    36.12129769972975,
-    -115.25736777294595,
-    36.13529769972975
+    -115.20754,
+    36.24673,
+    -115.18898,
+    36.26153
   ],
-  "approx_area_km2": 2.25,
-  "primary_tile": "buildings_AOI_2_Vegas_img1480.geojson",
-  "seed_buildings": 75
+  "bbox_utm11n": [
+    661053.4,
+    4012805.2,
+    662690.3,
+    4014477.1
+  ],
+  "approx_area_km2": 2.74,
+  "description": "True 4-way multi-modal alignment: SpaceNet 2 (46 tiles, 1,608 buildings), USGS QL1 LiDAR (50.1M points), USGS 1m DEM (x66y402), and GBA (2,396 structures).",
+  "lidar_tile": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_12431.laz",
+  "dem_tile": "USGS_1M_11_x66y402_NV_Las_Vegas_Region_2016_A16.tif"
 }
