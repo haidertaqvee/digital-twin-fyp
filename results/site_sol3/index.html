@@ -7,7 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="sol3_mark.svg">
 <meta name="claude:search" content="Landing page for SOL-3, a startup building a digital twin of the planet from satellite data and AI. Scrolling travels from a violet glow ring in deep space to a realistic day-and-night Earth, then zooms down to a 4 by 4 km pilot city where the AI model's building outlines appear. Below are model scores by building size, training curves, LiDAR results, downloads and project steps. Black and violet space styling, like a scroll-driven space product page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#07040f;--bg2:#0e0820;--panel:#140c2b;--line:#2a1d4d;--ink:#f1ecff;--dim:#a99cc9;--vio:#9b6bff;--vio2:#c4a6ff;--sky:#4cc9ff}
 :root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
@@ -164,6 +164,21 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid 
 @keyframes orbIn{to{stroke-dashoffset:0}}
 @keyframes plIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.hero-logo .orb{animation:none;stroke-dashoffset:0}.hero-logo .pl,.hero-logo .sun{animation:none;opacity:1}}
+
+/* hero status plate: flat dark teal, thin edge, no glow; reads like a mission-control readout */
+.plate{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:7px 12px 7px 10px;border-radius:4px;
+  background:rgba(6,38,40,.72);border:1px solid rgba(45,212,191,.38);color:#bdf3ea;
+  font:500 12.5px/1 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.plate span,.plate b{white-space:nowrap}
+.gal figure:has(img[src^="r2_"]){flex-basis:min(920px,88%)}
+.gal img[src^="r2_"]{aspect-ratio:3/1!important;height:auto!important;object-fit:contain!important;background:#05040c}
+.plate b{font-weight:700;color:#2dd4bf;letter-spacing:.14em;font-size:11px}
+.plate i{position:relative;width:7px;height:7px;border-radius:50%;background:#2dd4bf}
+.plate i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #2dd4bf;opacity:0;animation:livePing 2.4s ease-out infinite}
+.plate .sep{width:1px;height:12px;background:rgba(45,212,191,.35)}
+@keyframes livePing{0%{transform:scale(.5);opacity:.9}80%,100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.plate i::after{animation:none}}
+@media (max-width:520px){.plate .sep,.plate span:last-child{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
@@ -258,7 +273,7 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid 
     <circle class="pl p3" cx="847.8" cy="111.4" r="16" fill="#2f7cf6"/>
     <circle cx="842.8" cy="106.4" r="5" fill="#9cc4ff" opacity=".55"/>
   </g></svg>
-        <div class="chip"><i></i><span>Round 1 model: IoU 0.839 · DINOv3 training</span></div>
+        <div class="plate" role="status"><i aria-hidden="true"></i><b>LIVE</b><span>Pilot city: Las Vegas</span><span class="sep" aria-hidden="true"></span><span>6,933 buildings mapped</span><span class="sep" aria-hidden="true"></span><span>Model IoU 0.848</span></div>
         <h1>A digital twin of the planet, powered by satellite data and AI</h1>
         <p class="lede">We turn satellite imagery into semantic 3D maps: every building detected from orbit, each given a structure and an address. Scroll to fly in.</p>
       </div>
@@ -295,13 +310,13 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid 
 <section class="wrap" aria-label="Key figures"><div class="figs" id="figs"></div></section>
 
 <section class="band" id="model" style="margin-top:56px"><div class="wrap">
-  <h2>Latest model: IoU 0.839, and 91% of very large buildings found</h2>
-  <p class="lede">Round 1 against the earlier model, both on the same 135 SpaceNet test tiles neither trained on, with 8-flip averaging. "Found" means one predicted shape matches the building at IoU 0.5 or better, so a building marked in two halves counts as missed.</p>
+  <h2>Latest model: IoU 0.848, and 97% of houses and medium buildings found</h2>
+  <p class="lede">The DINOv3 satellite model against round 1, both on the same 135 SpaceNet test tiles neither trained on, with 8-flip averaging. "Found" means one predicted shape matches the building at IoU 0.5 or better, so a building marked in two halves counts as missed.</p>
   <div class="two">
     <div class="card">
-      <div class="legend"><span style="--c:var(--vio)">Earlier model</span><span style="--c:#f2c14e">Round 1 (latest)</span></div>
+      <div class="legend"><span style="--c:var(--vio)">Round 1</span><span style="--c:#f2c14e">DINOv3 (latest)</span></div>
       <div class="bars" id="sizebars"></div>
-      <p class="note">The test tiles hold only 68 buildings over 1,000 m², so those two rows move with a few buildings. Round 1 trains on all 3,851 SpaceNet tiles stitched whole, with an edge channel, big-building weighting and synthetic shadows. Next: a DINOv3 satellite encoder (training now). Some "extra" pixels are real houses the labels miss.</p>
+      <p class="note">The test tiles hold only 68 buildings over 1,000 m², so those two rows move with a few buildings. Both train on all 3,851 SpaceNet tiles stitched whole, with an edge channel, big-building weighting and synthetic shadows; DINOv3 swaps in an encoder pre-trained on satellite imagery and wins on 99 of 125 test tiles. Some "extra" pixels are real houses the labels miss.</p>
     </div>
     <div class="card">
       <h3>Training of the latest model</h3>
@@ -356,10 +371,10 @@ const num = (v, d = 3) => (v == null || isNaN(+v)) ? '–' : (+v).toFixed(d);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- page data ---------- */
-Promise.all(['data.json', 'evals.json', 'r1_training.json', 'r1_shots.json'].map(f => fetch(f, { cache: 'no-cache' }).then(r => r.json()))).then(([D, E, TR1, SH1]) => {
+Promise.all(['data.json', 'evals.json', 'r2_training.json', 'r1_shots.json', 'r2_shots.json'].map(f => fetch(f, { cache: 'no-cache' }).then(r => r.json()))).then(([D, E, TR1, SH1, SH2]) => {
   const rows = k => Array.isArray(D[k]) ? D[k] : ((D[k] && D[k].rows) || []);
   const ev = Object.fromEntries(E.map(e => [e.run, e]));
-  const base = ev.old_unet, tta = ev.old_unet_tta, r1 = ev.round1_tta;
+  const base = ev.old_unet, prev = ev.round1_tta, r1 = ev.round2_dinov3_tta || ev.round1_tta, tta = ev.old_unet_tta;
   const dl = rows('downloads'), lid = dl.find(d => /LiDAR/i.test(d.item));
   const lidr = rows('lidar'), tuned = lidr[lidr.length - 1] || {}, first = lidr[0] || {};
 
@@ -370,9 +385,9 @@ Promise.all(['data.json', 'evals.json', 'r1_training.json', 'r1_shots.json'].map
     [lid ? lid.pct.toFixed(0) : '–', '%', 'of the study-area LiDAR downloaded'],
   ].map(([n, u, l, h]) => `<div class="fig${h ? ' hot' : ''}"><div class="n">${esc(n)}<small>${esc(u)}</small></div><div class="l">${esc(l)}</div></div>`).join('');
 
-  if (tta && r1) {
-    $('sizebars').innerHTML = Object.keys(tta.by_size).map(b => {
-      const a = tta.by_size[b], t = r1.by_size[b];
+  if (prev && r1) {
+    $('sizebars').innerHTML = Object.keys(prev.by_size).map(b => {
+      const a = prev.by_size[b], t = r1.by_size[b];
       return `<div class="bar"><div class="t"><span>${esc(b[0].toUpperCase() + b.slice(1))} <em>· ${a.buildings.toLocaleString()} buildings</em></span><span>${pct(a.found)} → <b class="up">${pct(t.found)}</b></span></div>
         <div class="track"><i style="width:${a.found * 100}%"></i></div><div class="track"><i class="g" style="width:${t.found * 100}%"></i></div></div>`;
     }).join('');
@@ -380,7 +395,8 @@ Promise.all(['data.json', 'evals.json', 'r1_training.json', 'r1_shots.json'].map
 
   const mt = rows('model_test');
   $('modeltab').tBodies[0].innerHTML = [
-    ...(r1 ? [{ model: 'Round 1: all tiles, edges, big-building weighting + 8-flip', ...r1.pixel, best: 1 }] : []),
+    ...(ev.round2_dinov3_tta ? [{ model: 'DINOv3 satellite encoder + 8-flip', ...ev.round2_dinov3_tta.pixel, best: 1 }] : []),
+    ...(prev ? [{ model: 'Round 1: all tiles, edges, big-building weighting + 8-flip', ...prev.pixel }] : []),
     ...(tta ? [{ model: 'Retrained + 8-flip averaging', ...tta.pixel }] : []),
     ...mt,
   ].map(r => `<tr class="${r.best ? 'best' : ''}"><td>${esc(r.model)}</td><td>${num(r.iou)}</td><td>${num(r.f1)}</td><td>${num(r.precision)}</td><td>${num(r.recall)}</td></tr>`).join('');
@@ -392,7 +408,7 @@ Promise.all(['data.json', 'evals.json', 'r1_training.json', 'r1_shots.json'].map
   const draw = () => {
     const W = svg.clientWidth, H = svg.clientHeight, p = { l: 42, r: 14, t: 12, b: 30 };
     if (!W || tr.length < 2) return;
-    const ys = tr.map(r => r.val_iou), lo = Math.floor(Math.min(...ys) * 10) / 10, hi = 0.85;  // round 1 curve
+    const ys = tr.map(r => r.val_iou), lo = Math.floor(Math.min(...ys) * 10) / 10, hi = 0.86;  // DINOv3 curve
     const x = i => p.l + (W - p.l - p.r) * i / (tr.length - 1), y = v => p.t + (H - p.t - p.b) * (1 - (v - lo) / (hi - lo));
     const path = tr.map((r, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(r.val_iou).toFixed(1)}`).join('');
     const grid = [lo, (lo + hi) / 2, hi].map(v => `<line x1="${p.l}" x2="${W - p.r}" y1="${y(v)}" y2="${y(v)}" stroke="#2a1d4d"/><text x="${p.l - 8}" y="${y(v) + 4}" text-anchor="end" fill="#a99cc9" font-size="12">${v.toFixed(2)}</text>`).join('');
@@ -421,7 +437,7 @@ Promise.all(['data.json', 'evals.json', 'r1_training.json', 'r1_shots.json'].map
 
   $('steps').innerHTML = rows('stages').map(s => `<div class="step ${esc(s.status)}"><div class="s">Step ${esc(s.stage)} · ${esc({ done: 'Done', active: 'Active', next: 'Next', later: 'Later' }[s.status] || s.status)}</div><h3>${esc(s.name)}</h3><p>${esc(s.detail)}</p></div>`).join('');
   $('built').textContent = new Date(D.built).toLocaleString();
-  if (SH1 && SH1.length) gal.innerHTML = [...SH1.map(x => [x.file, x.caption]), ...shots.slice(4)].map(([f, c]) => `<figure><img src="${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+  if (SH1 && SH1.length) gal.innerHTML = [...(SH2 || []).map(x => [x.file, 'Satellite · round 1 · DINOv3. ' + x.caption]), ...SH1.map(x => [x.file, x.caption]), ...shots.slice(4)].map(([f, c]) => `<figure><img src="${f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 }).catch(err => { $('figs').textContent = 'Data did not load: ' + err.message; });
 
 const shots = [

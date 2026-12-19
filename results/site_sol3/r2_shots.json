@@ -1,0 +1,47 @@
+[
+ {
+  "file": "r2_1.jpg",
+  "tile": "5977",
+  "caption": "One of the biggest gains: IoU 0.77 to 0.89 (+0.12).",
+  "iou_r1": 0.7712,
+  "iou_r2": 0.8886,
+  "prec_r2": 0.9032,
+  "rec_r2": 0.9821
+ },
+ {
+  "file": "r2_2.jpg",
+  "tile": "5673",
+  "caption": "One of the biggest gains: IoU 0.77 to 0.86 (+0.09).",
+  "iou_r1": 0.7686,
+  "iou_r2": 0.8603,
+  "prec_r2": 0.9234,
+  "rec_r2": 0.9265
+ },
+ {
+  "file": "r2_3.jpg",
+  "tile": "4244",
+  "caption": "One of the biggest gains: IoU 0.79 to 0.85 (+0.05).",
+  "iou_r1": 0.7944,
+  "iou_r2": 0.847,
+  "prec_r2": 0.9475,
+  "rec_r2": 0.8887
+ },
+ {
+  "file": "r2_4.jpg",
+  "tile": "2174",
+  "caption": "The hard dark gravel roof: IoU 0.37 to 0.41.",
+  "iou_r1": 0.3726,
+  "iou_r2": 0.4079,
+  "prec_r2": 0.8946,
+  "rec_r2": 0.4285
+ },
+ {
+  "file": "r2_5.jpg",
+  "tile": "1353",
+  "caption": "Its one weak spot: it marks the black no-data strip outside the photo as building (IoU 0.78 to 0.64). The houses themselves are as good or better. Fix next: ignore no-data pixels.",
+  "iou_r1": 0.7848,
+  "iou_r2": 0.6357,
+  "prec_r2": 0.6558,
+  "rec_r2": 0.954
+ }
+]
