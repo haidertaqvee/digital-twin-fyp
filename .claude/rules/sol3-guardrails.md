@@ -1,4 +1,4 @@
-# TerraTwin — Domain Guardrails
+# SOL-3 — Domain Guardrails
 
 These five invariants must not be "helpfully" broken. Read them before editing
 any stage-1 file, especially `dataset.py`, `build_masks.py`, `build_subset.py`,
@@ -41,7 +41,7 @@ tiles that survived `build_masks.py` (no-data ≤ 15%, label file present) are
 seen during training. Do not switch the source to `images/` without also
 re-running the mask filter.
 
-## 4. TerraTwin is Unity only — no Isaac Sim, Gazebo, ROS, or Sat-NeRF
+## 4. SOL-3 is Unity only — no Isaac Sim, Gazebo, ROS, or Sat-NeRF
 
 The simulation target is **Unity URP** (heightmap + landcover). Sat-NeRF and
 change detection are explicitly **future work** recorded in

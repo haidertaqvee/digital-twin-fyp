@@ -79,7 +79,7 @@ digital-twin-fyp/
 │   ├── unet_resnet34_best.pth    # Fine-tuned U-Net weights
 │   └── unet_resnet34_history.json
 ├── results/                      # Quantitative evaluation reports and logs
-├── terratwin_sos_archive/        # Isolated legacy hackathon assets & web server
+├── sol3_sos_archive/        # Isolated legacy hackathon assets & web server
 ├── run_sos_dashboards.bat        # Single-click launcher for archived SOS dashboards
 ├── environment.yml
 └── requirements.txt
@@ -121,9 +121,9 @@ conda activate digital-twin
 
 ---
 
-## 🏛️ Legacy Hackathon Project (TerraTwin SOS)
+## 🏛️ Legacy Hackathon Project (SOL-3 SOS)
 
-All assets, FastAPI backend code, client dashboards, and disaster hazard simulation engines from the AI Builders Hackathon 2026 submission have been cleanly isolated in `terratwin_sos_archive/` with zero cross-contamination.
+All assets, FastAPI backend code, client dashboards, and disaster hazard simulation engines from the AI Builders Hackathon 2026 submission have been cleanly isolated in `sol3_sos_archive/` with zero cross-contamination.
 
 To launch and explore the legacy dashboards:
 1. Double-click **`run_sos_dashboards.bat`** in the repository root (or execute `.\run_sos_dashboards.bat` in PowerShell).

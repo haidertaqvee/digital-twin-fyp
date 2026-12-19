@@ -79,7 +79,7 @@ digital-twin-fyp/
 │   ├── unet_resnet34_best.pth    # Fine-tuned U-Net weights (Test IoU: 0.8062)
 │   └── unet_resnet34_history.json
 ├── results/                      # Quantitative evaluation reports and logs
-├── terratwin_sos_archive/        # Isolated legacy hackathon assets & web server
+├── sol3_sos_archive/        # Isolated legacy hackathon assets & web server
 ├── run_sos_dashboards.bat        # Single-click launcher for archived dashboards
 ├── environment.yml
 └── requirements.txt
@@ -114,7 +114,7 @@ digital-twin-fyp/
   ```
 
 ### 3.3 Archived Hackathon Dashboards
-To launch the legacy TerraTwin SOS web dashboards:
+To launch the legacy SOL-3 SOS web dashboards:
 Double-click `run_sos_dashboards.bat` from the root directory or run:
 ```powershell
 .\run_sos_dashboards.bat

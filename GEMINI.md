@@ -25,9 +25,9 @@
 - `docs/` (`FYP_Proposal.md`, `PRETRAINED_BASELINE.md`, `THESIS_ARCHITECTURE.md`)
 - `src/` (`data_prep/`, `models/`, `geometry/`, `physics_sim/`)
 - `notebooks/` (Exploratory analysis and swarm experiments)
-- `terratwin_sos_archive/` (Isolated read-only legacy hackathon dashboards)
+- `sol3_sos_archive/` (Isolated read-only legacy hackathon dashboards)
 
 ## 4. Coding & Architecture Guidelines
 - Preserve modularity: All data preparation logic belongs in `src/data_prep/`, model training in `src/models/`, 3D geometry in `src/geometry/`, and simulation dynamics in `src/physics_sim/`.
-- Maintain absolute separation from `terratwin_sos_archive/` — no code in `src/` should import from or depend on `terratwin_sos_archive/`.
+- Maintain absolute separation from `sol3_sos_archive/` — no code in `src/` should import from or depend on `sol3_sos_archive/`.
 - Ensure high geographic precision: DEM ground elevation queries must account for datum offsets and exact geographic bounding coordinates.

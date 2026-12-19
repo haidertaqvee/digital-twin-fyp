@@ -1,9 +1,9 @@
 @echo off
 setlocal enabledelayedexpansion
-title TerraTwin SOS — Archived Disaster Dispatch System
+title SOL-3 SOS — Archived Disaster Dispatch System
 
 echo ======================================================================
-echo   TerraTwin SOS — Archived Multi-Hazard Digital Twin & Dispatch HUD
+echo   SOL-3 SOS — Archived Multi-Hazard Digital Twin & Dispatch HUD
 echo   [Status: Archived Hackathon Project ^| Read-Only Local Server]
 echo ======================================================================
 echo.
@@ -37,8 +37,8 @@ if not defined PYTHON_EXE (
 )
 
 :: 3. Verify Archive Directory
-if not exist "%~dp0terratwin_sos_archive\server.py" (
-    echo [ERROR] Archived server script not found at terratwin_sos_archive\server.py!
+if not exist "%~dp0sol3_sos_archive\server.py" (
+    echo [ERROR] Archived server script not found at sol3_sos_archive\server.py!
     pause
     exit /b 1
 )
@@ -59,7 +59,7 @@ echo Press Ctrl+C in this window to stop the server.
 echo ======================================================================
 echo.
 
-cd /d "%~dp0terratwin_sos_archive"
+cd /d "%~dp0sol3_sos_archive"
 "%PYTHON_EXE%" server.py --port 8000 --host 0.0.0.0
 
 pause

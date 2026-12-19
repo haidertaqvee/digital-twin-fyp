@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IST Department of Space Science — FYP Title Defense</title>
+<style>
+  :root {
+    --bg-page: #f8fafc;
+    --slide-bg: #ffffff;
+    --text-main: #111827;
+    --text-muted: #475569;
+    --ist-blue: #0284c7;
+    --ist-maroon: #990033;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Calibri, Arial, sans-serif; }
+  body { background: var(--bg-page); color: var(--text-main); overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+  
+  /* Top Bar */
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 24px; background: #ffffff; border-bottom: 1px solid var(--border);
+    font-size: 0.85rem; color: var(--text-muted);
+  }
+  .badge { background: var(--ist-maroon); color: white; padding: 3px 12px; border-radius: 999px; font-weight: 600; font-size: 0.75rem; }
+  .timer-box { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ist-blue); }
+
+  /* Slide Viewport */
+  .slide-viewport { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 14px 32px; }
+  .slide {
+    display: none; width: 100%; max-width: 1200px; height: 100%; max-height: 700px;
+    background: var(--slide-bg); border: 1px solid var(--border); border-radius: 6px;
+    padding: 24px 44px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    flex-direction: column; justify-content: space-between; position: relative; overflow-y: auto;
+  }
+  .slide.active { display: flex; animation: fadeIn 0.2s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Slide Header */
+  .slide-top { position: relative; margin-bottom: 14px; text-align: center; }
+  .slide-title { font-size: 2.1rem; font-weight: 700; color: var(--text-main); }
+  .ist-logo-top { position: absolute; right: 0; top: 0; height: 42px; object-fit: contain; }
+
+  /* Slide Content Area */
+  .slide-body { flex: 1; font-size: 1.08rem; line-height: 1.6; color: var(--text-main); }
+  .bullet-main { font-weight: 700; font-size: 1.2rem; color: var(--text-main); margin-top: 10px; margin-bottom: 4px; }
+  .bullet-sub { margin-left: 28px; font-size: 1.04rem; color: #334155; margin-bottom: 4px; line-height: 1.5; }
+
+  /* Table Styles (Matching Literature Review and Gap Analysis) */
+  .ist-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; margin-top: 10px; }
+  .ist-table th { background: #1e293b; color: #ffffff; padding: 11px 14px; text-align: left; font-weight: 700; border: 1px solid #334155; }
+  .ist-table th.center { text-align: center; }
+  .ist-table td { padding: 10px 14px; border: 1px solid #cbd5e1; vertical-align: top; line-height: 1.45; color: #1e293b; }
+  .ist-table tr:nth-child(even) { background: #f8fafc; }
+
+  /* Flowchart Styles (Slide 8) */
+  .flowchart-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .flow-box {
+    border: 2px solid var(--text-main); padding: 8px 14px; width: 100%; max-width: 390px;
+    text-align: center; font-weight: 700; font-size: 0.96rem; background: #ffffff;
+  }
+  .flow-arrow { font-size: 1.1rem; font-weight: 900; color: var(--text-main); line-height: 1; }
+
+  /* Gantt Container */
+  .gantt-img { width: 100%; max-width: 820px; border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); display: block; margin: 0 auto; }
+
+  /* Slide Footer */
+  .slide-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px;
+    font-size: 0.85rem;
+  }
+  .footer-diamonds { display: flex; gap: 6px; align-items: center; }
+  .diamond { width: 10px; height: 10px; transform: rotate(45deg); display: inline-block; }
+  .d-active { background: var(--ist-maroon); }
+  .d-gray1 { background: #334155; }
+  .d-gray2 { background: #64748b; }
+  .d-gray3 { background: #94a3b8; }
+  .footer-center { color: var(--ist-blue); font-weight: 600; }
+  .footer-num { color: var(--ist-blue); font-weight: 700; }
+
+  /* Speaker Notes Panel */
+  .notes-panel {
+    background: #0f172a; color: #f8fafc; border-top: 3px solid var(--ist-maroon);
+    padding: 10px 24px; font-size: 0.85rem; max-height: 110px; overflow-y: auto;
+  }
+  .notes-header { display: flex; justify-content: space-between; font-size: 0.72rem; color: #38bdf8; font-weight: 700; text-transform: uppercase; margin-bottom: 3px; }
+
+  /* Bottom Controls */
+  .nav-bar {
+    display: flex; justify-content: space-between; align-items: center; padding: 8px 24px;
+    background: #ffffff; border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    background: var(--ist-blue); color: white; border: none; padding: 6px 16px; border-radius: 4px;
+    font-weight: 600; font-size: 0.85rem; cursor: pointer;
+  }
+  .nav-btn:hover { background: #0369a1; }
+  .nav-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  .progress-track { flex: 1; height: 4px; background: #e2e8f0; border-radius: 999px; margin: 0 20px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--ist-maroon); width: 8.33%; transition: width 0.3s ease; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div><strong>INSTITUTE OF SPACE TECHNOLOGY</strong> · Department of Space Science FYP Title Defense</div>
+  <div class="badge">Official Defense Deck · 10-Min Limit</div>
+  <div class="timer-box" id="timeBox">Elapsed: 00:00 / 10:00</div>
+</div>
+
+<div class="slide-viewport">
+
+  <!-- SLIDE 1: Title Slide (Matches Exact Reference Image 1) -->
+  <div class="slide active" style="text-align: center; justify-content: center;">
+    <div style="max-width: 950px; margin: 0 auto;">
+      <h1 style="font-size: 2.1rem; line-height: 1.3; font-weight: 800; color: var(--text-main); margin-bottom: 22px;">
+        Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery
+      </h1>
+
+      <div style="font-size: 0.95rem; line-height: 1.65; color: var(--text-main); margin-bottom: 26px;">
+        <p>Name:</p>
+        <p><strong>Mashaf Majeed Janjua</strong></p>
+        <p><strong>Haider Taqveen</strong></p>
+        <p><strong>Batch: SS 12</strong></p>
+        <p style="margin-top: 4px;">Registration No. :</p>
+        <p><strong>230601017 - 230601020</strong></p>
+        <p style="margin-top: 8px;"><strong>Specialization / Research Domain : Remote Sensing & GIS (RS/GIS)</strong></p>
+        <p style="margin-top: 6px;"><strong>Supervisor: Dr. Munawar Ali Shah</strong></p>
+      </div>
+
+      <div>
+        <img src="assets/ist_logo.png" style="height: 58px; object-fit: contain;" alt="IST Logo">
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: Contents (Matches Exact Reference Image 2) -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Contents</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body" style="max-width: 820px; margin: 8px auto; font-size: 1.02rem; line-height: 1.7;">
+      <p><strong>I.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Introduction and Background</strong></p>
+      <p><strong>II.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Problem Statement</strong></p>
+      <p><strong>III.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Literature Review</strong></p>
+      <p><strong>IV.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Research Gaps / Gap Analysis</strong></p>
+      <p><strong>V.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Objectives of the Study</strong></p>
+      <p><strong>VI.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Methodology</strong></p>
+      <div style="padding-left: 45px; font-size: 0.92rem; color: #334155;">
+        <p>❖ Methodology Overview & Flowchart</p>
+        <p>❖ Data Preprocessing & Modeling Techniques</p>
+        <p>❖ Tools and Technologies</p>
+      </div>
+      <p><strong>VII.&nbsp;&nbsp;&nbsp;&nbsp;Project Timeline</strong></p>
+      <p><strong>VIII.&nbsp;&nbsp;&nbsp;Expected Outcomes</strong></p>
+      <p><strong>IX.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Conclusion & References</strong></p>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">2</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: I. Introduction and Background (Matches Exact Reference Image 3) -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Introduction and Background</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body">
+      <div class="bullet-main">• &nbsp;The Rise of Autonomous Aerial Systems:</div>
+      <div class="bullet-sub">• Cooperative multi-UAV swarms are replacing single drones for rapid disaster response, structural damage inspection, and search-and-rescue.</div>
+      <div class="bullet-sub">• Operations require low-altitude flight through complex urban and suburban corridors.</div>
+
+      <div class="bullet-main">• &nbsp;The Urban Canyon & Low-Altitude Environmental Hazards:</div>
+      <div class="bullet-sub">• Low-altitude flight (10m–50m) encounters dense structural obstacles (buildings) and macro-environmental hazards (tree canopies, towers).</div>
+      <div class="bullet-sub">• Tall structures cause severe GNSS multipath reflections and satellite signal occlusion below rooflines; swarms must navigate via onboard spatial perception.</div>
+
+      <div class="bullet-main">• &nbsp;The Simulation Imperative:</div>
+      <div class="bullet-sub">• Testing multi-agent swarms directly on real physical hardware risks catastrophic crashes into buildings and vegetation canopy.</div>
+      <div class="bullet-sub">• High-fidelity virtual simulation is the mandatory prerequisite before real-world autonomous deployment.</div>
+
+      <div class="bullet-main">• &nbsp;3D Geospatial Digital Twins from Satellite Data:</div>
+      <div class="bullet-sub">• A metric-accurate, georeferenced 3D replica of real-world terrain, building geometry, and environmental canopy obstacles synthesized directly from Earth observation data.</div>
+      <div class="bullet-sub">• Connects space-based remote sensing directly to autonomous robotics simulation.</div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">3</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: II. Problem Statement -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Problem Statement</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body">
+      <div class="bullet-main">• &nbsp;Limitations of Traditional 3D City Reconstruction:</div>
+      <div class="bullet-sub">• Current 3D urban modeling relies on costly airborne LiDAR surveys or manual CAD drafting that takes weeks.</div>
+      <div class="bullet-sub">• Lacks automated scalability for rapid emergency disaster response and mission planning.</div>
+
+      <div class="bullet-main">• &nbsp;The Disconnect Between Remote Sensing and Robotics:</div>
+      <div class="bullet-sub">• Satellite remote sensing workflows traditionally terminate at 2D raster footprint maps without generating watertight 3D simulation assets.</div>
+      <div class="bullet-sub">• Robotics simulators (e.g. Gazebo, Webots) rely on flat synthetic planes with no real geographic correspondence or elevation terrain.</div>
+
+      <div class="bullet-main">• &nbsp;The Omission of Environmental Macro-Obstacles (Trees & Foliage):</div>
+      <div class="bullet-sub">• Existing drone simulators focus almost exclusively on bare building boxes and ignore vegetation canopies and environmental obstacles.</div>
+      <div class="bullet-sub">• This creates a critical Sim-to-Real gap—real low-altitude UAVs crash into trees and foliage if obstacles are omitted from the digital twin.</div>
+
+      <div class="bullet-main">• &nbsp;Formal Problem Statement:</div>
+      <div class="bullet-sub" style="font-style: italic; color: var(--text-main);">
+        "There is currently no open, automated pipeline that extracts high-resolution building footprints and vegetative canopy obstacles from optical satellite imagery, integrates elevation priors, reconstructs a watertight 3D digital twin, and deploys it for closed-loop multi-UAV swarm simulation."
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">4</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: III. Literature Review (Matches Exact Reference Image 3 of Turn 2 - TABLE) -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Literature Review</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body">
+      <table class="ist-table">
+        <thead>
+          <tr>
+            <th style="width: 38%;">Title / Research Focus</th>
+            <th class="center" style="width: 14%;">Year of Publication</th>
+            <th style="width: 48%;">Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Automated Building Footprint Extraction from Satellite Imagery (U-Net)</strong></td>
+            <td style="text-align: center; font-weight: bold;">2021</td>
+            <td>Applied deep convolutional networks to high-resolution satellite imagery; demonstrated effective multi-scale skip connections but lacked 3D geometry extrusion.</td>
+          </tr>
+          <tr>
+            <td><strong>Soil-Adjusted Vegetation Index (SAVI) for Urban Canopy Mapping (Hu & Hu)</strong></td>
+            <td style="text-align: center; font-weight: bold;">2020</td>
+            <td>Utilized multispectral NIR/Red bands to delineate vegetative canopy while suppressing soil albedo; however, terminated at 2D raster density maps without 3D obstacle synthesis.</td>
+          </tr>
+          <tr>
+            <td><strong>Global 3D Building Heights and LoD1 Models (GlobalBuildingAtlas)</strong></td>
+            <td style="text-align: center; font-weight: bold;">2024</td>
+            <td>Compiled regional building height tables globally; established baseline priors for urban morphology but lacked terrain anchoring and real-time physics simulation.</td>
+          </tr>
+          <tr>
+            <td><strong>Physics-Based Simulation for Multi-Agent UAV Navigation (Unreal Engine / MAPPO)</strong></td>
+            <td style="text-align: center; font-weight: bold;">2023</td>
+            <td>Utilized game engine physics and multi-agent reinforcement learning; however, relied on synthetic maps or abstract obstacles without real geographic terrain and tree canopies.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">5</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: IV. Gap Analysis (Matches Exact Reference Image 5 of Turn 2 - TABLE) -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Gap Analysis</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body">
+      <table class="ist-table">
+        <thead>
+          <tr>
+            <th style="width: 30%;">Existing Research</th>
+            <th style="width: 35%;">Identified Gaps</th>
+            <th style="width: 35%;">How Our Project Fills the Gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Remote Sensing Footprint Models</strong> (Ronneberger et al., 2015; He et al., 2016)</td>
+            <td>Workflows stop at 2D raster footprint masks; no automated path to watertight 3D simulation meshes.</td>
+            <td>Develops an end-to-end automated pipeline linking satellite imagery to procedural 3D meshes in Blender.</td>
+          </tr>
+          <tr>
+            <td><strong>Omission of Environmental Obstacles: Trees & Foliage</strong> (Hu & Hu, 2020)</td>
+            <td>Simulators model only building boxes and omit trees; real low-altitude drones collide with vegetative canopies.</td>
+            <td>Extracts tree canopy clusters via SAVI multispectral indexing and instantiates 3D bounding obstacles on terrain.</td>
+          </tr>
+          <tr>
+            <td><strong>Monocular Satellite 3D Studies</strong> (Sabamehr, 2024; GBA, 2024)</td>
+            <td>Monocular imagery lacks stereo parallax; past studies rely on unvalidated height assumptions.</td>
+            <td>Fuses bare-earth DEM terrain with structural height priors to ensure grounded vertical dimensions.</td>
+          </tr>
+          <tr>
+            <td><strong>Standard Robotics Simulators: Gazebo, Webots</strong> (Prodhan et al., 2021)</td>
+            <td>Assume flat, zero-elevation ground planes; omit real geographic topography and elevation contours.</td>
+            <td>Integrates true DEM bare-earth terrain into Unreal Engine 5 with rigid-body collision boundaries.</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Agent Swarm Navigation in Synthetic Arenas</strong> (Yu et al., 2022)</td>
+            <td>Swarm algorithms are tested on abstract toy grids, lacking photogrammetric urban realism and obstacle density.</td>
+            <td>Evaluates cooperative multi-UAV path planning in a metric-accurate city digital twin with building and tree obstacles.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">6</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: V. Objectives of the Study (Matches Exact Reference Image 4 of Turn 1) -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Objectives of the Study</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body">
+      <div style="font-size: 1.02rem; line-height: 1.65; margin-bottom: 20px;">
+        <p>• Build an <strong>automated pipeline</strong> to extract building footprints and isolate vegetative canopy clusters (via SAVI multispectral indexing) from high-resolution satellite imagery.</p>
+        <p>• Integrate <strong>bare-earth digital elevation models (DEM)</strong> with structural height priors to model ground terrain and metric vertical elevations.</p>
+        <p>• Generate <strong>watertight 3D digital twin meshes</strong> procedurally—anchoring extruded buildings and 3D tree canopy obstacle volumes onto the DEM terrain surface.</p>
+        <p>• Configure the reconstructed <strong>3D digital twin in Unreal Engine 5</strong> with physics-enabled collision boundaries for buildings, terrain, and vegetation.</p>
+        <p>• Simulate a <strong>cooperative multi-UAV swarm</strong> to evaluate collision avoidance, path planning, and area coverage around complex urban obstacles.</p>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 8px;">
+        <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-main);">Research Questions</h3>
+      </div>
+      <div style="max-width: 900px; margin: 0 auto; font-size: 0.95rem; line-height: 1.55; color: #334155;">
+        <p><strong>1.</strong> How accurately can building footprints and vegetative canopy obstacles be delineated from optical satellite imagery using automated methods?</p>
+        <p><strong>2.</strong> How can monocular satellite imagery, canopy masks, and elevation models be fused to reconstruct metric 3D building and obstacle geometry?</p>
+        <p><strong>3.</strong> How can the reconstructed 3D digital twin be deployed in a physics engine to benchmark multi-agent UAV cooperative navigation around complex obstacles?</p>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">7</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: VI. Methodology Overview (Matches Exact Reference Image 5 of Turn 1) -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Methodology Overview</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start;">
+      <div>
+        <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">Methodology Overview</div>
+        <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Multi-phase approach:</div>
+        <ul style="padding-left: 20px; font-size: 0.92rem; line-height: 1.55; color: #334155; margin-bottom: 18px;">
+          <li>Stage 1: Geospatial Feature Extraction (Building Footprints & Tree Canopies)</li>
+          <li>Stage 2: Elevation Modeling & 3D Reconstruction (DEM Terrain, Heights & LiDAR)</li>
+          <li>Stage 3: Unreal Engine 5 Simulation Setup (Real-Time Physics & Colliders)</li>
+          <li>Stage 4: Multi-UAV Swarm Simulation & Navigation Evaluation</li>
+        </ul>
+
+        <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px;">Data Collection & Sources:</div>
+        <ul style="padding-left: 20px; font-size: 0.9rem; line-height: 1.55; color: #334155;">
+          <li><strong>Satellite Imagery:</strong> High-resolution optical satellite imagery (0.3m GSD) with multispectral NIR/Red bands.</li>
+          <li><strong>Digital Elevation Data:</strong> Open bare-earth Digital Elevation Models (AWS Terrarium / USGS DEM) for terrain.</li>
+          <li><strong>Prior & Validation Data:</strong> GlobalBuildingAtlas (GBA) height tables and USGS 3DEP airborne LiDAR point clouds.</li>
+        </ul>
+      </div>
+
+      <!-- Right Column: Vertical Flowchart -->
+      <div class="flowchart-col">
+        <div class="flow-box">1. Geospatial Feature Extraction<br><span style="font-size: 0.78rem; font-weight: normal; color: #475569;">(Buildings & Tree Canopies)</span></div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-box">2. Elevation Modeling & 3D Extrusion<br><span style="font-size: 0.78rem; font-weight: normal; color: #475569;">(DEM Terrain, Heights & 3D Meshes)</span></div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-box">3. Unreal Engine 5 Digital Twin Setup<br><span style="font-size: 0.78rem; font-weight: normal; color: #475569;">(Physics Collision Boundaries)</span></div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-box">4. Multi-UAV Swarm Simulation<br><span style="font-size: 0.78rem; font-weight: normal; color: #475569;">& Navigation Evaluation</span></div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">8</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: VI. Methodology: Techniques & Tools (Matches Exact Reference Image 1 of Turn 2) -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Methodology: Techniques & Tools</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body">
+      <div class="bullet-main">• &nbsp;Data Preprocessing & Feature Extraction Techniques:</div>
+      <div class="bullet-sub">• <strong>Satellite image preparation:</strong> Image cropping, tiling, and geographic coordinate alignment for deep learning processing.</div>
+      <div class="bullet-sub">• <strong>Building footprint extraction:</strong> Deep learning semantic segmentation to detect and delineate building outlines (modular baseline open to state-of-the-art models).</div>
+      <div class="bullet-sub">• <strong>Vegetation canopy mapping:</strong> Multispectral vegetation indexing (SAVI) using Near-Infrared and Red bands to isolate tree canopies.</div>
+      <div class="bullet-sub">• <strong>Vector boundary regularization:</strong> Straightening edges and squaring corners into clean, orthogonal building footprints.</div>
+
+      <div class="bullet-main" style="margin-top: 10px;">• &nbsp;Elevation Modeling & 3D Reconstruction Techniques:</div>
+      <div class="bullet-sub">• <strong>Terrain elevation modeling:</strong> Sampling bare-earth Digital Elevation Models (DEM) to establish metric ground terrain.</div>
+      <div class="bullet-sub">• <strong>Building height estimation:</strong> Combining building height database priors (GlobalBuildingAtlas) with solar shadow geometry.</div>
+      <div class="bullet-sub">• <strong>LiDAR ground-truth validation:</strong> Benchmarking estimated building heights against public high-precision airborne LiDAR data (USGS 3DEP).</div>
+      <div class="bullet-sub">• <strong>Procedural 3D mesh generation:</strong> Automated Blender Python scripting to extrude watertight building meshes and 3D tree canopy volumes onto terrain.</div>
+
+      <div class="bullet-main" style="margin-top: 10px;">• &nbsp;Tools and Technologies:</div>
+      <div class="bullet-sub">• <strong>AI & Deep Learning:</strong> Python, PyTorch (deep learning segmentation models & numerical processing).</div>
+      <div class="bullet-sub">• <strong>GIS & Remote Sensing:</strong> QGIS, GDAL, GeoPandas, Rasterio (spatial data processing & coordinate systems).</div>
+      <div class="bullet-sub">• <strong>3D Modeling & Automation:</strong> Blender Python API (bpy) for automated 3D mesh extrusion.</div>
+      <div class="bullet-sub">• <strong>Physics Simulation Engine:</strong> Unreal Engine 5 (Chaos Physics, multi-drone flight dynamics, collision hulls).</div>
+      <div class="bullet-sub">• <strong>Swarm Navigation Algorithms:</strong> Multi-Agent Reinforcement Learning and 3D A* Pathfinding.</div>
+      <div class="bullet-sub">• <strong>Core Data Sources:</strong> SpaceNet 2 (WorldView-3), AWS Terrarium DEM, GlobalBuildingAtlas, USGS 3DEP LiDAR.</div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">9</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 10: VII. Project Timeline (Matches Exact Reference Image 2 of Turn 2 - GANTT CHART) -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Project Timeline</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body" style="text-align: center;">
+      <img src="assets/project_timeline_gantt.png" class="gantt-img" alt="Gantt Chart">
+      <p style="margin-top: 14px; font-weight: 700; font-size: 0.95rem; color: var(--text-main);">
+        Phase 1: FYP-I (Fall 2026) — Data Prep, SAVI Vegetation Mapping & 3D Reconstruction &nbsp;|&nbsp; Phase 2: FYP-II (Spring 2027) — Simulation & Final Thesis
+      </p>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">10</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: VIII. Expected Outcomes (Matches Exact Reference Image 4 of Turn 2) -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Expected Outcomes</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body">
+      <div style="font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin-bottom: 14px;">
+        • Automated 3D geospatial digital twin reconstruction pipeline.
+      </div>
+      <div style="font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin-bottom: 14px;">
+        • High-resolution, metric-accurate 3D virtual environment with DEM terrain, buildings, and tree canopy obstacles.
+      </div>
+      <div style="font-size: 1.15rem; font-weight: 800; color: var(--text-main); margin-bottom: 6px;">
+        • Interactive multi-UAV swarm simulation testbed with collision dynamics:
+      </div>
+      <div style="margin-left: 28px; font-size: 1rem; color: #334155; line-height: 1.7; margin-bottom: 16px;">
+        <p>• Cooperative search-and-rescue path planning around buildings and vegetation</p>
+        <p>• Low-altitude collision-free flight corridors navigating environmental obstacles</p>
+        <p>• Simulated LiDAR proximity sensing & dynamic obstacle avoidance</p>
+        <p>• Quantitative benchmarking against standard 3D graph search (A*)</p>
+      </div>
+      <div style="font-size: 1.15rem; font-weight: 800; color: var(--text-main);">
+        • Thesis (written report) & open-source research repository
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">11</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 12: IX. Conclusion & References -->
+  <div class="slide">
+    <div class="slide-top">
+      <div class="slide-title">Conclusion & References</div>
+      <img src="assets/ist_logo.png" class="ist-logo-top" alt="IST Logo">
+    </div>
+
+    <div class="slide-body">
+      <div class="bullet-main">• &nbsp;Summary Takeaways:</div>
+      <div class="bullet-sub">• Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery.</div>
+      <div class="bullet-sub">• <strong>Holistic Modeling:</strong> Incorporates bare-earth DEM terrain, extruded buildings, and 3D vegetative canopy obstacles.</div>
+      <div class="bullet-sub">• <strong>Well-Defined & Feasible:</strong> Structured across two clear academic semesters with explicit scope boundaries.</div>
+      <div class="bullet-sub">• <strong>High Academic Relevance:</strong> Rooted in Space Science Earth Observation with direct applications in disaster management and robotics.</div>
+
+      <div class="bullet-main" style="margin-top: 14px;">• &nbsp;Key Academic References:</div>
+      <div class="bullet-sub">• Van Etten, A., et al. (2018). SpaceNet: A Remote Sensing Dataset and Challenge Series for Geospatial AI. IEEE.</div>
+      <div class="bullet-sub">• Hu, X., & Hu, J. (2020). Soil-Adjusted Vegetation Index (SAVI) for Urban Microclimate and Vegetation Density Mapping. RSE.</div>
+      <div class="bullet-sub">• Yu, C., Velu, A., Vinitsky, E., Gao, J., Wang, Y., Bayen, A., & Wu, Y. (2022). The Surprising Effectiveness of PPO. NeurIPS.</div>
+      <div class="bullet-sub">• GlobalBuildingAtlas (2024). Global 3D Building Heights and LoD1 Models.</div>
+
+      <div style="text-align: center; margin-top: 20px; font-size: 1.15rem; font-weight: 800; color: var(--ist-maroon);">
+        THANK YOU FOR YOUR VALUABLE TIME AND GUIDANCE
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-diamonds"><span class="diamond d-active"></span><span class="diamond d-gray1"></span><span class="diamond d-gray2"></span><span class="diamond d-gray3"></span></div>
+      <div class="footer-center">Department of Space Science – Final Year Project</div>
+      <div class="footer-num">12</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Native Speaker Notes Panel -->
+<div class="notes-panel" id="notesPanel">
+  <div class="notes-header">
+    <span>Speaker Notes & Guidance (Press 'N' to toggle)</span>
+    <span id="notesTime">Timing: 0:00 - 0:45</span>
+  </div>
+  <div id="notesText">Loading speaker notes...</div>
+</div>
+
+<!-- Bottom Navigation Bar -->
+<div class="nav-bar">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">◀ Previous</button>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div style="font-size: 0.85rem; color: var(--text-muted); margin-right: 16px;" id="slideNum">Slide 1 of 12</div>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next ▶</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const notesText = document.getElementById('notesText');
+  const notesTime = document.getElementById('notesTime');
+  const progressFill = document.getElementById('progressFill');
+  const slideNum = document.getElementById('slideNum');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const timeBox = document.getElementById('timeBox');
+
+  const speakerNotes = [
+    "TIME: 0:00 - 0:45 (45s) | PRESENTER: Haider\nSCRIPT: Respected Committee Members and Supervisor Dr. Munawar Ali Shah, Assalam-o-Alaikum. Today, Mashaf and I present our Final Year Project title defense: 'Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery'. This study bridges Space Science Earth Observation, 3D Geometrical Reconstruction, and Autonomous Flight Simulation into a unified academic framework.",
+    "TIME: 0:45 - 1:15 (30s) | PRESENTER: Haider\nSCRIPT: Here is our defense agenda. We will begin with the Introduction and Background, followed by the Problem Statement, Literature Review, and Research Gaps. We will then present the Objectives of the Study and our multi-stage Methodology. Finally, we will cover the Project Timeline, Expected Outcomes, and Conclusion.",
+    "TIME: 1:15 - 2:00 (45s) | PRESENTER: Haider\nSCRIPT: In low-altitude urban disaster zones, drones cannot rely on GPS because buildings cause multipath reflection and signal occlusion. Furthermore, low-altitude flight corridors contain not just concrete buildings, but dense tree canopies and environmental obstacles. Autonomous swarms must navigate using onboard spatial perception. However, developing swarm autonomy directly on physical drone hardware risks catastrophic crashes into buildings and foliage. We need physics-grounded simulation. A 3D Geospatial Digital Twin provides the bridge: it transforms overhead satellite data into a true-to-scale, collision-ready 3D virtual proving ground containing buildings, terrain, and tree canopies.",
+    "TIME: 2:00 - 2:45 (45s) | PRESENTER: Haider\nSCRIPT: Here is the core problem: Traditional 3D modeling takes weeks and is unscalable. In academia, remote sensing researchers extract 2D building masks but stop there, while robotics researchers test swarms in synthetic flat game boxes. Crucially, existing simulators omit environmental obstacles like trees and vegetation canopies, creating a dangerous Sim-to-Real gap where drones that fly in simulation would crash into trees in the real world. Our problem is to build an open, automated pipeline from satellite pixels to a real-time multi-UAV simulation testbed modeling buildings, terrain, and tree canopy obstacles.",
+    "TIME: 2:45 - 3:30 (45s) | PRESENTER: Mashaf (Handover)\nSCRIPT: Thank you Haider. In our Literature Review, we examine four foundational research domains in the table: First, deep learning segmentation for satellite building delineation. Second, multispectral SAVI indexing by Hu and Hu for isolating vegetation canopy clusters. Third, GlobalBuildingAtlas which provides height priors globally. And fourth, Unreal Engine physics and multi-agent simulation for swarm coordination. Notice that each study addresses one isolated component, leaving a clear research gap in creating holistic, obstacle-complete digital twins.",
+    "TIME: 3:30 - 4:15 (45s) | PRESENTER: Mashaf\nSCRIPT: Here is our structured Gap Analysis. We address five specific gaps: First, the disconnect between 2D satellite feature extraction and 3D simulation assets. Second, the dangerous omission of trees and vegetation canopy in existing simulators—we solve this by extracting tree clusters using SAVI multispectral indexing and generating 3D canopy collision volumes. Third, monocular satellite height ambiguity, solved by fusing bare-earth DEMs with height priors. Fourth, flat simulation planes, solved by DEM terrain modeling. And fifth, testing multi-agent swarms in realistic urban obstacle fields.",
+    "TIME: 4:15 - 5:00 (45s) | PRESENTER: Mashaf\nSCRIPT: Our project is organized around five clear, sequential objectives and three research questions. We extract 2D building footprints and vegetative canopies, model elevations from open DEMs, procedurally extrude 3D meshes and tree obstacle volumes, configure the twin in Unreal Engine 5, and demonstrate multi-UAV swarm flight around both buildings and vegetation. Notice how directly our objectives map to the research questions.",
+    "TIME: 5:00 - 5:45 (45s) | PRESENTER: Mashaf\nSCRIPT: As shown on the flowchart on the right, our methodology follows the four structured stages outlined in our proposal: First, we extract building footprints and tree canopy clusters from satellite imagery. Second, we integrate bare-earth DEM terrain with building height priors and shadow geometry, validating against public USGS LiDAR data, and extrude solid 3D meshes in Blender. Third, we import the 3D twin into Unreal Engine 5 with collision hulls. Fourth, we simulate cooperative multi-UAV flight and benchmark navigation.",
+    "TIME: 5:45 - 6:30 (45s) | PRESENTER: Mashaf\nSCRIPT: On this slide, we present the core techniques and software tools across our methodology, strictly aligned with our project proposal. For feature extraction, we prepare satellite imagery and apply deep learning semantic segmentation. We keep our segmentation pipeline modular so we can evaluate and adapt newer, higher-accuracy vision models without disrupting the rest of the workflow. In parallel, we use multispectral vegetation indexing to isolate tree canopy clusters, and regularize the vector boundaries into clean building outlines. For 3D reconstruction, we model ground terrain using bare-earth DEMs, estimate building heights combining database priors with shadow analysis, and validate our heights against public airborne LiDAR data. Blender scripts procedurally extrude solid 3D meshes and place 3D tree obstacles onto the terrain. Finally, Unreal Engine 5 handles real-time physics and multi-drone swarm navigation. All tools—Python, PyTorch, QGIS, Blender, and Unreal Engine—are open-source and run locally on our university workstations.",
+    "TIME: 6:30 - 7:15 (45s) | PRESENTER: Mashaf\nSCRIPT: Here is our Project Timeline Gantt Chart. The schedule is structured across the 8-month FYP window. Phase 1 during Semester 7 covers literature review, satellite data preprocessing, SAVI vegetation canopy extraction, and automated 3D mesh reconstruction. Phase 2 during Semester 8 transitions to Unreal Engine 5 simulation setup, multi-drone flight dynamics, swarm navigation benchmarks around obstacles, and final thesis write-up.",
+    "TIME: 7:15 - 8:00 (45s) | PRESENTER: Haider (Handover)\nSCRIPT: In summary, our deliverables include an automated 3D reconstruction pipeline, a metric-accurate 3D digital twin combining buildings, DEM terrain, and tree canopy obstacles, an interactive multi-UAV swarm simulation testbed, and our completed thesis. Academically, this project highlights how Space Science satellite observations can directly drive autonomous drone simulation in realistic obstacle environments, creating a permanent research asset for IST.",
+    "TIME: 8:00 - 8:45 (45s) | PRESENTER: Haider\nSCRIPT: In conclusion, our proposed project provides a well-defined, feasible, and rigorous roadmap for an 8-month BS Space Science thesis. We thank the respected evaluation committee and our supervisor Dr. Munawar Ali Shah for your time and guidance. We now welcome your questions and feedback.\n\nDEFENSE Q&A TIPS:\nQ1 (Why not real drones?): 'Physical drone development belongs to aerospace/mechanical; our mandate is computational Space Science and algorithmic simulation.'\nQ2 (Why include trees and macro-obstacles?): 'Real low-altitude UAVs fly between 10m and 50m where tree canopies and foliage are ubiquitous. A digital twin with only buildings creates a dangerous Sim-to-Real gap; we use SAVI to extract vegetative canopy clusters and model 3D obstacle volumes.'\nQ3 (Monocular height?): 'Fuses open DEM bare-earth terrain with structural height priors from GlobalBuildingAtlas to ensure grounded vertical dimensions.'\nQ4 (Why Unreal Engine 5?): 'Provides 64-bit coordinates and rigid-body collision dynamics that traditional static GIS software cannot offer.'"
+  ];
+
+  let currentSlide = 0;
+  let secondsElapsed = 0;
+  setInterval(() => {
+    secondsElapsed++;
+    const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+    const secs = String(secondsElapsed % 60).padStart(2, '0');
+    timeBox.textContent = `Elapsed: ${mins}:${secs} / 10:00`;
+    if (secondsElapsed > 600) {
+      timeBox.style.color = '#ef4444';
+      timeBox.textContent += ' (OVER TIME)';
+    }
+  }, 1000);
+
+  function updateSlide() {
+    slides.forEach((s, idx) => {
+      s.classList.toggle('active', idx === currentSlide);
+    });
+    notesText.textContent = speakerNotes[currentSlide];
+    slideNum.textContent = `Slide ${currentSlide + 1} of ${slides.length}`;
+    progressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+    prevBtn.disabled = currentSlide === 0;
+    nextBtn.disabled = currentSlide === slides.length - 1;
+  }
+
+  function changeSlide(dir) {
+    currentSlide = Math.max(0, Math.min(slides.length - 1, currentSlide + dir));
+    updateSlide();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+    if (e.key === 'n' || e.key === 'N') {
+      const panel = document.getElementById('notesPanel');
+      panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    }
+  });
+
+  updateSlide();
+</script>
+</body>
+</html>

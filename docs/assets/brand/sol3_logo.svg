@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 920 230" role="img" aria-label="SOL-3">
+  <title>SOL-3</title>
+  <g fill="none" stroke="#f3f2f8" stroke-width="34" stroke-linejoin="miter" stroke-miterlimit="2">
+    <path d="M186 17H45L17 45V67L45 95H141L169 123V145L141 173H0"/>
+    <path d="M254 17H393L421 45V145L393 173H254L226 145V45Z"/>
+    <path d="M488 0V145L516 173H640"/>
+  </g>
+  <circle class="sun" cx="323.5" cy="95" r="17" fill="#f5b32d"/>
+  <g class="three">
+    <path d="M690 190V0H880V34H724V190Z" fill="#f3f2f8"/>
+    <path d="M792 0h9v12h-9zM822 0h9v12h-9zM852 0h9v12h-9z" fill="var(--logo-bg,#060914)"/>
+    <g fill="none" stroke="#9aa1b0" stroke-opacity=".75" stroke-width="2.2" class="orbits">
+      <path class="orb" pathLength="1" d="M786 34A62 62 0 0 1 724 96"/>
+      <path class="orb" pathLength="1" d="M826 34A102 102 0 0 1 724 136"/>
+      <path class="orb" pathLength="1" d="M870 34A146 146 0 0 1 724 180"/>
+    </g>
+    <circle class="pl p1" cx="762.2" cy="82.9" r="7" fill="#9aa1b0"/>
+    <circle class="pl p2" cx="799.8" cy="102.3" r="9.5" fill="#f5b32d"/>
+    <circle class="pl p3" cx="847.8" cy="111.4" r="16" fill="#2f7cf6"/>
+    <circle cx="842.8" cy="106.4" r="5" fill="#9cc4ff" opacity=".55"/>
+  </g>
+</svg>

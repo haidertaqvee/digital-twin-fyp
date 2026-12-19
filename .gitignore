@@ -6,8 +6,8 @@ data/roi/imagery/
 data/roi/masks/
 data/roi/vectors/
 data/roi/dem/
-models/
-terratwin_sos_archive/
+/models/
+sol3_sos_archive/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
@@ -30,3 +30,18 @@ results/predict_pretrained-smoke.log
 # Microsoft Office temporary lock files
 ~$*
 *.tmp
+
+# Large point clouds / Blue Area raw + reference downloads (machine-local)
+data/roi/lidar/
+*.laz
+*.las
+data/blue_area/raw/
+data/blue_area/interim/
+data/blue_area/processed/
+data/reference/
+data/processed_*/
+
+# over GitHub's 100 MB file limit (regenerable caches)
+results/geometry/roofs_north_strip_v2/ndsm05_*.npy
+results/geometry/roofs_north_strip_v2_12tiles/ndsm05_*.npy
+results/geometry/lidar_summerlin_v2/surfaces.npz

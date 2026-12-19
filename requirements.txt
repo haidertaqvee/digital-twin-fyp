@@ -1,4 +1,4 @@
-# TerraTwin — dependency manifest
+# SOL-3 — dependency manifest
 #
 # Install (Windows/macOS/Linux CPU or NVIDIA CUDA):
 #   conda create -n digital-twin python=3.10

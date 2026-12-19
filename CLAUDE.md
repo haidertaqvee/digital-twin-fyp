@@ -2,17 +2,39 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Current direction (since 2026-12-17) — read first
+
+**[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) is the single source of truth** for scope, timeline, gates and
+decisions. Work plan-first: plan each phase there, get the team's review, then build.
+
+- **Study area: Las Vegas North Strip, 4 × 4 km** (`configs/aoi/vegas_north_strip.geojson`, EPSG:32611). Decided
+  2026-12-17; **Blue Area, Islamabad is post-FYP** (its AOI, reference layers and labelling kit are kept for later).
+- **Data:** SpaceNet full WorldView-3 scene (2015-10-22) windowed from the cloud COGs; **USGS 2016 QL1 LiDAR**
+  (not 2022: it shows buildings absent in 2015); USGS 1 m DEM. `python scripts/fetch_vegas_aoi.py imagery lidar dem`
+  → `data/raw/{imagery,lidar,dem}/`. The LiDAR has **no building class**, and USGS tagged **tower roofs as class 18
+  (high noise)** — never drop class 18 wholesale.
+- **Chain:** footprints → heights → roofs (LoD2) → digital twin in **Unity URP** → **multi-UAV swarm (MAPPO)**,
+  trained in a Python environment and replayed in Unity.
+- **LiDAR is a teacher** (labels + ground truth), never a model input. Run `src/data_prep/inspect_inputs.py` first on
+  any new data, and show a preview image whenever data is reported available (`results/previews/<aoi>/`).
+- **Leakage:** the September checkpoint was trained on SpaceNet tiles, some inside the AOI — the test block must avoid
+  them. `NORM_MAX = 1910.0` is reused only after checking the full scene matches SpaceNet's tile radiometry.
+- **Paths moved:** the `src/stage1_extraction/` / `src/stage2_enrichment/` paths below are historical. Today:
+  trainers / inference / evaluation in `src/models/`; dataset, masks, subset, vectorize and verify scripts in
+  `src/data_prep/`; heights / DEM / extrusion in `src/geometry/`; Unity export in `src/physics_sim/`;
+  the new sensor-agnostic footprint pipeline in `src/buildings/`.
+
 ## Project
 
-**TerraTwin** — automated pipeline from satellite imagery → AI segmentation → vectorized 3D → Unity. See [CONTEXT.md](CONTEXT.md) for the authoritative mission, stack, rules, and current status.
+**SOL-3** — automated pipeline from satellite imagery → AI segmentation → vectorized 3D → Unity. See [CONTEXT.md](CONTEXT.md) for the mission and history, and [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) for the current plan.
 
 - **FYP** "Automated 3D Geospatial Digital Twin Reconstruction and Multi-Agent UAV Simulation from Satellite Imagery" (BS Space Science, IST, Dr. Munawar Ali Shah).
 - **Team / Authors:** Haider Taqveen (Reg. No. 230601020), Mashaf Majeed Janjua (Reg. No. 230601017).
-- **Pipeline (TerraTwin, 4 stages; the `src/stage1..5_*` folder names are historical):**
+- **Pipeline (SOL-3, 4 stages; the `src/stage1..5_*` folder names are historical):**
   1. `stage1_extraction` — semantic feature extraction (building segmentation from SpaceNet imagery)
   2. `stage2_enrichment` — attribute enrichment (vectorize masks → georeferenced polygons + height heuristic)
   3. `stage3_reconstruction` — 3D extrusion
-  4. `stage4_change_detection` / `stage5_simulation` — originally Isaac Sim/Gazebo in the FYP framing; for TerraTwin the simulation target is **Unity URP** (heightmap + landcover). Stages 1–2 are active; `stage3`–`stage5` are empty scaffolds.
+  4. `stage4_change_detection` / `stage5_simulation` — originally Isaac Sim/Gazebo in the FYP framing; for SOL-3 the simulation target is **Unity URP** (heightmap + landcover). Stages 1–2 are active; `stage3`–`stage5` are empty scaffolds.
 - **Current status:** Stage 1 is **trained and evaluated** — `smp.Unet(ResNet34)`, best epoch 11, **val IoU 0.8040 / F1 0.8913**, **test IoU 0.8062 / F1 0.8927** (146 tiles, never used for model selection). Checkpoint at `models/unet_resnet34_best.pth`. Stage 2 vectorization is built and verified (round-trip IoU 0.992–0.996 vs original SpaceNet labels). See CONTEXT.md "Current Project Status" for the full record.
 
 ## Environment & running
@@ -98,11 +120,11 @@ Keep these three names in lockstep; changing one prefix breaks the lookups in `d
 
 **Tile filtering:** `build_masks.py` skips tiles whose no-data (all-zero) pixel fraction exceeds 15%, and reprojects building geometries to the image CRS before rasterizing. `dataset.py` lists `masks/` (not `images/`) as the source of truth, so only tiles that survived mask generation are seen during training.
 
-**Deployment bundle:** `terratwin_deployment.tar.gz` at the repo root (regenerated 2026-09-08, 1.5 GB, includes `src` + `data/processed` + `requirements.txt` + `environment.yml` + `CONTEXT.md`, no `__pycache__`). Primary training is local on the GTX 1660 Super now; the bundle is the AMD MI300X fallback (SCP → extract → `python src/stage1_extraction/train_unet.py --data-dir ./data/processed`).
+**Deployment bundle:** `sol3_deployment.tar.gz` at the repo root (regenerated 2026-09-08, 1.5 GB, includes `src` + `data/processed` + `requirements.txt` + `environment.yml` + `CONTEXT.md`, no `__pycache__`). Primary training is local on the GTX 1660 Super now; the bundle is the AMD MI300X fallback (SCP → extract → `python src/stage1_extraction/train_unet.py --data-dir ./data/processed`).
 
 ## Guardrails
 
-- **TerraTwin is Unity only.** Do not suggest Isaac Sim, Gazebo, ROS, or Sat-NeRF (Sat-NeRF / `satnerf` and `sat-bundleadjust` are future work; `satnerf/` and `sat-bundleadjust/` are separate vendored clones — their own `.git`, don't refactor).
+- **SOL-3 is Unity only.** Do not suggest Isaac Sim, Gazebo, ROS, or Sat-NeRF (Sat-NeRF / `satnerf` and `sat-bundleadjust` are future work; `satnerf/` and `sat-bundleadjust/` are separate vendored clones — their own `.git`, don't refactor).
 - **Do not re-normalize per-image.** `NORM_MAX = 1910.0` is dataset-wide and fixed.
 - **Dead hackathons:** Arm AI Optimization Challenge and Google Cloud AI Builder Cup are not in scope — only AI Builders Hackathon.
 - **Contributing when unsure:** prefer asking over "helpfully" recomputing normalization or renaming filename prefixes. Phase D adds `.claude/commands/` and guardrails for session bootstrap.

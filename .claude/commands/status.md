@@ -1,4 +1,4 @@
-Summarize the current state of the TerraTwin project:
+Summarize the current state of the SOL-3 project:
 
 - Read CONTEXT.md for mission, stack, and next steps.
 - Check `data/processed/{train,val,test}/{images,masks}` counts (999/963 expected, 673 train masks).
