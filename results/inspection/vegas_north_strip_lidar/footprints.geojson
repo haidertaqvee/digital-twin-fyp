@@ -1,0 +1,17 @@
+{
+"type": "FeatureCollection",
+"name": "footprints",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "file": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_12431.laz", "type": "pointcloud" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.188982, 36.246674 ], [ -115.188982, 36.261585 ], [ -115.20754, 36.261585 ], [ -115.20754, 36.246674 ], [ -115.188982, 36.246674 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16203.laz", "type": "pointcloud" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.136916, 36.143539 ], [ -115.136916, 36.158929 ], [ -115.156329, 36.158929 ], [ -115.156329, 36.143539 ], [ -115.136916, 36.143539 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16204.laz", "type": "pointcloud" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.154816, 36.143604 ], [ -115.154816, 36.158918 ], [ -115.173139, 36.158918 ], [ -115.173139, 36.143604 ], [ -115.154816, 36.143604 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16205.laz", "type": "pointcloud" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.172769, 36.144277 ], [ -115.172769, 36.158989 ], [ -115.190801, 36.158989 ], [ -115.190801, 36.144277 ], [ -115.172769, 36.144277 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16206.laz", "type": "pointcloud" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.19071, 36.144417 ], [ -115.19071, 36.159096 ], [ -115.208173, 36.159096 ], [ -115.208173, 36.144417 ], [ -115.19071, 36.144417 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16207.laz", "type": "pointcloud" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.190167, 36.129927 ], [ -115.190167, 36.144528 ], [ -115.208201, 36.144528 ], [ -115.208201, 36.129927 ], [ -115.190167, 36.129927 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16208.laz", "type": "pointcloud" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.173136, 36.129747 ], [ -115.173136, 36.144418 ], [ -115.190868, 36.144418 ], [ -115.190868, 36.129747 ], [ -115.173136, 36.129747 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16209.laz", "type": "pointcloud" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.154772, 36.129565 ], [ -115.154772, 36.144278 ], [ -115.173243, 36.144278 ], [ -115.173243, 36.129565 ], [ -115.154772, 36.129565 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16210.laz", "type": "pointcloud" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.136809, 36.129522 ], [ -115.136809, 36.144322 ], [ -115.155045, 36.144322 ], [ -115.155045, 36.129522 ], [ -115.136809, 36.129522 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16215.laz", "type": "pointcloud" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.136892, 36.114531 ], [ -115.136892, 36.129835 ], [ -115.154959, 36.129835 ], [ -115.154959, 36.114531 ], [ -115.136892, 36.114531 ] ] ] } }
+]
+}

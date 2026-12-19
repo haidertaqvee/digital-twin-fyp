@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerraTwin</title>
+<meta name="claude:search" content="Landing page for TerraTwin, a startup building a digital twin of the planet from satellite imagery and AI. A glowing black hole rises over a glass product panel; scrolling flies from deep space to a realistic Earth and down into a city where AI-detected buildings appear. Sections explain detection, structure, addresses and 3D Gaussian Splatting interiors, a pilot city and a roadmap. Black and violet space styling like a modern SaaS product site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05030b;--bg2:#0c0718;--panel:rgba(22,14,44,.62);--line:rgba(155,107,255,.18);--line2:rgba(155,107,255,.32);--ink:#f3efff;--dim:#a79bc8;--vio:#9b6bff;--vio2:#c9b0ff;--sky:#4cc9ff}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0;font-weight:600}
+h1{font-size:clamp(38px,5.4vw,68px);letter-spacing:-.03em}
+h2{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.02em}
+h3{font-size:19px;line-height:1.2}
+p{margin:0}
+a{color:var(--vio2)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(56px,8vw,120px)}
+.lede{color:var(--dim);max-width:60ch;font-size:clamp(16px,1.4vw,18px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--vio2);padding:6px 12px 6px 8px;border:1px solid var(--line2);border-radius:999px;background:rgba(20,12,43,.55)}
+.eyebrow b{font-weight:600;color:#fff;background:#6a3df0;border-radius:999px;padding:1px 8px;font-size:12px}
+
+/* nav */
+header.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.nav.solid{background:rgba(5,3,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+header.nav .in{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 17px Sora,sans-serif}
+.brand svg{flex:none}
+.links{display:flex;gap:2px;padding:5px;border:1px solid var(--line2);border-radius:999px;background:rgba(18,11,36,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.links a{color:#d9d0f5;text-decoration:none;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.links a:hover,.links a:focus-visible{background:rgba(155,107,255,.18);color:#fff;outline:none}
+.right{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:500 15px Inter,sans-serif;text-decoration:none;color:var(--ink);border:1px solid var(--line2);background:rgba(155,107,255,.1);cursor:pointer}
+.btn:hover{background:rgba(155,107,255,.22)}
+.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.btn.pri{background:#5b2ee0;border-color:#9b6bff;box-shadow:0 0 0 1px rgba(155,107,255,.35) inset,0 8px 28px rgba(110,60,255,.45)}
+.btn.pri:hover{background:#6a3df0}
+.btn.ghost{border-color:transparent;background:none}
+@media(max-width:900px){.links{display:none}header.nav .in{grid-template-columns:auto minmax(0,1fr)}}
+@media(max-width:1080px){.btn.ghost{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--bg)}
+#bh{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .top{position:relative;z-index:2;text-align:center;padding-top:clamp(110px,16vh,170px)}
+.hero h1{margin:20px auto 0;max-width:18ch;background:linear-gradient(180deg,#fff 30%,#cdbdf5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{margin:18px auto 0;text-align:center}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+
+/* glass product panel under the black hole */
+.panel{position:relative;z-index:3;margin:clamp(150px,24vh,250px) auto 0;max-width:1080px;border:1px solid var(--line2);border-radius:22px 22px 0 0;border-bottom:0;background:linear-gradient(180deg,rgba(26,16,52,.78),rgba(8,5,18,.95));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -1px 0 rgba(201,176,255,.55),0 -30px 80px rgba(120,70,255,.18);overflow:hidden}
+.panel::before{content:"";position:absolute;left:8%;right:8%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:.9}
+.pbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--dim)}
+.pbar .dots{display:flex;gap:6px}.pbar .dots i{width:10px;height:10px;border-radius:50%;background:#2a1d4d}
+.pbar .q{flex:1;max-width:360px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:rgba(0,0,0,.25)}
+.pgrid{display:grid;grid-template-columns:200px minmax(0,1fr) 250px;min-height:340px}
+.pside{border-right:1px solid var(--line);padding:16px;font-size:14px}
+.pside h4,.pinfo h4{margin:0 0 10px;font:500 12px Inter;color:var(--dim)}
+.layer{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:#ddd3f7}
+.layer i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.layer.on{background:rgba(155,107,255,.14)}
+.layer em{margin-left:auto;font-style:normal;font-size:12px;color:var(--dim)}
+.pview{position:relative;overflow:hidden;background:#000}
+.pview::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,0) 55%)}
+.pview img{position:absolute;top:0;left:-100%;width:200%;max-width:none;height:100%;object-fit:cover;opacity:.95}
+.pinfo{border-left:1px solid var(--line);padding:16px;font-size:14px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.kv span:first-child{color:var(--dim)}
+.kv .next{color:var(--vio2)}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}.pside,.pinfo{border:0}.pview{min-height:240px}.pside{display:none}}
+
+/* journey */
+.journey{position:relative;height:640vh;background:#000}
+.journey .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.caps{position:absolute;inset:0;pointer-events:none}
+.cap{position:absolute;left:max(16px,5vw);bottom:clamp(36px,10vh,110px);max-width:min(540px,calc(100vw - 32px));opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.cap.on{opacity:1;transform:none}
+.cap .n{font:500 13px Inter;color:var(--vio2);margin-bottom:12px}
+.cap h2{text-shadow:0 2px 24px #000}
+.cap .lede{color:#d6cdf0;margin-top:12px;text-shadow:0 1px 14px #000}
+.cap::before{content:"";position:absolute;inset:-70px -90px -50px -70px;background:radial-gradient(closest-side,rgba(0,0,0,.72),rgba(0,0,0,0));z-index:-1}
+.hud{position:absolute;right:max(16px,4vw);top:92px;font-size:13px;color:var(--dim);text-align:right;line-height:1.7;pointer-events:none}
+.hud b{color:var(--ink);font-weight:600}
+.rail{position:absolute;right:max(16px,3vw);top:50%;transform:translateY(-50%);width:3px;height:34vh;background:rgba(155,107,255,.2);border-radius:3px}
+.rail i{position:absolute;left:0;right:0;top:0;height:0;background:var(--vio2);border-radius:3px;box-shadow:0 0 10px var(--vio)}
+.prog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:14px;color:var(--dim)}
+@media(max-width:600px){.rail,.hud{display:none}}
+
+/* sections */
+.head{display:grid;gap:16px;max-width:760px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(180deg,rgba(22,14,44,.7),rgba(10,6,22,.7))}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(155,107,255,.14);border:1px solid var(--line2);margin-bottom:18px}
+.card p{color:var(--dim);margin-top:10px;font-size:15px}
+.card .st{display:inline-block;margin-top:16px;font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--vio2)}
+.card .st.live{color:#7fe0ff;border-color:rgba(76,201,255,.45)}
+.card .fig{font:600 30px Sora;margin-top:16px;letter-spacing:-.02em}
+.card .fig small{display:block;font:400 13px Inter;color:var(--dim);letter-spacing:0;margin-top:4px}
+
+.pilot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:48px}
+@media(max-width:900px){.pilot{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:28px}
+.stats div{background:var(--bg2);padding:18px 20px}
+.stats b{display:block;font:600 clamp(26px,3vw,36px) Sora;letter-spacing:-.02em}
+.stats span{color:var(--dim);font-size:14px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.shots figure{flex:0 0 min(100%,640px);margin:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2)}
+.shots img{display:block;width:100%;max-width:100%;aspect-ratio:2/1;object-fit:cover}
+.shots figcaption{padding:12px 16px;color:var(--dim);font-size:14px}
+.snav{display:flex;gap:10px;margin-top:10px}
+
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:48px}
+@media(max-width:1000px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ms{border-top:2px solid var(--line2);padding-top:16px}
+.ms.done{border-color:var(--sky)}.ms.now{border-color:var(--vio)}
+.ms .w{font-size:13px;color:var(--dim)}
+.ms.now .w{color:var(--vio2)}.ms.done .w{color:#7fe0ff}
+.ms h3{font-size:16px;margin-top:6px}
+.ms p{font-size:14px;color:var(--dim);margin-top:6px}
+
+.close{text-align:center;position:relative;overflow:hidden}
+.close::before{content:"";position:absolute;left:50%;top:100%;width:900px;height:900px;transform:translate(-50%,-40%);border-radius:50%;background:radial-gradient(closest-side,rgba(110,60,255,.35),rgba(110,60,255,0));pointer-events:none}
+.close .lede{margin:18px auto 0}
+.close .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--dim);font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cap{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="wrap in">
+  <a class="brand" href="#top" aria-label="TerraTwin home">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2a1760"/><circle cx="16" cy="16" r="9" fill="none" stroke="#c9b0ff" stroke-width="1.6"/><ellipse cx="16" cy="16" rx="4" ry="9" fill="none" stroke="#9b6bff" stroke-width="1.4"/><path d="M7 16h18" stroke="#9b6bff" stroke-width="1.4"/><rect x="18.5" y="9.5" width="5" height="5" rx="1" fill="#4cc9ff"/></svg>
+    TerraTwin
+  </a>
+  <nav class="links" aria-label="Main"><a href="#product">Product</a><a href="#journey">Technology</a><a href="#pilot">Pilot</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact</a></nav>
+  <div class="right"><a class="btn ghost" href="#pilot">See the pilot</a><a class="btn pri" href="#contact">Get early access</a></div>
+</div></header>
+
+<section class="hero" id="top">
+  <canvas id="bh" aria-hidden="true"></canvas>
+  <div class="wrap top">
+    <span class="eyebrow"><b>New</b> Footprint model v2 is training</span>
+    <h1>A digital twin of the planet</h1>
+    <p class="lede">TerraTwin turns satellite imagery into semantic 3D maps. AI detects every building from orbit and gives each one a structure and an address.</p>
+    <div class="cta"><a class="btn pri" href="#journey">Fly in from orbit</a><a class="btn" href="#product">How it works</a></div>
+  </div>
+  <div class="wrap" style="position:relative;z-index:3">
+    <div class="panel" role="img" aria-label="TerraTwin viewer: building layers, a city view with AI-detected outlines, and one building's details">
+      <div class="pbar"><span class="dots"><i></i><i></i><i></i></span><span class="q">Search a place or building</span><span style="margin-left:auto">Pilot city · 4 × 4 km</span></div>
+      <div class="pgrid">
+        <div class="pside"><h4>Layers</h4>
+          <div class="layer on" style="--c:#9b6bff">Footprints<em>Live</em></div>
+          <div class="layer" style="--c:#4cc9ff">Heights<em>Next</em></div>
+          <div class="layer" style="--c:#7fe0ff">Roofs (LoD2)<em>Next</em></div>
+          <div class="layer" style="--c:#e0c3ff">Addresses<em>Planned</em></div>
+          <div class="layer" style="--c:#ff9de2">Interiors (3DGS)<em>Planned</em></div>
+        </div>
+        <div class="pview"><img src="model_zoom_4.jpg" alt=""></div>
+        <div class="pinfo"><h4>Selected building</h4>
+          <div class="kv"><span>Detected by</span><span>Footprint model</span></div>
+          <div class="kv"><span>Source</span><span>WorldView-3, 0.3 m</span></div>
+          <div class="kv"><span>Outline</span><span>Polygon, regularised</span></div>
+          <div class="kv"><span>Height</span><span class="next">From LiDAR, next</span></div>
+          <div class="kv"><span>Roof type</span><span class="next">Next</span></div>
+          <div class="kv"><span>Address</span><span class="next">Planned</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="product"><div class="wrap">
+  <div class="head"><h2>From orbit to the inside of every building</h2><p class="lede">Four layers stack into one twin. Each starts from satellite imagery; LiDAR is used only to teach and to check the models.</p></div>
+  <div class="steps">
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9b0ff" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l3-6 3 4 2-3 2 5"/></svg></div><h3>Detect</h3><p>A segmentation model finds every building footprint in 0.3 m satellite imagery.</p><div class="fig">0.822<small>pixel IoU on unseen test tiles</small></div><span class="st live">Live</span></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9b0ff" stroke-width="1.7"><path d="M4 20V10l8-6 8 6v10z"/><path d="M9 20v-6h6v6"/></svg></div><h3>Structure</h3><p>Clean outlines, heights and LoD2 roof shapes, learned from LiDAR and predicted from imagery.</p><div class="fig">0.889<small>F1 of LiDAR building outlines</small></div><span class="st">In build</span></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9b0ff" stroke-width="1.7"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Address</h3><p>Every building gets an identity and an address, so the twin can be searched and joined to other data.</p><span class="st">Planned</span></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9b0ff" stroke-width="1.7"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="8" r="2"/><circle cx="14" cy="15" r="4"/><circle cx="6" cy="16" r="2"/></svg></div><h3>Inside</h3><p>3D Gaussian Splatting adds photorealistic exteriors and interiors, from the sky down to every room.</p><span class="st">Planned</span></div>
+  </div>
+</div></section>
+
+<section class="journey" id="journey" aria-label="Scroll from space down to the pilot city">
+  <div class="sticky">
+    <canvas id="stage" aria-label="3D view: the Earth, zooming into the pilot city as you scroll"></canvas>
+    <div class="prog" id="prog">Loading the Earth…</div>
+    <div class="hud"><b id="hudt">Orbit</b><br><span id="hudz">&nbsp;</span></div>
+    <div class="caps">
+      <div class="cap on" data-at="0"><div class="n">Step 1 of 5</div><h2>Start with the whole planet</h2><p class="lede">A twin of the Earth begins with the Earth: day and night, clouds and the thin blue line of the atmosphere.</p></div>
+      <div class="cap" data-at="0.3"><div class="n">Step 2 of 5</div><h2>Satellites see every city</h2><p class="lede">Very high resolution imagery covers the planet again and again. TerraTwin reads it at 30 cm per pixel.</p></div>
+      <div class="cap" data-at="0.58"><div class="n">Step 3 of 5</div><h2>Zoom to any city</h2><p class="lede">Our pilot city is a 4 × 4 km area of resort towers, warehouses and homes, every building type a twin must handle.</p></div>
+      <div class="cap" data-at="0.8"><div class="n">Step 4 of 5</div><h2>Detect every building</h2><p class="lede">The footprint model outlines each building from imagery alone: 6,933 in the pilot area.</p></div>
+      <div class="cap" data-at="0.93"><div class="n">Step 5 of 5</div><h2>Then give each one a structure</h2><p class="lede">Heights and roofs come next, then addresses and interiors. <a href="#roadmap" style="pointer-events:auto">See the roadmap</a>.</p></div>
+    </div>
+    <div class="rail" aria-hidden="true"><i id="railfill"></i></div>
+  </div>
+</section>
+
+<section class="band" id="pilot"><div class="wrap">
+  <div class="head"><h2>The pilot: one city, building by building</h2><p class="lede">The first twin covers 16 km² from a WorldView-3 image at 0.3 m, with LiDAR to train and check every layer.</p></div>
+  <div class="pilot">
+    <div>
+      <div class="stats">
+        <div><b>6,933</b><span>buildings detected</span></div>
+        <div><b>16 km²</b><span>pilot area</span></div>
+        <div><b>0.3 m</b><span>imagery resolution</span></div>
+        <div><b>95%</b><span>of mid-size buildings found</span></div>
+      </div>
+      <p class="lede" style="margin-top:20px;font-size:15px">Scores are measured on test tiles the model never saw in training. Small sheds and very large resort roofs are the hardest; the next model targets both.</p>
+    </div>
+    <div>
+      <div class="shots" id="shots">
+        <figure><img src="model_zoom_4.jpg" alt="Blocks of homes with AI-detected outlines" loading="lazy"><figcaption>Homes come out clean and complete</figcaption></figure>
+        <figure><img src="model_zoom_3.jpg" alt="Large resort roofs with AI-detected outlines" loading="lazy"><figcaption>Large plain roofs: what model v2 is learning</figcaption></figure>
+        <figure><img src="model_zoom_1.jpg" alt="A resort tower and its shadow with AI-detected outlines" loading="lazy"><figcaption>Towers lean and cast long shadows</figcaption></figure>
+      </div>
+      <div class="snav"><button class="btn" id="sprev">Previous</button><button class="btn" id="snext">Next</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="roadmap"><div class="wrap">
+  <div class="head"><h2>Roadmap</h2><p class="lede">From footprints to a live, explorable city.</p></div>
+  <div class="road">
+    <div class="ms done"><div class="w">Done</div><h3>Footprints</h3><p>Building detection from satellite imagery.</p></div>
+    <div class="ms now"><div class="w">Now</div><h3>Model v2</h3><p>More data, an edge channel and a satellite foundation model.</p></div>
+    <div class="ms now"><div class="w">Now</div><h3>Geometry</h3><p>Straight walls and true corners for every outline.</p></div>
+    <div class="ms"><div class="w">Next</div><h3>Heights and roofs</h3><p>LoD2 buildings, measured by LiDAR, predicted from imagery.</p></div>
+    <div class="ms"><div class="w">Next</div><h3>Live twin</h3><p>The city in a game engine, ready for simulation.</p></div>
+    <div class="ms"><div class="w">Later</div><h3>Addresses and interiors</h3><p>Building identities and 3D Gaussian Splatting inside.</p></div>
+  </div>
+</div></section>
+
+<section class="band close" id="contact"><div class="wrap">
+  <h2>See your city as a twin</h2>
+  <p class="lede">We are opening early access to the pilot. Tell us which city you want next.</p>
+  <div class="cta"><a class="btn pri" href="#journey">Fly in from orbit</a><a class="btn" href="#pilot">See the pilot</a></div>
+</div></section>
+
+<footer><div class="wrap in"><span>TerraTwin: a digital twin of the planet, from satellite data and AI.</span><span>Imagery: WorldView-3. Earth: NASA Blue Marble and Black Marble.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const ease = x => x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+const seg = (p, a, b) => ease(clamp01((p - a) / (b - a)));
+const logLerp = (a, b, s) => Math.exp(Math.log(a) + (Math.log(b) - Math.log(a)) * s);
+
+/* nav turns solid after the hero top */
+const nav = $('nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* pilot gallery */
+const shots = $('shots'), sstep = d => shots.scrollBy({ left: d * shots.clientWidth * 0.9, behavior: reduce ? 'auto' : 'smooth' });
+$('sprev').onclick = () => sstep(-1); $('snext').onclick = () => sstep(1);
+shots.tabIndex = 0; shots.addEventListener('keydown', e => { if (e.key === 'ArrowRight') sstep(1); if (e.key === 'ArrowLeft') sstep(-1); });
+
+/* ---------- hero black hole: stylised, rising over the panel's horizon ---------- */
+{
+  const cv = $('bh'), hero = document.querySelector('.hero'), panel = document.querySelector('.panel');
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false });
+  r.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  const sc = new THREE.Scene(), oc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const U = { res: { value: new THREE.Vector2(1, 1) }, t: { value: 0 }, c: { value: new THREE.Vector2(0.5, 0.4) }, s: { value: 0.2 }, m: { value: new THREE.Vector2(0, 0) } };
+  sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: U,
+    vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+    fragmentShader: `
+      uniform vec2 res,c,m; uniform float t,s;
+      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      void main(){
+        vec2 fc=gl_FragCoord.xy;
+        vec2 p=(fc-c*res)/res.y/s;            // 1.0 = shadow radius
+        p+=m*0.04;
+        float r=length(p), a=atan(p.y,p.x);
+        // stars, bent around the hole
+        vec2 sp=fc/2.0; float st=step(0.9978,h(floor(sp)))*(0.4+0.6*h(floor(sp)+3.));
+        st*=smoothstep(1.0,1.6,r)*(0.7+0.3*sin(t*1.3+h(floor(sp))*60.));
+        // swirling texture for the disk
+        float sw=n(vec2(a*3.0-t*0.35, r*4.0))*0.6+n(vec2(a*7.0+t*0.5, r*9.0))*0.4;
+        // photon ring: thin, white-hot
+        float ring=exp(-pow((r-1.04)/0.018,2.0));
+        // lensed back side of the disk: a dome over the top
+        float dome=exp(-pow((r-1.32)/0.20,2.0))*smoothstep(-0.05,0.25,p.y)*(0.55+0.45*sw);
+        // the disk seen edge-on: a flat band through the middle, brighter on the approaching (left) side
+        float th=0.035+0.07*smoothstep(1.0,4.0,abs(p.x));
+        float band=exp(-abs(p.y+0.02)/th)*exp(-max(abs(p.x)-1.0,0.0)/1.6)*(0.6+0.4*sw)*(1.0-0.35*sign(p.x)*smoothstep(0.0,1.5,abs(p.x)));
+        float front=smoothstep(1.02,0.96,r);   // inside the shadow only the front band shows
+        float glow=exp(-max(r-1.0,0.0)/0.9)*0.45+exp(-max(r-1.0,0.0)/3.0)*0.18;
+        float flare=exp(-abs(p.y+0.02)/0.014)*exp(-abs(p.x)/7.0)*1.3+exp(-abs(p.y+0.02)/0.08)*exp(-abs(p.x)/3.0)*0.35;
+        vec3 hot=vec3(1.0,0.96,1.0), vio=vec3(0.62,0.36,1.0), deep=vec3(0.24,0.08,0.62);
+        vec3 col=vio*glow+deep*glow*0.6;
+        col+=mix(vio,hot,0.55)*dome*1.3;
+        col+=mix(vio,hot,smoothstep(0.4,1.0,band))*band*1.6;
+        col+=hot*ring*1.4+vio*ring*0.6;
+        col+=mix(vio,hot,0.6)*flare;
+        col*=mix(1.0,0.0,front*(1.0-band*1.2));
+        col+=vec3(0.85,0.8,1.0)*st;
+        col=1.0-exp(-col*1.25);               // soft tone map
+        gl_FragColor=vec4(col,1.0);
+      }`,
+  })));
+  let mx = 0, my = 0, tmx = 0, tmy = 0, vis = true;
+  const size = () => {
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    r.setSize(w, h, false); U.res.value.set(w * r.getPixelRatio(), h * r.getPixelRatio());
+    const hr = hero.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+    const y = (hr.bottom - pr.top) / hr.height;            // panel top edge = the horizon
+    U.c.value.set(0.5, Math.min(0.75, Math.max(0.2, y + 0.035)));
+    U.s.value = Math.min(0.15, 0.11 * Math.min(1.6, w / h));
+  };
+  const roBH = new ResizeObserver(size); roBH.observe(cv); roBH.observe(panel);
+  const ioBH = new IntersectionObserver(es => (vis = es[0].isIntersecting)); ioBH.observe(cv);
+  hero.addEventListener('pointermove', e => { tmx = (e.clientX / innerWidth - 0.5); tmy = (e.clientY / innerHeight - 0.5); });
+  const loop = now => {
+    requestAnimationFrame(loop);
+    if (!vis) return;
+    mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
+    U.t.value = reduce ? 3 : now / 1000; U.m.value.set(mx, -my);
+    r.render(sc, oc);
+  };
+  size(); requestAnimationFrame(loop);
+}
+
+/* ---------- journey: Earth -> pilot city, driven by scroll ---------- */
+const canvas = $('stage'), prog = $('prog'), hudt = $('hudt'), hudz = $('hudz'), journey = $('journey');
+const caps = [...document.querySelectorAll('.cap')], railfill = $('railfill');
+const R = new THREE.WebGLRenderer({ canvas, antialias: true });
+R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.autoClear = false;
+const cam = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+const bgScene = new THREE.Scene(), bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const bgU = { uRes: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 } };
+bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+  uniforms: bgU, depthTest: false, depthWrite: false,
+  vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader: 'uniform vec2 uRes;uniform float uTime;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}void main(){vec2 f=floor(gl_FragCoord.xy/2.0);float s=step(0.9975,h(f))*(0.35+0.65*h(f+7.0));s*=0.75+0.25*sin(uTime*1.5+h(f)*90.0);gl_FragColor=vec4(vec3(0.85,0.8,1.0)*s,1.0);}',
+})));
+const A = new THREE.Scene();
+const LAT = 36.14, LON = -115.175;
+const toV = (lat, lon, r = 1) => { const p = THREE.MathUtils.degToRad(90 - lat), t = THREE.MathUtils.degToRad(lon + 180); return new THREE.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t)); };
+const city = toV(LAT, LON), RY = Math.atan2(-city.x, city.z), RX = THREE.MathUtils.degToRad(LAT);
+const sun = new THREE.Vector3(-0.62, 0.38, 0.69).normalize();
+const earth = new THREE.Group(); A.add(earth);
+const loader = new THREE.TextureLoader();
+let loaded = 0;
+const tx = f => { const t = loader.load(f, () => { if (++loaded === 4) prog.textContent = ''; }); t.anisotropy = R.capabilities.getMaxAnisotropy(); return t; };
+const vsW = 'varying vec2 vUv;varying vec3 nW;varying vec3 pW;void main(){vUv=uv;nW=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);pW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
+earth.add(new THREE.Mesh(new THREE.SphereGeometry(1, 128, 128), new THREE.ShaderMaterial({
+  uniforms: { day: { value: tx('earth_day.jpg') }, night: { value: tx('earth_night.jpg') }, water: { value: tx('earth_water.jpg') }, sun: { value: sun } },
+  vertexShader: vsW,
+  fragmentShader: 'uniform sampler2D day,night,water;uniform vec3 sun;varying vec2 vUv;varying vec3 nW;varying vec3 pW;void main(){vec3 n=normalize(nW),v=normalize(cameraPosition-pW);float l=dot(n,sun),dm=smoothstep(-0.10,0.20,l);vec3 d=texture2D(day,vUv).rgb*(0.18+1.0*max(l,0.0));vec3 nl=pow(texture2D(night,vUv).rgb,vec3(1.6))*vec3(2.6,2.1,1.5);vec3 c=mix(nl,d,dm);float w=texture2D(water,vUv).r;c+=vec3(1.0,0.92,0.8)*pow(max(dot(n,normalize(sun+v)),0.0),60.0)*w*0.55*dm;float f=pow(1.0-max(dot(n,v),0.0),3.0);c+=vec3(0.30,0.55,1.0)*f*0.7*smoothstep(-0.25,0.45,l);gl_FragColor=vec4(c,1.0);}',
+})));
+const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.006, 96, 96), new THREE.ShaderMaterial({
+  uniforms: { cl: { value: tx('earth_clouds.jpg') }, sun: { value: sun } }, transparent: true, depthWrite: false, vertexShader: vsW,
+  fragmentShader: 'uniform sampler2D cl;uniform vec3 sun;varying vec2 vUv;varying vec3 nW;varying vec3 pW;void main(){float a=texture2D(cl,vUv).r;float l=dot(normalize(nW),sun);gl_FragColor=vec4(vec3(1.0)*(0.06+0.94*max(l,0.0)),a*0.85*smoothstep(-0.3,0.1,l)+a*0.05);}',
+}));
+earth.add(clouds);
+earth.add(new THREE.Mesh(new THREE.SphereGeometry(1.045, 96, 96), new THREE.ShaderMaterial({
+  uniforms: { sun: { value: sun } }, transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: 'varying vec3 nV;varying vec3 nW;void main(){nV=normalize(normalMatrix*normal);nW=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'uniform vec3 sun;varying vec3 nV;varying vec3 nW;void main(){float i=pow(clamp(1.0+dot(nV,vec3(0,0,1.)),0.0,1.0),3.0);float l=dot(normalize(nW),sun);vec3 c=mix(vec3(0.22,0.10,0.55),vec3(0.35,0.62,1.0),smoothstep(-0.35,0.5,l));gl_FragColor=vec4(c*i*1.25,1.0);}',
+})));
+const aoiM = new THREE.LineBasicMaterial({ color: 0x4cc9ff, transparent: true, opacity: 0 });
+{ const dLat = 2 / 111.0, dLon = 2 / (111.0 * Math.cos(RX)); earth.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => toV(LAT + b * dLat, LON + a * dLon, 1.0004))), aoiM)); }
+const decalMat = new THREE.MeshBasicMaterial({ color: 0xc4bae0, transparent: true, opacity: 0, depthWrite: false });
+const decal = new THREE.Mesh(new THREE.PlaneGeometry(4 / 6371, 4 / 6371), decalMat);
+decal.position.copy(toV(LAT, LON, 1.00012)); decal.lookAt(toV(LAT, LON, 2)); earth.add(decal);
+const pulse = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 64), new THREE.MeshBasicMaterial({ color: 0x9b6bff, transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+pulse.position.copy(toV(LAT, LON, 1.0006)); pulse.lookAt(toV(LAT, LON, 2)); earth.add(pulse);
+
+const B = new THREE.Scene(); B.background = new THREE.Color(0); B.fog = new THREE.FogExp2(0, 0.000075);
+const S = 4000, half = S / 2;
+const groundMat = new THREE.MeshBasicMaterial({ color: 0x1a1430 });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(S, S), groundMat); ground.rotation.x = -Math.PI / 2; B.add(ground);
+const under = new THREE.Mesh(new THREE.PlaneGeometry(S * 10, S * 10), new THREE.MeshBasicMaterial({ color: 0x07040f })); under.rotation.x = -Math.PI / 2; under.position.y = -3; B.add(under);
+const grid = new THREE.GridHelper(S * 10, 100, 0x2f2160, 0x160d2c); grid.position.y = -2; B.add(grid);
+B.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-half, -half], [half, -half], [half, half], [-half, half]].map(([x, z]) => new THREE.Vector3(x, 3, z))), new THREE.LineBasicMaterial({ color: 0x4cc9ff })));
+const scan = new THREE.Mesh(new THREE.PlaneGeometry(S, 90), new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'varying vec2 u;void main(){float d=1.0-abs(u.y-0.5)*2.0;gl_FragColor=vec4(0.6,0.45,1.0,1.0)*pow(d,3.0)*0.5;}',
+}));
+scan.rotation.x = -Math.PI / 2; scan.position.y = 5; B.add(scan);
+loader.load('ns_ground.jpg', t => { t.anisotropy = R.capabilities.getMaxAnisotropy(); groundMat.map = t; groundMat.color.set(0xc4bae0); groundMat.needsUpdate = true; decalMat.map = t; decalMat.needsUpdate = true; });
+let outline = null, fillMat = null, nSegVerts = 0;
+fetch('ns_buildings.json').then(r => r.json()).then(b => {
+  const cen = p => { let x = 0, y = 0; const r = p[0]; for (let i = 0; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; } return Math.hypot(x / (r.length / 2) / 10 - half, y / (r.length / 2) / 10 - half); };
+  const polys = b.polys.slice().sort((a, c) => cen(a) - cen(c));
+  const fills = [], segs = [];
+  for (const p of polys) {
+    const rings = p.map(r => { const pts = []; for (let i = 0; i < r.length; i += 2) pts.push(new THREE.Vector2(r[i] / 10 - half, r[i + 1] / 10 - half)); return pts; });
+    const sh = new THREE.Shape(rings[0]); rings.slice(1).forEach(h => sh.holes.push(new THREE.Path(h)));
+    fills.push(new THREE.ShapeGeometry(sh));
+    for (const r of rings) for (let i = 0; i < r.length; i++) { const q = r[i], w = r[(i + 1) % r.length]; segs.push(q.x, 1.6, -q.y, w.x, 1.6, -w.y); }
+  }
+  const fg = THREE.BufferGeometryUtils.mergeBufferGeometries(fills); fg.rotateX(-Math.PI / 2); fg.translate(0, 1, 0);
+  fillMat = new THREE.MeshBasicMaterial({ color: 0x7c4dff, transparent: true, opacity: 0, depthWrite: false });
+  B.add(new THREE.Mesh(fg, fillMat));
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(segs, 3));
+  nSegVerts = segs.length / 3;
+  outline = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xe2d4ff, transparent: true, opacity: 0.92 }));
+  B.add(outline);
+}).catch(e => { prog.textContent = 'Buildings did not load: ' + e.message; });
+
+let pT = 0, p = 0, visible = false, last = performance.now(), capOn = 0;
+const readScroll = () => { const r = journey.getBoundingClientRect(); pT = clamp01(-r.top / Math.max(1, r.height - innerHeight)); };
+addEventListener('scroll', readScroll, { passive: true }); readScroll();
+const ioJ = new IntersectionObserver(es => (visible = es[0].isIntersecting)); ioJ.observe(journey);
+const roJ = new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); bgU.uRes.value.set(w, h); });
+roJ.observe(canvas);
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!visible) return;
+  p += reduce ? pT - p : (pT - p) * Math.min(1, dt * 4.5);
+  const t = now / 1000;
+  railfill.style.height = (p * 100).toFixed(1) + '%';
+  let ci = 0; caps.forEach((c, i) => { if (p >= +c.dataset.at - 0.02) ci = i; });
+  if (ci !== capOn) { caps[capOn].classList.remove('on'); caps[ci].classList.add('on'); capOn = ci; }
+  bgU.uTime.value = reduce ? 0 : t;
+  R.clear();
+  if (p < 0.72) {
+    R.render(bgScene, bgCam);
+    earth.rotation.set(RX * seg(p, 0.1, 0.45), RY + 2.6 * (1 - seg(p, 0, 0.45)), 0, 'XYZ');
+    clouds.rotation.y = reduce ? 0 : t * 0.004;
+    const alt = p < 0.45 ? logLerp(3.4, 1.15, seg(p, 0.12, 0.45)) : logLerp(1.15, 0.0055, seg(p, 0.45, 0.71));
+    cam.position.set(0, 0, 1 + alt); cam.lookAt(0, 0, 0);
+    cam.near = Math.max(0.0005, alt * 0.3); cam.far = 60; cam.updateProjectionMatrix();
+    const ph = (t * 0.8) % 1; pulse.scale.setScalar(Math.max(0.0008, alt * 0.035) * (1 + 0.5 * ph));
+    pulse.material.opacity = 0.8 * (1 - ph) * seg(p, 0.3, 0.42) * (1 - seg(p, 0.6, 0.68));
+    aoiM.opacity = seg(p, 0.5, 0.6); decalMat.opacity = seg(p, 0.53, 0.64);
+    canvas.style.filter = p > 0.705 ? `brightness(${(1 - 0.6 * seg(p, 0.705, 0.72)).toFixed(3)})` : '';
+    R.render(A, cam);
+    hudt.textContent = p < 0.45 ? 'Orbit' : 'Pilot city';
+    hudz.textContent = `Altitude ${Math.round(alt * 6371).toLocaleString()} km`;
+  } else {
+    const k = seg(p, 0.72, 0.95);
+    canvas.style.filter = p < 0.735 ? `brightness(${(0.4 + 0.6 * seg(p, 0.72, 0.735)).toFixed(3)})` : '';
+    const a = 0.7 * k + (reduce ? 0 : 0.05 * Math.sin(t * 0.15) * k);
+    const H = logLerp(35000, 2600, k), el = THREE.MathUtils.degToRad(89 - 49 * k), dist = H / Math.sin(el);
+    cam.position.set(Math.sin(a) * Math.cos(el) * dist, H, Math.cos(a) * Math.cos(el) * dist);
+    cam.lookAt(0, 0, 0); cam.near = 5; cam.far = 120000; cam.updateProjectionMatrix();
+    const rev = seg(p, 0.78, 0.94);
+    if (outline) { outline.geometry.setDrawRange(0, Math.floor(nSegVerts * rev / 2) * 2); fillMat.opacity = 0.42 * rev; }
+    scan.visible = !reduce; scan.position.z = ((t * 300) % (S + 400)) - half - 200;
+    R.render(B, cam);
+    hudt.textContent = 'Pilot city · 4 × 4 km';
+    hudz.textContent = `Altitude ${(H / 1000).toFixed(1)} km`;
+  }
+}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

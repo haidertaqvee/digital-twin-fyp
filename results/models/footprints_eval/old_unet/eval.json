@@ -1,0 +1,35 @@
+{
+  "ckpt": "models\\vegas_excl_north_strip\\unet_resnet34_best.pth",
+  "arch": "unet_r34",
+  "tta": false,
+  "tiles": 135,
+  "pixel": {
+    "iou": 0.8131,
+    "f1": 0.8969,
+    "precision": 0.8919,
+    "recall": 0.902
+  },
+  "object_precision": 0.838,
+  "by_size": {
+    "small <200 m2": {
+      "buildings": 1937,
+      "found": 0.6133,
+      "covered": 0.6615
+    },
+    "medium 200-1k m2": {
+      "buildings": 1663,
+      "found": 0.9411,
+      "covered": 0.8912
+    },
+    "large 1k-5k m2": {
+      "buildings": 57,
+      "found": 0.8772,
+      "covered": 0.8984
+    },
+    "very large >5k m2": {
+      "buildings": 11,
+      "found": 0.9091,
+      "covered": 0.8585
+    }
+  }
+}

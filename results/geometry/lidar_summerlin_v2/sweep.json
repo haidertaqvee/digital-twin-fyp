@@ -1,0 +1,398 @@
+[
+ {
+  "f1": 0.8881524440762221,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.35,
+   "comp_multi": 0.2,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8881524440762221,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.35,
+   "comp_multi": 0.2,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8881524440762221,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.5,
+   "comp_multi": 0.2,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8881524440762221,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.5,
+   "comp_multi": 0.2,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.35,
+   "comp_multi": 0.2,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.35,
+   "comp_multi": 0.2,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.35,
+   "comp_multi": 0.3,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.35,
+   "comp_multi": 0.3,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.35,
+   "comp_multi": 1.0,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.35,
+   "comp_multi": 1.0,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.5,
+   "comp_multi": 0.2,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.5,
+   "comp_multi": 0.2,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.5,
+   "comp_multi": 0.3,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.5,
+   "comp_multi": 0.3,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.5,
+   "comp_multi": 1.0,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8825710754017304,
+  "params": {
+   "cell_multi": 0.25,
+   "cell_rough": 0.5,
+   "comp_multi": 1.0,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8601202404809618,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.35,
+   "comp_multi": 0.3,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8601202404809618,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.35,
+   "comp_multi": 0.3,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8601202404809618,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.35,
+   "comp_multi": 1.0,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8601202404809618,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.35,
+   "comp_multi": 1.0,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8594313175810973,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.5,
+   "comp_multi": 0.3,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8594313175810973,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.5,
+   "comp_multi": 1.0,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8590872698158527,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.5,
+   "comp_multi": 0.3,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8590872698158527,
+  "params": {
+   "cell_multi": 0.35,
+   "cell_rough": 0.5,
+   "comp_multi": 1.0,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8248490077653149,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.35,
+   "comp_multi": 0.2,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8248490077653149,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.35,
+   "comp_multi": 0.2,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8202247191011236,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.5,
+   "comp_multi": 0.2,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8202247191011236,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.5,
+   "comp_multi": 0.2,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8046647230320699,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.35,
+   "comp_multi": 0.3,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8046647230320699,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.35,
+   "comp_multi": 0.3,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8010012515644556,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.5,
+   "comp_multi": 0.3,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.8010012515644556,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.5,
+   "comp_multi": 0.3,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.7254975591438227,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.35,
+   "comp_multi": 1.0,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.7246811702925731,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.35,
+   "comp_multi": 1.0,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.7218045112781956,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.5,
+   "comp_multi": 1.0,
+   "comp_rough": 0.25,
+   "step": 0,
+   "min_height": 2.0
+  }
+ },
+ {
+  "f1": 0.7201800450112528,
+  "params": {
+   "cell_multi": 0.5,
+   "cell_rough": 0.5,
+   "comp_multi": 1.0,
+   "comp_rough": 1.0,
+   "step": 0,
+   "min_height": 2.0
+  }
+ }
+]

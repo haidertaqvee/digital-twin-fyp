@@ -1,0 +1,263 @@
+{
+  "inspected_utc": "2026-12-17T08:29:28+00:00",
+  "summary": {
+    "aoi_covered_by_Polygon_pct": 100.0
+  },
+  "files": [
+    {
+      "type": "raster",
+      "file": "data\\raw\\dem\\USGS_1M_11_x65y400_NV_Las_Vegas_Region_2016_A16.tif",
+      "size_mb": 276.4,
+      "driver": "GTiff",
+      "crs": "EPSG:26911 NAD83 / UTM zone 11N",
+      "width": 10012,
+      "height": 10012,
+      "bands": 1,
+      "dtype": "float32",
+      "nodata": -999999.0,
+      "band_descriptions": [
+        null
+      ],
+      "colorinterp": [
+        "gray"
+      ],
+      "has_rpc": false,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "pixel_m": [
+        1.0,
+        1.0
+      ],
+      "bounds_wgs84": [
+        -115.334929,
+        36.041348,
+        -115.221802,
+        36.13317
+      ],
+      "band_stats_sampled": [
+        {
+          "min": 668.3988647460938,
+          "p1": 701.01990234375,
+          "p50": 783.737548828125,
+          "p99": 1033.5098486328125,
+          "p99_9": 1057.7612187500008,
+          "max": 1072.146728515625
+        }
+      ],
+      "nonzero_fraction": 1.0,
+      "sensor_metadata": {
+        "rpc_file": false
+      },
+      "sidecars": []
+    },
+    {
+      "type": "raster",
+      "file": "data\\raw\\dem\\USGS_1M_11_x66y400_NV_Las_Vegas_Region_2016_A16.tif",
+      "size_mb": 261.8,
+      "driver": "GTiff",
+      "crs": "EPSG:26911 NAD83 / UTM zone 11N",
+      "width": 10012,
+      "height": 10012,
+      "bands": 1,
+      "dtype": "float32",
+      "nodata": -999999.0,
+      "band_descriptions": [
+        null
+      ],
+      "colorinterp": [
+        "gray"
+      ],
+      "has_rpc": false,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "pixel_m": [
+        1.0,
+        1.0
+      ],
+      "bounds_wgs84": [
+        -115.223967,
+        36.039652,
+        -115.110722,
+        36.131572
+      ],
+      "band_stats_sampled": [
+        {
+          "min": 572.666015625,
+          "p1": 586.7102758789063,
+          "p50": 652.7626342773438,
+          "p99": 735.9846142578125,
+          "p99_9": 744.9852875976565,
+          "max": 748.244140625
+        }
+      ],
+      "nonzero_fraction": 1.0,
+      "sensor_metadata": {
+        "rpc_file": false
+      },
+      "sidecars": []
+    },
+    {
+      "type": "raster",
+      "file": "data\\raw\\dem\\USGS_1M_11_x66y401_NV_Las_Vegas_Region_2016_A16.tif",
+      "size_mb": 263.9,
+      "driver": "GTiff",
+      "crs": "EPSG:26911 NAD83 / UTM zone 11N",
+      "width": 10012,
+      "height": 10012,
+      "bands": 1,
+      "dtype": "float32",
+      "nodata": -999999.0,
+      "band_descriptions": [
+        null
+      ],
+      "colorinterp": [
+        "gray"
+      ],
+      "has_rpc": false,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "pixel_m": [
+        1.0,
+        1.0
+      ],
+      "bounds_wgs84": [
+        -115.221938,
+        36.129761,
+        -115.108557,
+        36.221686
+      ],
+      "band_stats_sampled": [
+        {
+          "min": 554.5437622070312,
+          "p1": 559.46998046875,
+          "p50": 629.26025390625,
+          "p99": 694.138427734375,
+          "p99_9": 698.1722407226563,
+          "max": 702.6201171875
+        }
+      ],
+      "nonzero_fraction": 1.0,
+      "sensor_metadata": {
+        "rpc_file": false
+      },
+      "sidecars": []
+    },
+    {
+      "type": "raster",
+      "file": "data\\raw\\dem\\USGS_1M_11_x66y402_NV_Las_Vegas_Region_2016_A16.tif",
+      "size_mb": 271.5,
+      "driver": "GTiff",
+      "crs": "EPSG:26911 NAD83 / UTM zone 11N",
+      "width": 10012,
+      "height": 10012,
+      "bands": 1,
+      "dtype": "float32",
+      "nodata": -999999.0,
+      "band_descriptions": [
+        null
+      ],
+      "colorinterp": [
+        "gray"
+      ],
+      "has_rpc": false,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "pixel_m": [
+        1.0,
+        1.0
+      ],
+      "bounds_wgs84": [
+        -115.2199,
+        36.219869,
+        -115.106382,
+        36.311797
+      ],
+      "band_stats_sampled": [
+        {
+          "min": 568.8544311523438,
+          "p1": 578.7765502929688,
+          "p50": 659.3245849609375,
+          "p99": 712.2823486328125,
+          "p99_9": 717.3580317382813,
+          "max": 720.0119018554688
+        }
+      ],
+      "nonzero_fraction": 1.0,
+      "sensor_metadata": {
+        "rpc_file": false
+      },
+      "sidecars": []
+    },
+    {
+      "type": "raster",
+      "file": "data\\raw\\imagery\\vegas_north_strip_wv3_ps-rgb_20151022.tif",
+      "size_mb": 599.1,
+      "driver": "GTiff",
+      "crs": "EPSG:4326 WGS 84",
+      "width": 16768,
+      "height": 13602,
+      "bands": 3,
+      "dtype": "uint16",
+      "nodata": 0.0,
+      "band_descriptions": [
+        null,
+        null,
+        null
+      ],
+      "colorinterp": [
+        "gray",
+        "undefined",
+        "undefined"
+      ],
+      "has_rpc": false,
+      "tags": {
+        "AREA_OR_POINT": "Area"
+      },
+      "pixel_m": [
+        0.2427,
+        0.2985
+      ],
+      "bounds_wgs84": [
+        -115.19752,
+        36.12182,
+        -115.152246,
+        36.158546
+      ],
+      "band_stats_sampled": [
+        {
+          "min": 1.0,
+          "p1": 130.0,
+          "p50": 334.0,
+          "p99": 1192.0,
+          "p99_9": 1428.0,
+          "max": 1739.0
+        },
+        {
+          "min": 47.0,
+          "p1": 287.0,
+          "p50": 506.0,
+          "p99": 1621.0,
+          "p99_9": 1806.0,
+          "max": 1983.0
+        },
+        {
+          "min": 98.0,
+          "p1": 257.0,
+          "p50": 403.0,
+          "p99": 1125.0,
+          "p99_9": 1283.0,
+          "max": 1510.0
+        }
+      ],
+      "nonzero_fraction": 0.975450718455321,
+      "sensor_metadata": {
+        "rpc_file": false
+      },
+      "sidecars": []
+    }
+  ]
+}

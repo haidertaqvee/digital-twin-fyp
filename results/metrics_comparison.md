@@ -4,11 +4,11 @@ Threshold 0.5 | same `ConfusionAccumulator`, same tile order. NORM_MAX 1910.0 da
 
 | Model | IoU | Dice / F1 | Precision | Recall | Tiles |
 |---|---:|---:|---:|---:|---:|
-| TerraTwin (smp UNet / ResNet34, fine-tuned) | 0.8062 | 0.8927 | 0.9099 | 0.8762 | 146 |
+| SOL-3 (smp UNet / ResNet34, fine-tuned) | 0.8062 | 0.8927 | 0.9099 | 0.8762 | 146 |
 | WHU EfficientNet-B4 UNet++ (zero-shot) | 0.0200 | 0.0391 | 0.7664 | 0.0201 | 146 |
 | **Delta (ours − baseline)** | **+0.7862** | **+0.8536** | **+0.1435** | **+0.8561** | — |
 
-**Verdict:** Fine-tuned TerraTwin UNet wins on this split. At its best threshold (0.01) the baseline reaches IoU 0.0645, still +0.7417 below the fine-tuned model.
+**Verdict:** Fine-tuned SOL-3 UNet wins on this split. At its best threshold (0.01) the baseline reaches IoU 0.0645, still +0.7417 below the fine-tuned model.
 
 > The pretrained WHU model was evaluated zero-shot at the same 0.3 m resolution; its performance is credible cross-dataset transfer. Neither 0.9+ WHU test IoU nor this cross-dataset number is a claim about Vegas generalization without scoring here. A threshold sweep (0.5..0.01) finds the baseline peaks at 0.01 (IoU 0.0645), still far below the fine-tuned model — the gap is a genuine domain gap, not just threshold placement.
 

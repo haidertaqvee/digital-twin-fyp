@@ -1,0 +1,15 @@
+  20/146 tiles
+  40/146 tiles
+  60/146 tiles
+  80/146 tiles
+  100/146 tiles
+  120/146 tiles
+  140/146 tiles
+
+method  pairs     F1    IoU   bIoU  PoLiS PoLiSmed N-ratio  C-IoU    MTA
+raw      2971  0.806  0.820  0.387   0.81     0.70   10.44  0.158   59.8
+dp       2956  0.802  0.816  0.366   0.85     0.74    1.17  0.678   43.5
+regA     2967  0.805  0.819  0.379   0.83     0.73    1.16  0.680   43.7
+  small <100 m2: raw PoLiS 0.58 C-IoU 0.166  dp PoLiS 0.60 C-IoU 0.622  regA PoLiS 0.57 C-IoU 0.633
+  medium 100-1000 m2: raw PoLiS 0.72 C-IoU 0.157  dp PoLiS 0.77 C-IoU 0.691  regA PoLiS 0.75 C-IoU 0.691
+  large >1000 m2: raw PoLiS 1.46 C-IoU 0.102  dp PoLiS 1.57 C-IoU 0.573  regA PoLiS 1.46 C-IoU 0.606

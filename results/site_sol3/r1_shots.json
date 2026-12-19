@@ -1,0 +1,56 @@
+[
+ {
+  "file": "r1_1.jpg",
+  "caption": "A large store roof comes out whole, solar panels and all \u00b7 IoU 0.97, precision 0.97, recall 0.99",
+  "iou": 0.9675,
+  "precision": 0.9749,
+  "recall": 0.9923,
+  "tile": "661",
+  "kind": "large"
+ },
+ {
+  "file": "r1_2.jpg",
+  "caption": "Still missed: a large dark gravel roof, the next target for DINOv3 \u00b7 IoU 0.37, precision 0.85, recall 0.40",
+  "iou": 0.3726,
+  "precision": 0.8491,
+  "recall": 0.399,
+  "tile": "2174",
+  "kind": "large"
+ },
+ {
+  "file": "r1_3.jpg",
+  "caption": "Big-box store and the houses beside it, both clean \u00b7 IoU 0.92, precision 0.95, recall 0.97",
+  "iou": 0.9244,
+  "precision": 0.9546,
+  "recall": 0.9669,
+  "tile": "5465",
+  "kind": "large"
+ },
+ {
+  "file": "r1_4.jpg",
+  "caption": "Blocks of houses: clean and complete \u00b7 IoU 0.88, precision 0.92, recall 0.96",
+  "iou": 0.8814,
+  "precision": 0.9173,
+  "recall": 0.9576,
+  "tile": "6085",
+  "kind": "houses"
+ },
+ {
+  "file": "r1_5.jpg",
+  "caption": "Mixed block of houses and larger buildings \u00b7 IoU 0.91, precision 0.95, recall 0.95",
+  "iou": 0.9132,
+  "precision": 0.9549,
+  "recall": 0.9543,
+  "tile": "2519",
+  "kind": "mixed"
+ },
+ {
+  "file": "r1_6.jpg",
+  "caption": "Red here is mostly real houses the labels miss: the model is right, so true precision is higher \u00b7 IoU 0.62, precision 0.64, recall 0.94",
+  "iou": 0.6162,
+  "precision": 0.6395,
+  "recall": 0.9441,
+  "tile": "3978",
+  "kind": "hard"
+ }
+]

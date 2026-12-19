@@ -1,0 +1,35 @@
+{
+  "ckpt": "models\\buildings\\round1\\buildings_unet_r34_best.pth",
+  "arch": "unet_r34",
+  "tta": true,
+  "tiles": 135,
+  "pixel": {
+    "iou": 0.8388,
+    "f1": 0.9124,
+    "precision": 0.8933,
+    "recall": 0.9323
+  },
+  "object_precision": 0.875,
+  "by_size": {
+    "small <200 m2": {
+      "buildings": 1937,
+      "found": 0.6804,
+      "covered": 0.7259
+    },
+    "medium 200-1k m2": {
+      "buildings": 1663,
+      "found": 0.9477,
+      "covered": 0.9222
+    },
+    "large 1k-5k m2": {
+      "buildings": 57,
+      "found": 0.8772,
+      "covered": 0.9449
+    },
+    "very large >5k m2": {
+      "buildings": 11,
+      "found": 0.9091,
+      "covered": 0.8682
+    }
+  }
+}

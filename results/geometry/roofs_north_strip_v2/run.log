@@ -1,0 +1,143 @@
+5,035 footprints in the AOI
+11 LiDAR tiles over the AOI
+nDSM grid ready (181s)
+alignment: image = lidar + (-2.37, -0.54) m + h * (-0.0059, +0.0540)  [lean 3.11 deg toward 353.8 deg; 3410 buildings]
+36,062,966 roof points matched to outlines (358s)
+  1,000/5,035 buildings (373s)
+  2,000/5,035 buildings (388s)
+  3,000/5,035 buildings (407s)
+  4,000/5,035 buildings (424s)
+  5,000/5,035 buildings (444s)
+{
+  "version": "v2",
+  "buildings": 5035,
+  "with_lidar": 4735,
+  "roof_types": {
+    "hip": 1867,
+    "flat": 1171,
+    "gable": 958,
+    "complex": 689,
+    "unknown": 300,
+    "shed": 50
+  },
+  "roof_types_by_size_band": {
+    "1": {
+      "gable": 580,
+      "hip": 523,
+      "flat": 467,
+      "complex": 309,
+      "shed": 44
+    },
+    "2": {
+      "hip": 1327,
+      "flat": 518,
+      "gable": 370,
+      "complex": 290,
+      "shed": 6
+    },
+    "3": {
+      "flat": 173,
+      "complex": 69,
+      "hip": 17,
+      "gable": 7
+    },
+    "4": {
+      "complex": 21,
+      "flat": 13,
+      "gable": 1
+    }
+  },
+  "slope_deg_of_pitched": {
+    "count": 2875.0,
+    "mean": 16.4,
+    "std": 5.4,
+    "min": 4.2,
+    "25%": 12.4,
+    "50%": 16.4,
+    "75%": 19.1,
+    "max": 46.2
+  },
+  "height_p90_m": {
+    "count": 4735.0,
+    "mean": 5.31,
+    "std": 7.27,
+    "min": 1.76,
+    "25%": 3.55,
+    "50%": 4.18,
+    "75%": 5.62,
+    "max": 187.02
+  },
+  "tallest": [
+    {
+      "building_id": 73060,
+      "height_p90_m": 187.02,
+      "height_ridge_m": 189.94,
+      "roof_type": "complex"
+    },
+    {
+      "building_id": 96722,
+      "height_p90_m": 177.46,
+      "height_ridge_m": 178.99,
+      "roof_type": "flat"
+    },
+    {
+      "building_id": 97032,
+      "height_p90_m": 149.75,
+      "height_ridge_m": 151.02,
+      "roof_type": "complex"
+    },
+    {
+      "building_id": 82647,
+      "height_p90_m": 139.25,
+      "height_ridge_m": 140.0,
+      "roof_type": "complex"
+    },
+    {
+      "building_id": 81654,
+      "height_p90_m": 128.02,
+      "height_ridge_m": 128.89,
+      "roof_type": "complex"
+    }
+  ],
+  "alignment": {
+    "dx": {
+      "a": -2.374653662896838,
+      "k": -0.005878485408172082,
+      "n": 3410,
+      "rmse": 0.5574707826300597
+    },
+    "dy": {
+      "a": -0.5356671270605871,
+      "k": 0.05402020799076886,
+      "n": 3326,
+      "rmse": 0.6101111619677446
+    },
+    "lean_deg_per_tan": 3.11,
+    "lean_toward_azimuth_deg": 353.8,
+    "n_buildings_measured": 3635
+  },
+  "c18_points_kept_on_roofs": 0,
+  "laz_files": [
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16203.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16204.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16205.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16206.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16207.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16208.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16209.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16210.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16215.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16216.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16217.laz"
+  ],
+  "params": {
+    "ROOF_TOL": 15.0,
+    "FLAT_DEG": 5.0,
+    "CURV_MAX": 0.04,
+    "K_NN": 16,
+    "LINK_M": 1.5,
+    "STEP_M": 4.0,
+    "MIN_SIDE": 0.04
+  },
+  "seconds": 447
+}

@@ -1,0 +1,25 @@
+{
+ "points": 50138267,
+ "density": 17.780526671445894,
+ "buildings": 2294,
+ "params": {
+  "laz": [
+   "data/roi/lidar/usgs_ql1_lidar_las_vegas_roi.laz"
+  ],
+  "out": "results\\geometry\\lidar_summerlin_v3",
+  "crs": "EPSG:32611",
+  "res": 0.5,
+  "min_height": 2.0,
+  "min_area": 6.0,
+  "cell_multi": 0.5,
+  "cell_rough": 0.6,
+  "comp_multi": 0.2,
+  "comp_rough": 0.25,
+  "step": 0.0,
+  "reg_tol": 0.4,
+  "aoi": null,
+  "aoi_buffer": 50.0,
+  "reuse": false,
+  "ref": null
+ }
+}

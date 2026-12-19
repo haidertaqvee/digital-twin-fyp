@@ -1,0 +1,12 @@
+{
+"type": "FeatureCollection",
+"name": "footprints",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "file": "USGS_1M_11_x65y400_NV_Las_Vegas_Region_2016_A16.tif", "type": "raster" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.221802, 36.041348 ], [ -115.221802, 36.13317 ], [ -115.334929, 36.13317 ], [ -115.334929, 36.041348 ], [ -115.221802, 36.041348 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_1M_11_x66y400_NV_Las_Vegas_Region_2016_A16.tif", "type": "raster" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.110722, 36.039652 ], [ -115.110722, 36.131572 ], [ -115.223967, 36.131572 ], [ -115.223967, 36.039652 ], [ -115.110722, 36.039652 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_1M_11_x66y401_NV_Las_Vegas_Region_2016_A16.tif", "type": "raster" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.108557, 36.129761 ], [ -115.108557, 36.221686 ], [ -115.221938, 36.221686 ], [ -115.221938, 36.129761 ], [ -115.108557, 36.129761 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "USGS_1M_11_x66y402_NV_Las_Vegas_Region_2016_A16.tif", "type": "raster" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.106382, 36.219869 ], [ -115.106382, 36.311797 ], [ -115.2199, 36.311797 ], [ -115.2199, 36.219869 ], [ -115.106382, 36.219869 ] ] ] } },
+{ "type": "Feature", "properties": { "file": "vegas_north_strip_wv3_ps-rgb_20151022.tif", "type": "raster" }, "geometry": { "type": "Polygon", "coordinates": [ [ [ -115.152246, 36.12182 ], [ -115.152246, 36.158546 ], [ -115.19752, 36.158546 ], [ -115.19752, 36.12182 ], [ -115.152246, 36.12182 ] ] ] } }
+]
+}

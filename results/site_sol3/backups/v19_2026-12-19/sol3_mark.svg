@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="676 -14 218 218">
+  <rect x="676" y="-14" width="218" height="218" rx="44" fill="#060914"/>
+  <g transform="translate(785 95) scale(.94) translate(-785 -95)"><g class="three">
+    <path d="M690 190V0H880V34H724V190Z" fill="#f3f2f8"/>
+    <path d="M792 0h9v12h-9zM822 0h9v12h-9zM852 0h9v12h-9z" fill="#060914"/>
+    <g fill="none" stroke="#9aa1b0" stroke-opacity=".75" stroke-width="2.2" class="orbits">
+      <path class="orb" pathLength="1" d="M786 34A62 62 0 0 1 724 96"/>
+      <path class="orb" pathLength="1" d="M826 34A102 102 0 0 1 724 136"/>
+      <path class="orb" pathLength="1" d="M870 34A146 146 0 0 1 724 180"/>
+    </g>
+    <circle class="pl p1" cx="762.2" cy="82.9" r="7" fill="#9aa1b0"/>
+    <circle class="pl p2" cx="799.8" cy="102.3" r="9.5" fill="#f5b32d"/>
+    <circle class="pl p3" cx="847.8" cy="111.4" r="16" fill="#2f7cf6"/>
+    <circle cx="842.8" cy="106.4" r="5" fill="#9cc4ff" opacity=".55"/>
+  </g></g>
+</svg>

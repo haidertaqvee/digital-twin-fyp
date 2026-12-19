@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TerraTwin progress</title>
+<meta name="claude:search" content="Progress dashboard for a satellite-to-digital-twin project. A 3D view of LiDAR-measured buildings over satellite imagery opens the page, which you can drag to orbit, followed by key scores, pipeline stages, download progress, model training and geometry results. Deep green and white, like a transit authority report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --green:#00463c;--green2:#0a5c4f;--lime:#e6f5c8;--coral:#ff6f59;
+  --bg:light-dark(#ffffff,#0b1a17);--ink:light-dark(#0d1f1b,#e8f1ec);--mute:light-dark(#4d615b,#9bb3aa);
+  --line:light-dark(#d9e3df,#21362f);--zone:light-dark(#f1f7f3,#11241f);--bar:light-dark(#00463c,#7fd3b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--green);color:#fff}
+.hero h1{font-size:clamp(30px,4.4vw,50px);max-width:22em}
+.hero p.sub{color:var(--lime);margin:12px 0 22px;max-width:62ch}
+.stage{position:relative;height:clamp(320px,56vh,620px);border-radius:14px;overflow:hidden;background:#07362f}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.cap{position:absolute;left:14px;bottom:14px;right:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.cap span{background:rgba(0,40,34,.78);color:var(--lime);padding:6px 10px;border-radius:8px;font-size:13px}
+.ctl{display:flex;gap:8px;pointer-events:auto}
+.ctl button{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(230,245,200,.5);background:rgba(0,40,34,.78);color:#fff;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--lime);color:var(--green);border-color:var(--lime)}
+.ctl button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--lime);font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));margin-top:24px;border-top:1px solid rgba(230,245,200,.35)}
+.fig{padding:16px 16px 4px 0}
+.fig b{display:block;font:700 clamp(30px,3.6vw,44px)/1.05 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.fig .l{display:block;color:#fff;font-size:15px;margin-top:6px}
+.fig .d{display:block;color:var(--lime);font-size:13px}
+.fig .d.bad{color:var(--coral)}
+section h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:0;border-top:3px solid var(--line)}
+.step{padding:14px 14px 4px 0;position:relative}
+.step::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.step.done::before{background:var(--bar);border-color:var(--bar)}
+.step.active::before{background:var(--coral);border-color:var(--coral)}
+.step h3{font-size:17px;margin:6px 0 4px}
+.step .s{font-size:13px;font-weight:600;color:var(--mute)}
+.step.done .s{color:var(--bar)}.step.active .s{color:var(--coral)}
+.step p{margin:0;font-size:14px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:clamp(24px,4vw,56px)}
+.rows{display:grid;gap:14px}
+.row .t{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.row .t b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:12px;background:var(--zone);border-radius:6px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--bar);border-radius:6px}
+.track i.prog{background:var(--coral)}
+.pair{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;align-items:center;gap:4px 10px;font-size:14px}
+.pair .k{grid-row:span 2;color:var(--ink);font-weight:500}
+.pair .v{font-variant-numeric:tabular-nums;text-align:right}
+.pair .bar{height:10px;border-radius:5px;background:var(--line)}
+.pair .bar.now{background:var(--bar)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--mute);font-size:13px;font-family:Inter,sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.15);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th{font-size:13px;font-weight:600;color:var(--mute);text-align:right;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+tr.best td{font-weight:600}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px}
+.gal figure{margin:0}
+.gal img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.zone{background:var(--zone)}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.pair{grid-template-columns:6em minmax(0,1fr) 3.2em}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <h1>Buildings are found and outlined from LiDAR; heights wait on the North Strip download</h1>
+    <p class="sub">TerraTwin turns satellite imagery and LiDAR into a digital twin for a UAV swarm. Below: 2,534 buildings that the LiDAR pipeline found in the Summerlin test area, raised to their measured roof height over the WorldView-3 imagery tiles.</p>
+    <div class="stage" id="stage">
+      <div class="load" id="load">Loading 3D buildings…</div>
+      <div class="cap">
+        <span id="capt">Summerlin test area · drag to orbit, scroll to zoom</span>
+        <div class="ctl">
+          <button id="exag" aria-pressed="false" type="button">Heights × 3</button>
+          <button id="spin" aria-pressed="true" type="button">Rotate</button>
+        </div>
+      </div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<section class="band" id="pipeline">
+  <div class="in">
+    <h2>Two of seven stages are working end to end</h2>
+    <p class="lead">From footprints to a Unity URP twin flown by a multi-UAV swarm. Status from the project plan.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band zone" id="data">
+  <div class="in grid2">
+    <div>
+      <h2>Study-area data</h2>
+      <p class="lead">4 × 4 km Las Vegas North Strip, saved to data/raw/.</p>
+      <div class="rows" id="dl"></div>
+    </div>
+    <div>
+      <h2>Footprint model</h2>
+      <p class="lead">U-Net ResNet34 retrained without the study area. Validation score by epoch.</p>
+      <div class="legend"><span><i style="background:var(--bar)"></i>IoU</span><span><i style="background:var(--coral)"></i>F1</span></div>
+      <div class="chart" id="train"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lidar">
+  <div class="in grid2">
+    <div>
+      <h2>Tuning lifted LiDAR recall from 0.72 to 0.87</h2>
+      <p class="lead">LiDAR outlines vs SpaceNet labels. The first pass was scored on all labels; the tuned run on buildings of 20 m² and up, since smaller labels are mostly sheds, cars and trailers.</p>
+      <div class="legend"><span><i style="background:var(--line)"></i>First pass</span><span><i style="background:var(--bar)"></i>Tuned</span></div>
+      <div class="rows" id="lpairs"></div>
+    </div>
+    <div>
+      <h2>Both footprint models, same unseen tiles</h2>
+      <p class="lead">135 test tiles outside the study area. The September model had seen some study-area tiles in training.</p>
+      <div class="rows" id="models"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="geometry">
+  <div class="in">
+    <h2>Outline error comes from the model's edges, not the cleaning</h2>
+    <p class="lead">146 SpaceNet test tiles. With perfect masks the regulariser lands within 0.07 m; with model masks the edges sit about 0.7 m off. PoLiS is the mean edge distance, N-ratio the corner count vs the label (1.0 = same).</p>
+    <div class="scroll"><table id="geo"><thead><tr><th>Input</th><th>Outline</th><th>IoU</th><th>Boundary IoU</th><th>PoLiS (m)</th><th>N-ratio</th><th>C-IoU</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="pictures">
+  <div class="in">
+    <h2>Pictures</h2>
+    <p class="lead">Previews saved with each result.</p>
+    <div class="gal">
+      <figure><img src="imagery.jpg" alt="Satellite imagery of the 4 by 4 km North Strip with a zoom on the Stratosphere tower" loading="lazy"><figcaption>North Strip imagery (WorldView-3, 22 Oct 2015) and a 0.3 m zoom on the Stratosphere, whose top leans away from its base.</figcaption></figure>
+      <figure><img src="lidar_before_after.jpg" alt="LiDAR footprints before and after tuning" loading="lazy"><figcaption>LiDAR footprints before and after tuning. Green: SpaceNet label; red: LiDAR outline.</figcaption></figure>
+      <figure><img src="imagery_vs_lidar.jpg" alt="Imagery beside LiDAR heights" loading="lazy"><figcaption>Imagery beside LiDAR heights (2022 preview survey), used to check they line up.</figcaption></figure>
+      <figure><img src="geometry_examples.jpg" alt="Raw, simplified and regularised model outlines" loading="lazy"><figcaption>Model outlines: raw, simplified and regularised, against SpaceNet labels.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<footer class="band zone"><div class="in" id="foot">Numbers from results files on disk, collected by scripts/build_dashboard_data.py.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f3 = (v) => (+v).toFixed(3), f2 = (v) => (+v).toFixed(2);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+async function getJSON(url, onBytes) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  if (!onBytes || !r.body) return r.json();
+  const rd = r.body.getReader(); const parts = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; onBytes(n); }
+  return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+}
+
+/* ---------- data sections ---------- */
+function render(D) {
+  const m = D.model_test, lid = D.lidar, dl = D.downloads;
+  const first = lid.find((r) => r.run === 'First pass'), tuned = lid.find((r) => r.run === 'Tuned');
+  const li = dl[2];
+  const figs = [
+    [f3(m[0].iou), 'Footprint model, test IoU', `+${f3(m[0].iou - m[1].iou)} vs September model`, ''],
+    [f3(tuned.f1), 'LiDAR footprints, F1', `+${f3(tuned.f1 - first.f1)} vs first pass`, ''],
+    [f3(tuned.c_iou), 'LiDAR corner score', `from ${f3(first.c_iou)}; 1.0 is a perfect match`, ''],
+    [(+li.pct).toFixed(1) + '%', 'North Strip LiDAR downloaded', li.status, 'bad'],
+  ];
+  $('figs').innerHTML = figs.map(([v, l, d, c]) => `<div class="fig"><b>${esc(v)}</b><span class="l">${esc(l)}</span><span class="d ${c}">${esc(d)}</span></div>`).join('');
+
+  const lab = { done: 'Done', active: 'In progress', next: 'Next', later: 'Later' };
+  $('steps').innerHTML = D.stages.map((s) => `<div class="step ${esc(s.status)}"><span class="s">Stage ${esc(s.stage)} · ${esc(lab[s.status] || s.status)}</span><h3>${esc(s.name)}</h3><p>${esc(s.detail)}</p></div>`).join('');
+
+  $('dl').innerHTML = dl.map((r) => {
+    const p = Math.max(0, Math.min(100, +r.pct));
+    return `<div class="row"><div class="t"><span>${esc(r.item)}</span><b>${p >= 100 ? 'Done' : p.toFixed(1) + '%'} · ${(+r.have_mb).toLocaleString()} / ${(+r.total_mb).toLocaleString()} MB</b></div><div class="track"><i class="${p < 100 ? 'prog' : ''}" style="width:${p}%"></i></div></div>`;
+  }).join('');
+
+  const keys = [['precision', 'Precision', f3], ['recall', 'Recall', f3], ['f1', 'F1', f3], ['iou', 'IoU', f3], ['c_iou', 'Corner score', f3]];
+  $('lpairs').innerHTML = keys.map(([k, l, f]) => `<div class="pair"><span class="k">${l}</span><span class="bar" style="width:${first[k] * 100}%"></span><span class="v">${f(first[k])}</span><span class="bar now" style="width:${tuned[k] * 100}%"></span><span class="v"><b>${f(tuned[k])}</b></span></div>`).join('')
+    + `<div class="pair"><span class="k">Edge error</span><span class="bar" style="width:${first.polis_median_m / 1 * 100}%"></span><span class="v">${f2(first.polis_median_m)} m</span><span class="bar now" style="width:${tuned.polis_median_m * 100}%"></span><span class="v"><b>${f2(tuned.polis_median_m)} m</b></span></div>`;
+
+  const lo = 0.75;
+  $('models').innerHTML = ['iou', 'f1', 'precision', 'recall'].map((k) => m.map((r, i) =>
+    `<div class="row"><div class="t"><span>${i ? '' : `<b>${k === 'iou' ? 'IoU' : k[0].toUpperCase() + k.slice(1)}</b> · `}${esc(r.model)}</span><b>${f3(r[k])}</b></div><div class="track"><i style="width:${(r[k] - lo) / (1 - lo) * 100}%;${i ? 'opacity:.4' : ''}"></i></div></div>`).join('')).join('')
+    + `<p class="lead" style="margin:4px 0 0;font-size:13px">Bars start at 0.75 to show the gap.</p>`;
+
+  $('geo').tBodies[0].innerHTML = D.geometry.map((r) => `<tr class="${r.method === 'Regularised' ? 'best' : ''}"><td>${esc(r.source)}</td><td>${esc(r.method)}</td><td>${f3(r.iou)}</td><td>${f3(r.boundary_iou)}</td><td>${f2(r.polis_median_m)}</td><td>${f2(r.n_ratio)}</td><td>${f3(r.c_iou)}</td></tr>`).join('');
+
+  const built = new Date(D.built);
+  $('foot').textContent = `Numbers from results files on disk, collected by scripts/build_dashboard_data.py on ${built.toLocaleString()}.`;
+
+  const box = $('train'), rows = D.training;
+  const draw = () => {
+    const W = box.clientWidth || 400, H = 250, L = 44, R = 10, T = 10, B = 30;
+    const ys = rows.flatMap((r) => [r.val_iou, r.val_f1]); const y0 = Math.floor(Math.min(...ys) * 20) / 20;
+    const X = (e) => L + (e - 1) / (rows.length - 1) * (W - L - R), Y = (v) => T + (1 - (v - y0) / (1 - y0)) * (H - T - B);
+    const line = (k) => rows.map((r, i) => `${i ? 'L' : 'M'}${X(r.epoch).toFixed(1)},${Y(r[k]).toFixed(1)}`).join('');
+    const gy = []; for (let v = y0; v <= 1.0001; v += 0.1) gy.push(+v.toFixed(2));
+    const step = W < 420 ? 3 : 2;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Validation IoU and F1 rising over 15 epochs">
+      ${gy.map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v.toFixed(1)}</text>`).join('')}
+      ${rows.filter((r) => r.epoch % step === 1).map((r) => `<text x="${X(r.epoch)}" y="${H - 8}" text-anchor="middle">${r.epoch}</text>`).join('')}
+      <path d="${line('val_f1')}" fill="none" stroke="var(--coral)" stroke-width="2.5"/>
+      <path d="${line('val_iou')}" fill="none" stroke="var(--bar)" stroke-width="2.5"/>
+      ${rows.map((r) => `<circle cx="${X(r.epoch)}" cy="${Y(r.val_iou)}" r="3.5" fill="var(--bar)"/><circle cx="${X(r.epoch)}" cy="${Y(r.val_f1)}" r="3.5" fill="var(--coral)"/>`).join('')}
+      <line id="gl" y1="${T}" y2="${H - B}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>
+      <rect id="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg><div class="tip" id="tip" hidden></div>`;
+    const svg = box.querySelector('svg'), tip = $('tip'), gl = svg.querySelector('#gl');
+    svg.querySelector('#hit').addEventListener('pointermove', (ev) => {
+      const x = ev.offsetX * (W / svg.clientWidth);
+      const r = rows.reduce((a, b) => Math.abs(X(b.epoch) - x) < Math.abs(X(a.epoch) - x) ? b : a);
+      gl.setAttribute('x1', X(r.epoch)); gl.setAttribute('x2', X(r.epoch)); gl.setAttribute('visibility', 'visible');
+      tip.hidden = false; tip.textContent = `Epoch ${r.epoch} · IoU ${f3(r.val_iou)} · F1 ${f3(r.val_f1)}`;
+      tip.style.left = Math.min(Math.max(X(r.epoch) - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + 'px'; tip.style.top = '-8px';
+    });
+    svg.querySelector('#hit').addEventListener('pointerleave', () => { tip.hidden = true; gl.setAttribute('visibility', 'hidden'); });
+  };
+  const trainRO = new ResizeObserver(draw); trainRO.observe(box);
+}
+
+/* ---------- 3D twin ---------- */
+function scene3d(B) {
+  const stage = $('stage');
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  stage.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#07362f');
+  scene.fog = new THREE.Fog('#07362f', 900, 2600);
+  const cam = new THREE.PerspectiveCamera(38, 1, 2, 6000);
+  cam.position.set(-420, 300, 460);
+
+  scene.add(new THREE.HemisphereLight('#e6f5c8', '#0a3a32', 0.75));
+  const sun = new THREE.DirectionalLight('#fff6e6', 1.05);
+  sun.position.set(-500, 700, 300); sun.castShadow = true;
+  const S = B.size_m / 2;
+  Object.assign(sun.shadow.camera, { left: -S, right: S, top: S, bottom: -S, near: 10, far: 2500 });
+  sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004;
+  scene.add(sun);
+
+  const tex = new THREE.TextureLoader().load('ground.jpg', () => renderer.render(scene, cam));
+  tex.encoding = THREE.sRGBEncoding; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(B.size_m, B.size_m), new THREE.MeshLambertMaterial({ map: tex }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+  const low = new THREE.Color('#7fd3b0'), high = new THREE.Color('#ffffff'), hot = new THREE.Color('#ff6f59');
+  const geos = [];
+  for (const b of B.buildings) {
+    const sh = new THREE.Shape(b.r.map(([x, y]) => new THREE.Vector2(x, y)));
+    (b.holes || []).forEach((h) => sh.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y)))));
+    const g = new THREE.ExtrudeGeometry(sh, { depth: b.h, bevelEnabled: false });
+    const t = Math.min(1, Math.max(0, (b.h - 3) / 6));
+    const c = b.h > 9 ? hot : low.clone().lerp(high, t);
+    const n = g.attributes.position.count, col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geos.push(g);
+  }
+  const merged = THREE.BufferGeometryUtils.mergeBufferGeometries(geos);
+  geos.forEach((g) => g.dispose());
+  const city = new THREE.Mesh(merged, new THREE.MeshLambertMaterial({ vertexColors: true }));
+  city.rotation.x = -Math.PI / 2; city.castShadow = city.receiveShadow = true;
+  scene.add(city);
+
+  const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+  ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.46; ctl.minDistance = 40; ctl.maxDistance = 2200;
+  ctl.autoRotate = !reduce; ctl.autoRotateSpeed = 0.35;
+  $('spin').setAttribute('aria-pressed', String(ctl.autoRotate));
+
+  const exag = $('exag');
+  exag.addEventListener('click', () => {
+    const on = exag.getAttribute('aria-pressed') !== 'true';
+    exag.setAttribute('aria-pressed', String(on));
+    city.scale.z = on ? 3 : 1;
+    $('capt').textContent = on ? `Heights exaggerated × 3 · ${B.count.toLocaleString()} buildings` : `Summerlin test area · ${B.count.toLocaleString()} buildings at measured height`;
+  });
+  $('spin').addEventListener('click', () => { ctl.autoRotate = !ctl.autoRotate; $('spin').setAttribute('aria-pressed', String(ctl.autoRotate)); });
+  $('capt').textContent = `Summerlin test area · ${B.count.toLocaleString()} buildings at measured height · drag to orbit`;
+
+  const size = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const stageRO = new ResizeObserver(size); stageRO.observe(stage); size();
+  let vis = true;
+  const visIO = new IntersectionObserver(([e]) => { vis = e.isIntersecting; }); visIO.observe(stage);
+  (function loop() { requestAnimationFrame(loop); if (!vis) return; ctl.update(); renderer.render(scene, cam); })();
+  $('load').remove();
+}
+
+getJSON('data.json').then(render).catch((e) => { $('figs').textContent = 'Could not load the results: ' + e.message; });
+if (!window.THREE || !THREE.OrbitControls || !THREE.BufferGeometryUtils) { $('load').textContent = 'The 3D library did not load.'; }
+else {
+  getJSON('buildings.json', (n) => { $('load').textContent = `Loading 3D buildings… ${(n / 1024).toFixed(0)} KB`; })
+    .then(scene3d).catch((e) => { $('load').textContent = 'Could not load the 3D view: ' + e.message; });
+}
+}
+</script>
+</body>
+</html>

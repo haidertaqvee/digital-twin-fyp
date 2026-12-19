@@ -1,0 +1,120 @@
+5,035 footprints in the AOI
+  USGS_LPC_NV_Las_Vegas_Region_2016_A16_16203.laz: 388,521 roof points
+  USGS_LPC_NV_Las_Vegas_Region_2016_A16_16204.laz: 1,999,935 roof points
+  USGS_LPC_NV_Las_Vegas_Region_2016_A16_16205.laz: 2,855,295 roof points
+  USGS_LPC_NV_Las_Vegas_Region_2016_A16_16206.laz: 1,058,093 roof points
+  USGS_LPC_NV_Las_Vegas_Region_2016_A16_16207.laz: 1,119,773 roof points
+  USGS_LPC_NV_Las_Vegas_Region_2016_A16_16208.laz: 3,306,558 roof points
+  USGS_LPC_NV_Las_Vegas_Region_2016_A16_16209.laz: 2,741,837 roof points
+  USGS_LPC_NV_Las_Vegas_Region_2016_A16_16210.laz: 200,933 roof points
+  USGS_LPC_NV_Las_Vegas_Region_2016_A16_16215.laz: 287,996 roof points
+  USGS_LPC_NV_Las_Vegas_Region_2016_A16_16216.laz: 2,122,663 roof points
+  1,000/5,035 buildings  (135s)
+  2,000/5,035 buildings  (155s)
+  3,000/5,035 buildings  (178s)
+  4,000/5,035 buildings  (201s)
+  5,000/5,035 buildings  (221s)
+{
+  "buildings": 5035,
+  "with_lidar": 4489,
+  "roof_types": {
+    "flat": 1212,
+    "gable": 1204,
+    "hip": 777,
+    "complex": 657,
+    "shed": 639,
+    "unknown": 546
+  },
+  "roof_types_by_size_band": {
+    "1": {
+      "flat": 509,
+      "gable": 469,
+      "shed": 332,
+      "complex": 253,
+      "hip": 211
+    },
+    "2": {
+      "gable": 724,
+      "hip": 563,
+      "flat": 560,
+      "complex": 311,
+      "shed": 297
+    },
+    "3": {
+      "flat": 134,
+      "complex": 71,
+      "gable": 11,
+      "shed": 10,
+      "hip": 3
+    },
+    "4": {
+      "complex": 22,
+      "flat": 9
+    }
+  },
+  "height_p90_m": {
+    "count": 4489.0,
+    "mean": 5.55,
+    "std": 7.43,
+    "min": 1.7,
+    "25%": 3.61,
+    "50%": 4.28,
+    "75%": 5.93,
+    "max": 187.1
+  },
+  "tallest": [
+    {
+      "building_id": 73060,
+      "height_p90_m": 187.1,
+      "height_ridge_m": 189.89,
+      "roof_type": "complex"
+    },
+    {
+      "building_id": 96722,
+      "height_p90_m": 176.24,
+      "height_ridge_m": 177.03,
+      "roof_type": "complex"
+    },
+    {
+      "building_id": 97032,
+      "height_p90_m": 149.7,
+      "height_ridge_m": 150.99,
+      "roof_type": "complex"
+    },
+    {
+      "building_id": 82647,
+      "height_p90_m": 139.27,
+      "height_ridge_m": 139.97,
+      "roof_type": "complex"
+    },
+    {
+      "building_id": 81654,
+      "height_p90_m": 127.97,
+      "height_ridge_m": 128.31,
+      "roof_type": "complex"
+    }
+  ],
+  "c18_points_kept_on_roofs": 0,
+  "laz_files": [
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_12431.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16203.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16204.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16205.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16206.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16207.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16208.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16209.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16210.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16215.laz",
+    "USGS_LPC_NV_Las_Vegas_Region_2016_A16_16216.laz"
+  ],
+  "params": {
+    "ROOF_TOL": 15.0,
+    "PLANE_TOL": 0.2,
+    "FLAT_DEG": 6.0,
+    "STEP_M": 4.0,
+    "MIN_SHARE": 0.1,
+    "keep_every": 2
+  },
+  "seconds": 225
+}

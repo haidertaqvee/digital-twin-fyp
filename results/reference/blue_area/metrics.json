@@ -1,0 +1,122 @@
+{
+  "aoi": "blue_area",
+  "aoi_km2": 12.85,
+  "iou_threshold": 0.5,
+  "generated_utc": "2026-12-16T10:35:36+00:00",
+  "sources": {
+    "gba": {
+      "buildings": 24111,
+      "per_km2": 1876.2,
+      "footprint_km2": 2.831,
+      "built_fraction_pct": 22.03,
+      "area_m2_p10_p50_p90": [
+        17.1,
+        52.9,
+        274.7
+      ],
+      "small_lt_25m2_pct": 20.9,
+      "with_height_pct": 100.0,
+      "height_m_p10_p50_p90_max": [
+        3.6,
+        6.1,
+        8.5,
+        85.1
+      ],
+      "with_levels_pct": 0.0
+    },
+    "google": {
+      "buildings": 25790,
+      "per_km2": 2006.8,
+      "footprint_km2": 2.75,
+      "built_fraction_pct": 21.4,
+      "area_m2_p10_p50_p90": [
+        16.5,
+        51.8,
+        267.7
+      ],
+      "small_lt_25m2_pct": 21.9,
+      "with_height_pct": 0.0,
+      "height_m_p10_p50_p90_max": null,
+      "with_levels_pct": 0.0
+    },
+    "microsoft": {
+      "buildings": 5966,
+      "per_km2": 464.2,
+      "footprint_km2": 1.85,
+      "built_fraction_pct": 14.39,
+      "area_m2_p10_p50_p90": [
+        21.0,
+        165.7,
+        682.2
+      ],
+      "small_lt_25m2_pct": 14.1,
+      "with_height_pct": 0.0,
+      "height_m_p10_p50_p90_max": null,
+      "with_levels_pct": 0.0
+    },
+    "osm": {
+      "buildings": 2392,
+      "per_km2": 186.1,
+      "footprint_km2": 1.313,
+      "built_fraction_pct": 10.22,
+      "area_m2_p10_p50_p90": [
+        211.9,
+        374.6,
+        834.3
+      ],
+      "small_lt_25m2_pct": 0.3,
+      "with_height_pct": 0.3,
+      "height_m_p10_p50_p90_max": [
+        5.1,
+        20.5,
+        110.0,
+        110.0
+      ],
+      "with_levels_pct": 0.9
+    }
+  },
+  "pairs": {
+    "gba_vs_google": {
+      "matched": 23722,
+      "share_of_gba_pct": 98.4,
+      "share_of_google_pct": 92.0,
+      "f1": 0.951,
+      "mean_iou_matched": 0.998
+    },
+    "gba_vs_microsoft": {
+      "matched": 1866,
+      "share_of_gba_pct": 7.7,
+      "share_of_microsoft_pct": 31.3,
+      "f1": 0.124,
+      "mean_iou_matched": 0.664
+    },
+    "gba_vs_osm": {
+      "matched": 1483,
+      "share_of_gba_pct": 6.2,
+      "share_of_osm_pct": 62.0,
+      "f1": 0.112,
+      "mean_iou_matched": 0.743
+    },
+    "google_vs_microsoft": {
+      "matched": 1891,
+      "share_of_google_pct": 7.3,
+      "share_of_microsoft_pct": 31.7,
+      "f1": 0.119,
+      "mean_iou_matched": 0.663
+    },
+    "google_vs_osm": {
+      "matched": 1205,
+      "share_of_google_pct": 4.7,
+      "share_of_osm_pct": 50.4,
+      "f1": 0.086,
+      "mean_iou_matched": 0.644
+    },
+    "microsoft_vs_osm": {
+      "matched": 874,
+      "share_of_microsoft_pct": 14.6,
+      "share_of_osm_pct": 36.5,
+      "f1": 0.209,
+      "mean_iou_matched": 0.787
+    }
+  }
+}

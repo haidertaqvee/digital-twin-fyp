@@ -1,0 +1,584 @@
+{
+  "inspected_utc": "2026-12-18T11:12:56+00:00",
+  "summary": {
+    "aoi_covered_by_Polygon_pct": 80.1
+  },
+  "files": [
+    {
+      "type": "pointcloud",
+      "file": "data\\raw\\lidar\\USGS_LPC_NV_Las_Vegas_Region_2016_A16_12431.laz",
+      "size_mb": 645.2,
+      "las_version": "1.4",
+      "point_format": 6,
+      "points": 50138267,
+      "scales": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "bounds_native": [
+        766972.7515448018,
+        26791649.615248024,
+        772422.6805448018,
+        26797055.620248023
+      ],
+      "z_range": [
+        1767.789,
+        2632.731
+      ],
+      "creation_date": "2016-05-09",
+      "system_id": "Merrick",
+      "software": "MARS",
+      "crs": "NAD83(2011) / Nevada East (ftUS) + NAVD88 height (ftUS) - US Geoid Model of 2012 a (based on NAD83)",
+      "bounds_wgs84": [
+        -115.20754,
+        36.246674,
+        -115.188982,
+        36.261585
+      ],
+      "xy_unit_to_m": 0.30480060960121924,
+      "density_pts_m2_bbox": 18.32,
+      "sampled_points": 5000000,
+      "classification": {
+        "1 unclassified": 1763345,
+        "2 ground": 3236630,
+        "7 low noise": 25
+      },
+      "classified_ground_and_building": false,
+      "return_numbers": {
+        "1": 4740254,
+        "2": 243144,
+        "3": 16224,
+        "4": 375,
+        "5": 3
+      },
+      "gps_time_range": [
+        146821191.37651306,
+        146826515.60344744
+      ],
+      "capture_dates": [
+        "2016-05-09",
+        "2016-05-09"
+      ]
+    },
+    {
+      "type": "pointcloud",
+      "file": "data\\raw\\lidar\\USGS_LPC_NV_Las_Vegas_Region_2016_A16_16203.laz",
+      "size_mb": 619.1,
+      "las_version": "1.4",
+      "point_format": 6,
+      "points": 48178942,
+      "scales": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "bounds_native": [
+        782237.8926049251,
+        26754173.10735765,
+        787944.1506049251,
+        26759749.63635765
+      ],
+      "z_range": [
+        1588.671,
+        3271.28
+      ],
+      "creation_date": "2016-05-03",
+      "system_id": "Merrick",
+      "software": "MARS",
+      "crs": "NAD83(2011) / Nevada East (ftUS) + NAVD88 height (ftUS) - US Geoid Model of 2012 a (based on NAD83)",
+      "bounds_wgs84": [
+        -115.156329,
+        36.143539,
+        -115.136916,
+        36.158929
+      ],
+      "xy_unit_to_m": 0.30480060960121924,
+      "density_pts_m2_bbox": 16.3,
+      "sampled_points": 5000000,
+      "classification": {
+        "1 unclassified": 1924639,
+        "2 ground": 3025059,
+        "7 low noise": 6507,
+        "18 high noise": 43795
+      },
+      "classified_ground_and_building": false,
+      "return_numbers": {
+        "1": 4734731,
+        "2": 251463,
+        "3": 13378,
+        "4": 401,
+        "5": 23,
+        "6": 4
+      },
+      "gps_time_range": [
+        146296300.95842576,
+        146301609.30663222
+      ],
+      "capture_dates": [
+        "2016-05-03",
+        "2016-05-03"
+      ]
+    },
+    {
+      "type": "pointcloud",
+      "file": "data\\raw\\lidar\\USGS_LPC_NV_Las_Vegas_Region_2016_A16_16204.laz",
+      "size_mb": 582.0,
+      "las_version": "1.4",
+      "point_format": 6,
+      "points": 45770091,
+      "scales": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "bounds_native": [
+        777274.8293105935,
+        26754172.947867025,
+        782660.1143105936,
+        26759724.497867025
+      ],
+      "z_range": [
+        1599.2430000000002,
+        3243.7000000000003
+      ],
+      "creation_date": "2016-05-03",
+      "system_id": "Merrick",
+      "software": "MARS",
+      "crs": "NAD83(2011) / Nevada East (ftUS) + NAVD88 height (ftUS) - US Geoid Model of 2012 a (based on NAD83)",
+      "bounds_wgs84": [
+        -115.173139,
+        36.143604,
+        -115.154816,
+        36.158918
+      ],
+      "xy_unit_to_m": 0.30480060960121924,
+      "density_pts_m2_bbox": 16.48,
+      "sampled_points": 5000000,
+      "classification": {
+        "1 unclassified": 1697783,
+        "2 ground": 3165910,
+        "7 low noise": 351,
+        "17 bridge deck": 135956
+      },
+      "classified_ground_and_building": false,
+      "return_numbers": {
+        "1": 4750862,
+        "2": 232153,
+        "3": 16403,
+        "4": 554,
+        "5": 27,
+        "6": 1
+      },
+      "gps_time_range": [
+        146299788.233828,
+        146305271.56544566
+      ],
+      "capture_dates": [
+        "2016-05-03",
+        "2016-05-03"
+      ]
+    },
+    {
+      "type": "pointcloud",
+      "file": "data\\raw\\lidar\\USGS_LPC_NV_Las_Vegas_Region_2016_A16_16205.laz",
+      "size_mb": 628.7,
+      "las_version": "1.4",
+      "point_format": 6,
+      "points": 48484114,
+      "scales": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "bounds_native": [
+        772059.2968273029,
+        26754395.18992498,
+        777360.6258273028,
+        26759728.787924983
+      ],
+      "z_range": [
+        1646.844,
+        2598.36
+      ],
+      "creation_date": "2016-05-09",
+      "system_id": "Merrick",
+      "software": "MARS",
+      "crs": "NAD83(2011) / Nevada East (ftUS) + NAVD88 height (ftUS) - US Geoid Model of 2012 a (based on NAD83)",
+      "bounds_wgs84": [
+        -115.190801,
+        36.144277,
+        -115.172769,
+        36.158989
+      ],
+      "xy_unit_to_m": 0.30480060960121924,
+      "density_pts_m2_bbox": 18.46,
+      "sampled_points": 5000000,
+      "classification": {
+        "1 unclassified": 2859774,
+        "2 ground": 2140211,
+        "7 low noise": 15
+      },
+      "classified_ground_and_building": false,
+      "return_numbers": {
+        "1": 4585391,
+        "2": 388211,
+        "3": 25863,
+        "4": 535
+      },
+      "gps_time_range": [
+        146304247.88930243,
+        146823077.9397385
+      ],
+      "capture_dates": [
+        "2016-05-03",
+        "2016-05-09"
+      ]
+    },
+    {
+      "type": "pointcloud",
+      "file": "data\\raw\\lidar\\USGS_LPC_NV_Las_Vegas_Region_2016_A16_16206.laz",
+      "size_mb": 573.5,
+      "las_version": "1.4",
+      "point_format": 6,
+      "points": 44534241,
+      "scales": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "bounds_native": [
+        766930.0380323018,
+        26754424.2166519,
+        772064.5100323019,
+        26759747.2276519
+      ],
+      "z_range": [
+        1722.354,
+        2679.811
+      ],
+      "creation_date": "2016-05-09",
+      "system_id": "Merrick",
+      "software": "MARS",
+      "crs": "NAD83(2011) / Nevada East (ftUS) + NAVD88 height (ftUS) - US Geoid Model of 2012 a (based on NAD83)",
+      "bounds_wgs84": [
+        -115.208173,
+        36.144417,
+        -115.19071,
+        36.159096
+      ],
+      "xy_unit_to_m": 0.30480060960121924,
+      "density_pts_m2_bbox": 17.54,
+      "sampled_points": 5000000,
+      "classification": {
+        "1 unclassified": 2138646,
+        "2 ground": 2861340,
+        "7 low noise": 14
+      },
+      "classified_ground_and_building": false,
+      "return_numbers": {
+        "1": 4662411,
+        "2": 317297,
+        "3": 19832,
+        "4": 457,
+        "5": 3
+      },
+      "gps_time_range": [
+        146822326.28481194,
+        146826653.25252244
+      ],
+      "capture_dates": [
+        "2016-05-09",
+        "2016-05-09"
+      ]
+    },
+    {
+      "type": "pointcloud",
+      "file": "data\\raw\\lidar\\USGS_LPC_NV_Las_Vegas_Region_2016_A16_16207.laz",
+      "size_mb": 590.7,
+      "las_version": "1.4",
+      "point_format": 6,
+      "points": 45807729,
+      "scales": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "bounds_native": [
+        766942.1738513857,
+        26749150.233487193,
+        772246.2818513857,
+        26754444.478487194
+      ],
+      "z_range": [
+        1687.3880000000001,
+        2569.333
+      ],
+      "creation_date": "2016-05-09",
+      "system_id": "Merrick",
+      "software": "MARS",
+      "crs": "NAD83(2011) / Nevada East (ftUS) + NAVD88 height (ftUS) - US Geoid Model of 2012 a (based on NAD83)",
+      "bounds_wgs84": [
+        -115.208201,
+        36.129927,
+        -115.190167,
+        36.144528
+      ],
+      "xy_unit_to_m": 0.30480060960121924,
+      "density_pts_m2_bbox": 17.56,
+      "sampled_points": 5000000,
+      "classification": {
+        "1 unclassified": 2187726,
+        "2 ground": 2812261,
+        "7 low noise": 13
+      },
+      "classified_ground_and_building": false,
+      "return_numbers": {
+        "1": 4701578,
+        "2": 281797,
+        "3": 16296,
+        "4": 325,
+        "5": 4
+      },
+      "gps_time_range": [
+        146822303.26453593,
+        146826672.81827942
+      ],
+      "capture_dates": [
+        "2016-05-09",
+        "2016-05-09"
+      ]
+    },
+    {
+      "type": "pointcloud",
+      "file": "data\\raw\\lidar\\USGS_LPC_NV_Las_Vegas_Region_2016_A16_16208.laz",
+      "size_mb": 550.7,
+      "las_version": "1.4",
+      "point_format": 6,
+      "points": 43209160,
+      "scales": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "bounds_native": [
+        772060.771532594,
+        26749105.666793272,
+        777274.7145325941,
+        26754424.49479327
+      ],
+      "z_range": [
+        1608.073,
+        2625.408
+      ],
+      "creation_date": "2016-05-09",
+      "system_id": "Merrick",
+      "software": "MARS",
+      "crs": "NAD83(2011) / Nevada East (ftUS) + NAVD88 height (ftUS) - US Geoid Model of 2012 a (based on NAD83)",
+      "bounds_wgs84": [
+        -115.190868,
+        36.129747,
+        -115.173136,
+        36.144418
+      ],
+      "xy_unit_to_m": 0.30480060960121924,
+      "density_pts_m2_bbox": 16.77,
+      "sampled_points": 5000000,
+      "classification": {
+        "1 unclassified": 2011541,
+        "2 ground": 2901625,
+        "7 low noise": 202,
+        "17 bridge deck": 86632
+      },
+      "classified_ground_and_building": false,
+      "return_numbers": {
+        "1": 4891431,
+        "2": 105581,
+        "3": 2941,
+        "4": 47
+      },
+      "gps_time_range": [
+        146304267.74830642,
+        146823097.32854852
+      ],
+      "capture_dates": [
+        "2016-05-03",
+        "2016-05-09"
+      ]
+    },
+    {
+      "type": "pointcloud",
+      "file": "data\\raw\\lidar\\USGS_LPC_NV_Las_Vegas_Region_2016_A16_16209.laz",
+      "size_mb": 560.0,
+      "las_version": "1.4",
+      "point_format": 6,
+      "points": 44606320,
+      "scales": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "bounds_native": [
+        777265.8023693423,
+        26749062.56997723,
+        782696.6873693423,
+        26754394.94797723
+      ],
+      "z_range": [
+        1031.814,
+        3771.873
+      ],
+      "creation_date": "2016-05-03",
+      "system_id": "Merrick",
+      "software": "MARS",
+      "crs": "NAD83(2011) / Nevada East (ftUS) + NAVD88 height (ftUS) - US Geoid Model of 2012 a (based on NAD83)",
+      "bounds_wgs84": [
+        -115.173243,
+        36.129565,
+        -115.154772,
+        36.144278
+      ],
+      "xy_unit_to_m": 0.30480060960121924,
+      "density_pts_m2_bbox": 16.58,
+      "sampled_points": 5000000,
+      "classification": {
+        "1 unclassified": 1409494,
+        "2 ground": 3539951,
+        "7 low noise": 1464,
+        "17 bridge deck": 49091
+      },
+      "classified_ground_and_building": false,
+      "return_numbers": {
+        "1": 4863855,
+        "2": 127691,
+        "3": 8030,
+        "4": 372,
+        "5": 48,
+        "6": 4
+      },
+      "gps_time_range": [
+        146301583.24131423,
+        146305247.81611165
+      ],
+      "capture_dates": [
+        "2016-05-03",
+        "2016-05-03"
+      ]
+    },
+    {
+      "type": "pointcloud",
+      "file": "data\\raw\\lidar\\USGS_LPC_NV_Las_Vegas_Region_2016_A16_16210.laz",
+      "size_mb": 565.2,
+      "las_version": "1.4",
+      "point_format": 6,
+      "points": 44345002,
+      "scales": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "bounds_native": [
+        782639.658422176,
+        26749070.97997673,
+        788000.308422176,
+        26754434.37997673
+      ],
+      "z_range": [
+        1584.486,
+        2508.253
+      ],
+      "creation_date": "2016-05-03",
+      "system_id": "Merrick",
+      "software": "MARS",
+      "crs": "NAD83(2011) / Nevada East (ftUS) + NAVD88 height (ftUS) - US Geoid Model of 2012 a (based on NAD83)",
+      "bounds_wgs84": [
+        -115.155045,
+        36.129522,
+        -115.136809,
+        36.144322
+      ],
+      "xy_unit_to_m": 0.30480060960121924,
+      "density_pts_m2_bbox": 16.6,
+      "sampled_points": 5000000,
+      "classification": {
+        "1 unclassified": 2926761,
+        "2 ground": 2073205,
+        "7 low noise": 34
+      },
+      "classified_ground_and_building": false,
+      "return_numbers": {
+        "1": 4786751,
+        "2": 201147,
+        "3": 11777,
+        "4": 301,
+        "5": 20,
+        "6": 4
+      },
+      "gps_time_range": [
+        146297079.68848172,
+        146301586.47165525
+      ],
+      "capture_dates": [
+        "2016-05-03",
+        "2016-05-03"
+      ]
+    },
+    {
+      "type": "pointcloud",
+      "file": "data\\raw\\lidar\\USGS_LPC_NV_Las_Vegas_Region_2016_A16_16215.laz",
+      "size_mb": 556.3,
+      "las_version": "1.4",
+      "point_format": 6,
+      "points": 43623480,
+      "scales": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "bounds_native": [
+        782689.1780891746,
+        26743613.846744064,
+        787999.9770891746,
+        26749160.95574406
+      ],
+      "z_range": [
+        1600.2450000000001,
+        2497.726
+      ],
+      "creation_date": "2016-05-03",
+      "system_id": "Merrick",
+      "software": "MARS",
+      "crs": "NAD83(2011) / Nevada East (ftUS) + NAVD88 height (ftUS) - US Geoid Model of 2012 a (based on NAD83)",
+      "bounds_wgs84": [
+        -115.154959,
+        36.114531,
+        -115.136892,
+        36.129835
+      ],
+      "xy_unit_to_m": 0.30480060960121924,
+      "density_pts_m2_bbox": 15.94,
+      "sampled_points": 5000000,
+      "classification": {
+        "1 unclassified": 1706133,
+        "2 ground": 3293812,
+        "7 low noise": 55
+      },
+      "classified_ground_and_building": false,
+      "return_numbers": {
+        "1": 4809474,
+        "2": 181041,
+        "3": 9331,
+        "4": 148,
+        "5": 6
+      },
+      "gps_time_range": [
+        146296257.56086978,
+        146301563.40169623
+      ],
+      "capture_dates": [
+        "2016-05-03",
+        "2016-05-03"
+      ]
+    }
+  ]
+}
