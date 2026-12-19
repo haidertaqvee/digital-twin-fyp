@@ -1,0 +1,12 @@
+# Copy to blue_area_<sensor>.yaml once the supervisor's imagery is inspected
+# (src/data_prep/inspect_inputs.py tells you bands, dtype and pixel size).
+name: blue_area_SENSOR
+bands: [1, 2, 3]          # pick the R,G,B band indexes for this sensor
+gsd_m: 0.30
+crs: EPSG:32643           # UTM 43N (Islamabad)
+nodata: 0
+# Fixed dataset-wide normalisation constant for THIS sensor. Leave null until the
+# team approves a value. `python src/buildings/tiling.py ... --suggest-norm` prints
+# a suggestion (95th percentile of per-tile maxima, the same rule that produced
+# 1910 for Vegas) but never writes it here.
+norm_max: null

@@ -1,0 +1,10 @@
+# Stand-in sensor used only to test the Blue Area pipeline end to end.
+# SpaceNet SN2 Vegas RGB-PanSharpen (WorldView-3, 11-bit in uint16).
+name: vegas_wv3_rgb
+bands: [1, 2, 3]          # 1-based band indexes fed to the model, in R,G,B order
+gsd_m: 0.30               # tiles are resampled to this pixel size
+crs: EPSG:32611           # UTM zone for Las Vegas
+nodata: 0
+# Fixed dataset-wide constant (guardrail 1). For Vegas this is the existing
+# NORM_MAX from src/data_prep/dataset.py - NOT recomputed.
+norm_max: 1910.0

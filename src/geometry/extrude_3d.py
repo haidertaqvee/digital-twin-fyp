@@ -21,14 +21,14 @@ import numpy as np
 from shapely.geometry import Polygon
 from shapely.ops import triangulate
 
-ARCHIVE_DEMO_DIR = Path("E:/digital-twin-fyp/terratwin_sos_archive/data/demo_tiles")
+ARCHIVE_DEMO_DIR = Path("E:/digital-twin-fyp/sol3_sos_archive/data/demo_tiles")
 DEFAULT_DEMO_DIR = ARCHIVE_DEMO_DIR if ARCHIVE_DEMO_DIR.exists() else Path("E:/digital-twin-fyp/data/processed/test/vectors")
 DEFAULT_OUT_DIR = Path("E:/digital-twin-fyp/data/processed/stage3_3d")
 DEFAULT_TILE = "AOI_2_Vegas_img4174"
 METRIC_CRS = "EPSG:32611"
 
 # Material color definitions
-MTL_CONTENT = """# TerraTwin SOS Material Library
+MTL_CONTENT = """# SOL-3 SOS Material Library
 newmtl Mat_Low
 Ka 0.06 0.72 0.50
 Kd 0.06 0.72 0.50
@@ -184,7 +184,7 @@ def extrude_tile_to_obj(tile_name, geojson_path, out_dir):
 
     # Write OBJ File
     with open(obj_path, "w", encoding="utf-8") as f:
-        f.write(f"# TerraTwin SOS 3D City Twin Mesh\n")
+        f.write(f"# SOL-3 SOS 3D City Twin Mesh\n")
         f.write(f"# Tile: {tile_name}, Buildings: {len(gdf_m)}\n")
         f.write(f"mtllib {mtl_filename}\n\n")
 

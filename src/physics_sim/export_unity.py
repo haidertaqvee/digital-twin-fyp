@@ -24,7 +24,7 @@ import rasterio
 from rasterio.features import rasterize
 
 DEFAULT_DATA_DIR = Path("E:/digital-twin-fyp/data/processed")
-ARCHIVE_DEMO_DIR = Path("E:/digital-twin-fyp/terratwin_sos_archive/data/demo_tiles")
+ARCHIVE_DEMO_DIR = Path("E:/digital-twin-fyp/sol3_sos_archive/data/demo_tiles")
 DEFAULT_DEMO_DIR = ARCHIVE_DEMO_DIR if ARCHIVE_DEMO_DIR.exists() else DEFAULT_DATA_DIR / "test" / "vectors"
 DEFAULT_OUT_DIR = DEFAULT_DATA_DIR / "unity_export"
 DEFAULT_TILE = "AOI_2_Vegas_img4174"

@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "name": "blue_area",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "blue_area_corridor",
+        "role": "primary Step-1 AOI (30 cm imagery + LiDAR expected here)",
+        "source": "Hand-set bbox around the OSM landuse=commercial 'Blue Area' polygon (way 11704235, 73.0552-73.0714 E, 33.7085-33.7173 N) and Jinnah Avenue, buffered. PROVISIONAL: snap to the supervisor imagery/LiDAR extent once delivered.",
+        "crs_working": "EPSG:32643"
+      },
+      "geometry": {"type": "Polygon", "coordinates": [[[73.045, 33.703], [73.095, 33.703], [73.095, 33.728], [73.045, 33.728], [73.045, 33.703]]]}
+    }
+  ]
+}

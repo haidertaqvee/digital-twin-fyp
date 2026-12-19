@@ -76,7 +76,7 @@ def download_file(url, dest_path, expected_mb):
         downloaded = os.path.getsize(temp_path)
         print(f"  Resuming {os.path.basename(dest_path)} from {downloaded / (1024 * 1024):.1f} MB...")
 
-    headers = {"User-Agent": "TerraTwin-FYP/1.0"}
+    headers = {"User-Agent": "SOL-3-FYP/1.0"}
     if downloaded > 0:
         headers["Range"] = f"bytes={downloaded}-"
 

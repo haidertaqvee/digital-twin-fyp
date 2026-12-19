@@ -1,5 +1,5 @@
 """
-TerraTwin SOS — Digital Elevation Model (DEM) Engine.
+SOL-3 SOS — Digital Elevation Model (DEM) Engine.
 
 Samples real-world ground elevation (meters above sea level) from AWS Open Data
 Terrarium DEM raster tiles (global coverage at ~30m-10m resolution).
@@ -40,7 +40,7 @@ def _fetch_tile(zoom: int, xt: int, yt: int):
         return _DEM_TILE_CACHE[cache_key]
 
     url = f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{zoom}/{xt}/{yt}.png"
-    req = urllib.request.Request(url, headers={"User-Agent": "TerraTwin-FYP/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "SOL-3-FYP/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=3.5) as r:
             img = Image.open(io.BytesIO(r.read())).convert("RGB")

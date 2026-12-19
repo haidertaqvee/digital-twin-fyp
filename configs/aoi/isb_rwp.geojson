@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "name": "isb_rwp",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "islamabad_rawalpindi_urban",
+        "role": "Part A generalisation AOI (reference layers, weak labels, zone sampling)",
+        "source": "Hand-set bbox covering Islamabad sectors, Rawalpindi city/cantonment, B-17/DHA/Bahria and Margalla foothills. PROVISIONAL.",
+        "crs_working": "EPSG:32643"
+      },
+      "geometry": {"type": "Polygon", "coordinates": [[[72.90, 33.50], [73.20, 33.50], [73.20, 33.80], [72.90, 33.80], [72.90, 33.50]]]}
+    }
+  ]
+}

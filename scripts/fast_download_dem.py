@@ -24,7 +24,7 @@ def download_chunk(worker_id, start_byte, end_byte, chunk_path):
         return chunk_path
 
     headers = {
-        "User-Agent": "TerraTwin-FYP/1.0",
+        "User-Agent": "SOL-3-FYP/1.0",
         "Range": f"bytes={start_byte}-{end_byte}"
     }
 

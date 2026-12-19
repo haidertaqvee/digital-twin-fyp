@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "name": "vegas_north_strip",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "vegas_north_strip",
+        "role": "FYP study area (decided 2026-12-17): 4x4 km, North Las Vegas Strip",
+        "source": "Square in EPSG:32611, SE corner snapped to the SE corner of the SpaceNet WorldView-3 scene (22 Oct 2015). Includes Wynn/Encore, Fashion Show, Treasure Island, Trump, Resorts World site, Circus Circus, Fontainebleau, Stratosphere, Convention Center (west) and residential blocks to the west.",
+        "crs_working": "EPSG:32611",
+        "utm_bounds": [
+          662210.0,
+          3999040.0,
+          666210.0,
+          4003040.0
+        ],
+        "size_m": [
+          4000,
+          4000
+        ],
+        "imagery": "SpaceNet AOI_2_Vegas PS-RGB full scene (WorldView-3, 2015-10-22)",
+        "lidar": "USGS NV_Las_Vegas_Region_2016_A16 (QL1, May 2016), 12 tiles",
+        "dem": "USGS 1 m x66y400 + x66y401 (2016)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -115.197518,
+              36.122499
+            ],
+            [
+              -115.153091,
+              36.121822
+            ],
+            [
+              -115.152246,
+              36.157867
+            ],
+            [
+              -115.196693,
+              36.158544
+            ],
+            [
+              -115.197518,
+              36.122499
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
