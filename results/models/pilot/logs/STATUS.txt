@@ -1,0 +1,38 @@
+[2026-12-19 16:24] queue started
+[16:24] start r2_eval_val
+[16:27] end   r2_eval_val exit 0
+[16:27] start r2_eval_test
+[16:31] end   r2_eval_test exit 0
+round 2 val threshold 0.45
+[16:31] start r2_eval_test_th
+[16:35] end   r2_eval_test_th exit 0
+[16:35] start r3_train
+[19:21] end   r3_train exit 0
+[19:21] start r3_predict_scene
+[20:32] end   r3_predict_scene exit 0
+[20:32] start r3_eval_val
+[20:36] end   r3_eval_val exit 0
+[20:36] start r3_eval_test
+[20:40] end   r3_eval_test exit 0
+round 3 val threshold 0.7
+[20:40] start r3_eval_test_th
+[20:43] end   r3_eval_test_th exit 0
+[20:43] start r3_eval_spacenet
+[21:00] end   r3_eval_spacenet exit 0
+[21:00] start r3b_train
+[22:00] end   r3b_train exit 0
+[22:00] start r3b_predict_test
+[22:02] end   r3b_predict_test exit 0
+[22:02] start r3b_eval_test
+[22:06] end   r3b_eval_test exit 0
+[22:06] start r3_city
+[22:25] end   r3_city exit 0
+[22:25] start r3_roofs
+[22:33] end   r3_roofs exit 1
+[22:33] start r3s_train
+[01:19] end   r3s_train exit 0
+[01:19] start r3s_predict_test
+[01:39] end   r3s_predict_test exit 0
+[01:39] start r3s_eval_test
+[01:43] end   r3s_eval_test exit 0
+[2026-12-20 01:43] queue finished

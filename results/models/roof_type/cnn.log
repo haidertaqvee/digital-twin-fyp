@@ -1,0 +1,56 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+E:\digital-twin-fyp\envs\digital-twin\lib\site-packages\huggingface_hub\file_download.py:142: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\Haider SS-12\.cache\huggingface\hub\models--timm--resnet34.a1_in1k. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+  cnn_r34 epoch 01 loss 1.2344 | val acc 0.5292 macro F1 0.3342
+  cnn_r34 epoch 02 loss 1.0513 | val acc 0.5812 macro F1 0.4753
+  cnn_r34 epoch 03 loss 0.9743 | val acc 0.6120 macro F1 0.5159
+  cnn_r34 epoch 04 loss 0.9146 | val acc 0.6230 macro F1 0.5503
+  cnn_r34 epoch 05 loss 0.8573 | val acc 0.5994 macro F1 0.5536
+  cnn_r34 epoch 06 loss 0.8055 | val acc 0.6278 macro F1 0.5541
+  cnn_r34 epoch 07 loss 0.7763 | val acc 0.5875 macro F1 0.5582
+  cnn_r34 epoch 08 loss 0.7416 | val acc 0.6885 macro F1 0.6083
+  cnn_r34 epoch 09 loss 0.7043 | val acc 0.6498 macro F1 0.6060
+  cnn_r34 epoch 10 loss 0.6601 | val acc 0.6845 macro F1 0.6145
+  cnn_r34 epoch 11 loss 0.6422 | val acc 0.6853 macro F1 0.6017
+  cnn_r34 epoch 12 loss 0.6145 | val acc 0.6838 macro F1 0.6037
+  cnn_r34 epoch 13 loss 0.5783 | val acc 0.6522 macro F1 0.6097
+  cnn_r34 epoch 14 loss 0.5585 | val acc 0.6853 macro F1 0.6171
+  cnn_r34 epoch 15 loss 0.5470 | val acc 0.6869 macro F1 0.6085
+  cnn_r34 epoch 16 loss 0.5067 | val acc 0.7019 macro F1 0.6243
+  cnn_r34 epoch 17 loss 0.4871 | val acc 0.6893 macro F1 0.6133
+  cnn_r34 epoch 18 loss 0.4769 | val acc 0.6940 macro F1 0.6199
+  cnn_r34 epoch 19 loss 0.4760 | val acc 0.7027 macro F1 0.6303
+  cnn_r34 epoch 20 loss 0.4611 | val acc 0.6924 macro F1 0.6223
+  cnn_r34 epoch 21 loss 0.4523 | val acc 0.7027 macro F1 0.6278
+  cnn_r34 epoch 22 loss 0.4434 | val acc 0.6995 macro F1 0.6229
+  cnn_r34 epoch 23 loss 0.4297 | val acc 0.6972 macro F1 0.6238
+  cnn_r34 epoch 24 loss 0.4285 | val acc 0.7035 macro F1 0.6238
+  cnn_r34 epoch 25 loss 0.4385 | val acc 0.6987 macro F1 0.6209
+E:\digital-twin-fyp\src\models\roof_type.py:135: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model.load_state_dict(torch.load(od / "best.pth")); res = {"model": name, "best_epoch": best_ep, "history": hist,
+{
+ "val": {
+  "n": 1268,
+  "accuracy": 0.7027,
+  "macro_f1": 0.6303,
+  "f1": {
+   "flat": 0.7337,
+   "gable": 0.6707,
+   "hip": 0.8381,
+   "complex": 0.2786
+  }
+ },
+ "test": {
+  "n": 1047,
+  "accuracy": 0.766,
+  "macro_f1": 0.6176,
+  "f1": {
+   "flat": 0.7963,
+   "gable": 0.4,
+   "hip": 0.8944,
+   "complex": 0.3797
+  }
+ }
+}
+size-rule baseline test {'accuracy': 0.5807, 'macro_f1': 0.2512}

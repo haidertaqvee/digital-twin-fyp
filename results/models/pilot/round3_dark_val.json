@@ -1,0 +1,18 @@
+{
+ "dark": {
+  "buildings": 8,
+  "mean_recall": 0.8778,
+  "found_half": 1.0,
+  "area_weighted_recall": 0.8887
+ },
+ "bright": {
+  "buildings": 31,
+  "mean_recall": 0.9276,
+  "found_half": 1.0,
+  "area_weighted_recall": 0.9286
+ },
+ "prob": "results\\models\\pilot\\round3_prob_scene.tif",
+ "split": "val",
+ "threshold": 0.7,
+ "brightness_cut_dn": 635.0571612965325
+}

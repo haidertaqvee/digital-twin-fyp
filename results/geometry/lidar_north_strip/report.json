@@ -1,0 +1,40 @@
+{
+ "points": 298612888,
+ "density": 17.757506206830932,
+ "buildings": 8966,
+ "params": {
+  "laz": [
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_12431.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16203.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16204.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16205.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16206.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16207.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16208.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16209.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16210.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16215.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16216.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16217.laz",
+   "data/raw/lidar/USGS_LPC_NV_Las_Vegas_Region_2016_A16_16218.laz"
+  ],
+  "out": "results\\geometry\\lidar_north_strip",
+  "crs": "EPSG:32611",
+  "res": 0.5,
+  "min_height": 2.0,
+  "min_area": 10.0,
+  "cell_multi": 0.35,
+  "cell_rough": 0.5,
+  "comp_multi": 0.2,
+  "comp_rough": 0.25,
+  "step": 0.0,
+  "reg_tol": 0.6,
+  "reg_min_edge": 2.0,
+  "aoi": "configs/aoi/vegas_north_strip.geojson",
+  "aoi_buffer": 50.0,
+  "reuse": false,
+  "ref": null,
+  "ref_cover": null,
+  "eval_min_area": 20.0
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "buildings": 6296,
+ "scored": 6277,
+ "zref_m": 618.92,
+ "triangles": 1049244,
+ "by_method": {
+  "lidar_planes": 4453,
+  "lidar_flat_plane": 1716,
+  "block_fallback": 127
+ },
+ "all": {
+  "buildings": 6277,
+  "rmse_lod2_median_m": 0.453,
+  "rmse_lod1_median_m": 0.867,
+  "abs_err_lod2_median_m": 0.07,
+  "abs_err_lod1_median_m": 0.487
+ },
+ "by_roof_type": {
+  "complex": {
+   "buildings": 849,
+   "rmse_lod2_median_m": 0.509,
+   "rmse_lod1_median_m": 0.881,
+   "abs_err_lod2_median_m": 0.066,
+   "abs_err_lod1_median_m": 0.443
+  },
+  "flat": {
+   "buildings": 1709,
+   "rmse_lod2_median_m": 0.535,
+   "rmse_lod1_median_m": 0.579,
+   "abs_err_lod2_median_m": 0.077,
+   "abs_err_lod1_median_m": 0.125
+  },
+  "gable": {
+   "buildings": 1052,
+   "rmse_lod2_median_m": 0.383,
+   "rmse_lod1_median_m": 0.784,
+   "abs_err_lod2_median_m": 0.065,
+   "abs_err_lod1_median_m": 0.457
+  },
+  "hip": {
+   "buildings": 2529,
+   "rmse_lod2_median_m": 0.427,
+   "rmse_lod1_median_m": 0.991,
+   "abs_err_lod2_median_m": 0.069,
+   "abs_err_lod1_median_m": 0.63
+  },
+  "shed": {
+   "buildings": 34,
+   "rmse_lod2_median_m": 0.66,
+   "rmse_lod1_median_m": 0.969,
+   "abs_err_lod2_median_m": 0.072,
+   "abs_err_lod1_median_m": 0.419
+  },
+  "unknown": {
+   "buildings": 104,
+   "rmse_lod2_median_m": 3.0,
+   "rmse_lod1_median_m": 3.0,
+   "abs_err_lod2_median_m": 3.0,
+   "abs_err_lod1_median_m": 3.0
+  }
+ },
+ "by_size": {
+  "<100 m2": {
+   "buildings": 939,
+   "rmse_lod2_median_m": 0.236,
+   "rmse_lod1_median_m": 0.393,
+   "abs_err_lod2_median_m": 0.062,
+   "abs_err_lod1_median_m": 0.119
+  },
+  "100-1000 m2": {
+   "buildings": 4841,
+   "rmse_lod2_median_m": 0.44,
+   "rmse_lod1_median_m": 0.893,
+   "abs_err_lod2_median_m": 0.068,
+   "abs_err_lod1_median_m": 0.53
+  },
+  ">1000 m2": {
+   "buildings": 497,
+   "rmse_lod2_median_m": 0.904,
+   "rmse_lod1_median_m": 1.303,
+   "abs_err_lod2_median_m": 0.199,
+   "abs_err_lod1_median_m": 0.634
+  }
+ },
+ "note": "roof height above ground vs the LiDAR 0.5 m nDSM, footprint eroded 0.75 m; per-building RMSE, then the median over buildings. LoD1 = flat block at height_p90. Trees over roofs count as error. The reference twin is built from the same LiDAR, so this checks the modelling step, not an independent truth.",
+ "seconds": 114
+}

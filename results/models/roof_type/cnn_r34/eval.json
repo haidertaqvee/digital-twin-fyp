@@ -1,0 +1,343 @@
+{
+ "model": "cnn_r34",
+ "best_epoch": 19,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 1.2344,
+   "val_acc": 0.5292,
+   "val_macro_f1": 0.3342
+  },
+  {
+   "epoch": 2,
+   "train_loss": 1.0513,
+   "val_acc": 0.5812,
+   "val_macro_f1": 0.4753
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.9743,
+   "val_acc": 0.612,
+   "val_macro_f1": 0.5159
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.9146,
+   "val_acc": 0.623,
+   "val_macro_f1": 0.5503
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.8573,
+   "val_acc": 0.5994,
+   "val_macro_f1": 0.5536
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.8055,
+   "val_acc": 0.6278,
+   "val_macro_f1": 0.5541
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.7763,
+   "val_acc": 0.5875,
+   "val_macro_f1": 0.5582
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.7416,
+   "val_acc": 0.6885,
+   "val_macro_f1": 0.6083
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.7043,
+   "val_acc": 0.6498,
+   "val_macro_f1": 0.606
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.6601,
+   "val_acc": 0.6845,
+   "val_macro_f1": 0.6145
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.6422,
+   "val_acc": 0.6853,
+   "val_macro_f1": 0.6017
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.6145,
+   "val_acc": 0.6838,
+   "val_macro_f1": 0.6037
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.5783,
+   "val_acc": 0.6522,
+   "val_macro_f1": 0.6097
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.5585,
+   "val_acc": 0.6853,
+   "val_macro_f1": 0.6171
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.547,
+   "val_acc": 0.6869,
+   "val_macro_f1": 0.6085
+  },
+  {
+   "epoch": 16,
+   "train_loss": 0.5067,
+   "val_acc": 0.7019,
+   "val_macro_f1": 0.6243
+  },
+  {
+   "epoch": 17,
+   "train_loss": 0.4871,
+   "val_acc": 0.6893,
+   "val_macro_f1": 0.6133
+  },
+  {
+   "epoch": 18,
+   "train_loss": 0.4769,
+   "val_acc": 0.694,
+   "val_macro_f1": 0.6199
+  },
+  {
+   "epoch": 19,
+   "train_loss": 0.476,
+   "val_acc": 0.7027,
+   "val_macro_f1": 0.6303
+  },
+  {
+   "epoch": 20,
+   "train_loss": 0.4611,
+   "val_acc": 0.6924,
+   "val_macro_f1": 0.6223
+  },
+  {
+   "epoch": 21,
+   "train_loss": 0.4523,
+   "val_acc": 0.7027,
+   "val_macro_f1": 0.6278
+  },
+  {
+   "epoch": 22,
+   "train_loss": 0.4434,
+   "val_acc": 0.6995,
+   "val_macro_f1": 0.6229
+  },
+  {
+   "epoch": 23,
+   "train_loss": 0.4297,
+   "val_acc": 0.6972,
+   "val_macro_f1": 0.6238
+  },
+  {
+   "epoch": 24,
+   "train_loss": 0.4285,
+   "val_acc": 0.7035,
+   "val_macro_f1": 0.6238
+  },
+  {
+   "epoch": 25,
+   "train_loss": 0.4385,
+   "val_acc": 0.6987,
+   "val_macro_f1": 0.6209
+  }
+ ],
+ "classes": [
+  "flat",
+  "gable",
+  "hip",
+  "complex"
+ ],
+ "label_source": "LiDAR roof types (roofs.py v2 on round 3 outlines), not hand-checked",
+ "val": {
+  "n": 1268,
+  "accuracy": 0.7027,
+  "macro_f1": 0.6303,
+  "f1": {
+   "flat": 0.7337,
+   "gable": 0.6707,
+   "hip": 0.8381,
+   "complex": 0.2786
+  },
+  "confusion": {
+   "rows_true_cols_pred": [
+    "flat",
+    "gable",
+    "hip",
+    "complex"
+   ],
+   "matrix": [
+    [
+     186,
+     14,
+     3,
+     26
+    ],
+    [
+     32,
+     220,
+     35,
+     43
+    ],
+    [
+     11,
+     49,
+     440,
+     29
+    ],
+    [
+     49,
+     43,
+     43,
+     45
+    ]
+   ]
+  }
+ },
+ "val_baseline_size_rule": {
+  "n": 1268,
+  "accuracy": 0.4385,
+  "macro_f1": 0.2011,
+  "f1": {
+   "flat": 0.2038,
+   "gable": 0.0,
+   "hip": 0.6008,
+   "complex": 0.0
+  },
+  "confusion": {
+   "rows_true_cols_pred": [
+    "flat",
+    "gable",
+    "hip",
+    "complex"
+   ],
+   "matrix": [
+    [
+     27,
+     0,
+     202,
+     0
+    ],
+    [
+     0,
+     0,
+     330,
+     0
+    ],
+    [
+     0,
+     0,
+     529,
+     0
+    ],
+    [
+     9,
+     0,
+     171,
+     0
+    ]
+   ]
+  }
+ },
+ "test": {
+  "n": 1047,
+  "accuracy": 0.766,
+  "macro_f1": 0.6176,
+  "f1": {
+   "flat": 0.7963,
+   "gable": 0.4,
+   "hip": 0.8944,
+   "complex": 0.3797
+  },
+  "confusion": {
+   "rows_true_cols_pred": [
+    "flat",
+    "gable",
+    "hip",
+    "complex"
+   ],
+   "matrix": [
+    [
+     215,
+     11,
+     2,
+     20
+    ],
+    [
+     10,
+     38,
+     33,
+     18
+    ],
+    [
+     17,
+     25,
+     504,
+     22
+    ],
+    [
+     50,
+     17,
+     20,
+     45
+    ]
+   ]
+  }
+ },
+ "test_baseline_size_rule": {
+  "n": 1047,
+  "accuracy": 0.5807,
+  "macro_f1": 0.2512,
+  "f1": {
+   "flat": 0.2724,
+   "gable": 0.0,
+   "hip": 0.7325,
+   "complex": 0.0
+  },
+  "confusion": {
+   "rows_true_cols_pred": [
+    "flat",
+    "gable",
+    "hip",
+    "complex"
+   ],
+   "matrix": [
+    [
+     44,
+     0,
+     204,
+     0
+    ],
+    [
+     0,
+     0,
+     99,
+     0
+    ],
+    [
+     4,
+     0,
+     564,
+     0
+    ],
+    [
+     27,
+     0,
+     105,
+     0
+    ]
+   ]
+  }
+ }
+}

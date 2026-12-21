@@ -89,9 +89,14 @@ def parse_args():
                    help="BCE weight per size band 'bg,<200,200-1k,1k-5k,>5k', e.g. 1,1,1,2,3 (empty = off)")
     p.add_argument("--oversample-large", type=float, default=1.0,
                    help="sampling weight of tiles with a building >= 1,000 m2 (1 = off)")
+    p.add_argument("--oversample-dark", type=float, default=1.0,
+                   help="extra sampling weight (multiplies --oversample-large) of train tiles listed in "
+                        "<tiles>/dark_large.json: >= 1,500 m2 of a dark large roof (scripts/dark_large_roofs.py tag)")
     p.add_argument("--shadows", type=float, default=0.0, help="fraction of train tiles given synthetic shadows")
     p.add_argument("--amp", choices=("off", "bf16", "fp16"), default="bf16")
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--init-from", type=Path, default=None,
+                   help="fine-tune: load a full train_buildings.py checkpoint of the same --arch (weights only; epochs and optimiser start fresh)")
     p.add_argument("--limit", type=int, default=0, help="N tiles per split (smoke tests)")
     p.add_argument("--seed", type=int, default=42)
     a = p.parse_args()
@@ -127,10 +132,14 @@ def loader(args, split, augment):
     if not len(ds):
         raise SystemExit(f"no '{split}' tiles in {args.tiles}")
     sampler = None
-    if augment and args.oversample_large != 1.0 and not args.limit:
+    if augment and (args.oversample_large != 1.0 or args.oversample_dark != 1.0) and not args.limit:
         if "max_band" not in ds.rows:
             raise SystemExit("--oversample-large needs labels.py --size-masks")
         w = np.where(ds.rows["max_band"].values >= 3, args.oversample_large, 1.0)
+        if args.oversample_dark != 1.0:
+            dark = set(json.loads((Path(args.tiles) / "dark_large.json").read_text())["train_tiles"])
+            hit = ds.rows["tile_id"].isin(dark).values; w = np.where(hit, w * args.oversample_dark, w)
+            print(f"    oversampling {int(hit.sum())} {split} tiles with dark large roofs x{args.oversample_dark}")
         sampler = WeightedRandomSampler(torch.tensor(w, dtype=torch.double), num_samples=len(ds),
                                         replacement=True, generator=torch.Generator().manual_seed(args.seed))
         print(f"    oversampling {int((w > 1).sum())} {split} tiles with large buildings x{args.oversample_large}")
@@ -211,6 +220,10 @@ def main():
     print(f"    {len(tr.dataset)} train / {len(va.dataset)} val tiles, batch {args.batch_size}")
 
     model = build_model(args.init, args.init_ckpt, args.arch).to(DEVICE)
+    if args.init_from:
+        sd = torch.load(args.init_from, map_location="cpu", weights_only=False)["model_state_dict"]
+        model.load_state_dict(sd)
+        print(f"    init-from: {args.init_from} (all {len(sd)} tensors; fine-tuning)")
     crit = Criterion(args)
     trainable = [p for p in model.parameters() if p.requires_grad]
     print(f"    arch {args.arch}: {sum(p.numel() for p in trainable) / 1e6:.1f} M trainable of "

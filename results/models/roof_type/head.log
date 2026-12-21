@@ -1,0 +1,87 @@
+  dino_head epoch 01 loss 1.2237 | val acc 0.5749 macro F1 0.4997
+  dino_head epoch 02 loss 0.9621 | val acc 0.6159 macro F1 0.5405
+  dino_head epoch 03 loss 0.8610 | val acc 0.6254 macro F1 0.5642
+  dino_head epoch 04 loss 0.8053 | val acc 0.6506 macro F1 0.5971
+  dino_head epoch 05 loss 0.7516 | val acc 0.6412 macro F1 0.5810
+  dino_head epoch 06 loss 0.7158 | val acc 0.6467 macro F1 0.5653
+  dino_head epoch 07 loss 0.7007 | val acc 0.6632 macro F1 0.5839
+  dino_head epoch 08 loss 0.6530 | val acc 0.6546 macro F1 0.6022
+  dino_head epoch 09 loss 0.6197 | val acc 0.6546 macro F1 0.5840
+  dino_head epoch 10 loss 0.6212 | val acc 0.6625 macro F1 0.5807
+  dino_head epoch 11 loss 0.6162 | val acc 0.6672 macro F1 0.5933
+  dino_head epoch 12 loss 0.5930 | val acc 0.6569 macro F1 0.5737
+  dino_head epoch 13 loss 0.5740 | val acc 0.6609 macro F1 0.5933
+  dino_head epoch 14 loss 0.5689 | val acc 0.6617 macro F1 0.6006
+  dino_head epoch 15 loss 0.5496 | val acc 0.6483 macro F1 0.5702
+  dino_head epoch 16 loss 0.5382 | val acc 0.6554 macro F1 0.5892
+  dino_head epoch 17 loss 0.5368 | val acc 0.6333 macro F1 0.5687
+  dino_head epoch 18 loss 0.5278 | val acc 0.6759 macro F1 0.6036
+  dino_head epoch 19 loss 0.5075 | val acc 0.6506 macro F1 0.5843
+  dino_head epoch 20 loss 0.4990 | val acc 0.6632 macro F1 0.5791
+  dino_head epoch 21 loss 0.4912 | val acc 0.6459 macro F1 0.5885
+  dino_head epoch 22 loss 0.4622 | val acc 0.6664 macro F1 0.5961
+  dino_head epoch 23 loss 0.4637 | val acc 0.6648 macro F1 0.5877
+  dino_head epoch 24 loss 0.4573 | val acc 0.6774 macro F1 0.6056
+  dino_head epoch 25 loss 0.4607 | val acc 0.6751 macro F1 0.5941
+  dino_head epoch 26 loss 0.4380 | val acc 0.6562 macro F1 0.5760
+  dino_head epoch 27 loss 0.4338 | val acc 0.6514 macro F1 0.5885
+  dino_head epoch 28 loss 0.4341 | val acc 0.6420 macro F1 0.5693
+  dino_head epoch 29 loss 0.4134 | val acc 0.6601 macro F1 0.5909
+  dino_head epoch 30 loss 0.4087 | val acc 0.6609 macro F1 0.5909
+  dino_head epoch 31 loss 0.4213 | val acc 0.6546 macro F1 0.5856
+  dino_head epoch 32 loss 0.4111 | val acc 0.6798 macro F1 0.5989
+  dino_head epoch 33 loss 0.3996 | val acc 0.6530 macro F1 0.5849
+  dino_head epoch 34 loss 0.3905 | val acc 0.6751 macro F1 0.6113
+  dino_head epoch 35 loss 0.3957 | val acc 0.6601 macro F1 0.5906
+  dino_head epoch 36 loss 0.3906 | val acc 0.6617 macro F1 0.5836
+  dino_head epoch 37 loss 0.3858 | val acc 0.6664 macro F1 0.5915
+  dino_head epoch 38 loss 0.3751 | val acc 0.6648 macro F1 0.5944
+  dino_head epoch 39 loss 0.3773 | val acc 0.6688 macro F1 0.5893
+  dino_head epoch 40 loss 0.3787 | val acc 0.6562 macro F1 0.5864
+  dino_head epoch 41 loss 0.3707 | val acc 0.6735 macro F1 0.6022
+  dino_head epoch 42 loss 0.3710 | val acc 0.6593 macro F1 0.5852
+  dino_head epoch 43 loss 0.3674 | val acc 0.6680 macro F1 0.5971
+  dino_head epoch 44 loss 0.3660 | val acc 0.6625 macro F1 0.5889
+  dino_head epoch 45 loss 0.3587 | val acc 0.6538 macro F1 0.5825
+  dino_head epoch 46 loss 0.3664 | val acc 0.6577 macro F1 0.5848
+  dino_head epoch 47 loss 0.3591 | val acc 0.6585 macro F1 0.5851
+  dino_head epoch 48 loss 0.3551 | val acc 0.6656 macro F1 0.5908
+  dino_head epoch 49 loss 0.3454 | val acc 0.6609 macro F1 0.5882
+  dino_head epoch 50 loss 0.3532 | val acc 0.6593 macro F1 0.5846
+  dino_head epoch 51 loss 0.3492 | val acc 0.6601 macro F1 0.5855
+  dino_head epoch 52 loss 0.3468 | val acc 0.6632 macro F1 0.5903
+  dino_head epoch 53 loss 0.3497 | val acc 0.6648 macro F1 0.5932
+  dino_head epoch 54 loss 0.3429 | val acc 0.6625 macro F1 0.5924
+  dino_head epoch 55 loss 0.3435 | val acc 0.6632 macro F1 0.5915
+  dino_head epoch 56 loss 0.3475 | val acc 0.6625 macro F1 0.5888
+  dino_head epoch 57 loss 0.3539 | val acc 0.6625 macro F1 0.5888
+  dino_head epoch 58 loss 0.3443 | val acc 0.6632 macro F1 0.5897
+  dino_head epoch 59 loss 0.3469 | val acc 0.6632 macro F1 0.5897
+  dino_head epoch 60 loss 0.3434 | val acc 0.6632 macro F1 0.5897
+E:\digital-twin-fyp\src\models\roof_type.py:135: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model.load_state_dict(torch.load(od / "best.pth")); res = {"model": name, "best_epoch": best_ep, "history": hist,
+{
+ "val": {
+  "n": 1268,
+  "accuracy": 0.6751,
+  "macro_f1": 0.6113,
+  "f1": {
+   "flat": 0.7364,
+   "gable": 0.5939,
+   "hip": 0.7971,
+   "complex": 0.3178
+  }
+ },
+ "test": {
+  "n": 1047,
+  "accuracy": 0.7393,
+  "macro_f1": 0.5442,
+  "f1": {
+   "flat": 0.7823,
+   "gable": 0.2439,
+   "hip": 0.8752,
+   "complex": 0.2752
+  }
+ }
+}
+size-rule baseline test {'accuracy': 0.5807, 'macro_f1': 0.2512}

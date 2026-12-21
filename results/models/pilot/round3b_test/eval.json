@@ -1,0 +1,146 @@
+{
+  "prob": "results\\models\\pilot\\round3b_prob_test.tif",
+  "labels": "data\\interim\\north_strip_lidar_tiles\\lidar_labels_image_frame.parquet",
+  "split": "test",
+  "tiles": 148,
+  "tree_dontcare_px": 183467,
+  "region_km2": 2.844,
+  "lidar_buildings": 1110,
+  "note": "LiDAR teacher labels in the image frame, not hand-checked",
+  "pixel": {
+    "iou": 0.7885,
+    "f1": 0.8818,
+    "precision": 0.8502,
+    "recall": 0.9158
+  },
+  "threshold": 0.5,
+  "object_precision": 0.669,
+  "by_size": {
+    "small <200 m2": {
+      "buildings": 309,
+      "found": 0.4207
+    },
+    "medium 200-1k m2": {
+      "buildings": 719,
+      "found": 0.8957
+    },
+    "large 1k-5k m2": {
+      "buildings": 73,
+      "found": 0.9726
+    },
+    "very large >5k m2": {
+      "buildings": 9,
+      "found": 0.8889
+    }
+  },
+  "geometry": {
+    "raw": {
+      "all": {
+        "pairs": 852,
+        "mean_iou": 0.7998651134346688,
+        "boundary_iou": 0.28613673194046885,
+        "polis_mean": 1.0737143462408354,
+        "polis_median": 0.8379905059793487,
+        "n_ratio": 8.367523392159185,
+        "c_iou": 0.19446641074389007,
+        "mta": 64.19414354115194,
+        "mean_tangent": 12.344034133682948
+      },
+      "small <100 m2": {
+        "pairs": 51,
+        "mean_iou": 0.7074425747655673,
+        "boundary_iou": 0.34903419253319096,
+        "polis_mean": 0.7275662374217288,
+        "polis_median": 0.6747082976372318,
+        "n_ratio": 7.177777777777778,
+        "c_iou": 0.18127173764329807,
+        "mta": 46.0758499371819,
+        "mean_tangent": 10.856248283807231
+      },
+      "medium 100-1000 m2": {
+        "pairs": 722,
+        "mean_iou": 0.8024516099551811,
+        "boundary_iou": 0.29099900743317103,
+        "polis_mean": 1.0018091398377496,
+        "polis_median": 0.8281898809567931,
+        "n_ratio": 7.4852778956300385,
+        "c_iou": 0.19776426713680825,
+        "mta": 64.34270553132265,
+        "mean_tangent": 12.406954872821368
+      },
+      "large >1000 m2": {
+        "pairs": 79,
+        "mean_iou": 0.835891682856371,
+        "boundary_iou": 0.20109453705490196,
+        "polis_mean": 1.9543360243775751,
+        "polis_median": 1.200842492271719,
+        "n_ratio": 10.65091752794769,
+        "c_iou": 0.17284458811658954,
+        "mta": 74.53301970443326,
+        "mean_tangent": 12.72945571198322
+      },
+      "objects": {
+        "n_pred": 1175,
+        "n_gt": 1110,
+        "tp": 852,
+        "precision": 0.7251063829787234,
+        "recall": 0.7675675675675676,
+        "f1": 0.7457330415754925
+      }
+    },
+    "regA": {
+      "all": {
+        "pairs": 852,
+        "mean_iou": 0.8018889725615381,
+        "boundary_iou": 0.2933457682697287,
+        "polis_mean": 1.1385260306873959,
+        "polis_median": 0.9013477869943651,
+        "n_ratio": 0.7929053653914485,
+        "c_iou": 0.6614473333589566,
+        "mta": 52.751111417916846,
+        "mean_tangent": 7.8965656680813545
+      },
+      "small <100 m2": {
+        "pairs": 51,
+        "mean_iou": 0.7088135265366647,
+        "boundary_iou": 0.34802171065581844,
+        "polis_mean": 0.7785949775331966,
+        "polis_median": 0.745357145425533,
+        "n_ratio": 1.0138888888888888,
+        "c_iou": 0.6044247940172299,
+        "mta": 33.47292410777484,
+        "mean_tangent": 8.52447020317866
+      },
+      "medium 100-1000 m2": {
+        "pairs": 722,
+        "mean_iou": 0.8040508277577721,
+        "boundary_iou": 0.2945484197401169,
+        "polis_mean": 1.0640470780734428,
+        "polis_median": 0.8926058166129733,
+        "n_ratio": 0.8426813746287654,
+        "c_iou": 0.6696268708471194,
+        "mta": 52.46723060095774,
+        "mean_tangent": 8.018797012844352
+      },
+      "large >1000 m2": {
+        "pairs": 79,
+        "mean_iou": 0.8422179383284699,
+        "boundary_iou": 0.24705731987338858,
+        "polis_mean": 2.051567644587883,
+        "polis_median": 1.2772943911669885,
+        "n_ratio": 0.6523940097025944,
+        "c_iou": 0.6235045920928112,
+        "mta": 67.79097854021711,
+        "mean_tangent": 6.374107918602274
+      },
+      "objects": {
+        "n_pred": 1175,
+        "n_gt": 1110,
+        "tp": 852,
+        "precision": 0.7251063829787234,
+        "recall": 0.7675675675675676,
+        "f1": 0.7457330415754925
+      }
+    }
+  }
+}

@@ -13,6 +13,9 @@ Scores
             and object precision (predicted regions matching a building at IoU >= 0.5)
 
 --tta averages the 8 flips/rotations of each tile.
+--mask-nodata drops predictions on no-data pixels (all bands 0, outside the photo): there is nothing to see
+there, and one tile lost 0.15 IoU to a black strip marked as building (2026-12-19). Off by default so older
+results stay reproducible; use it for every new comparison and say so.
 
 Usage:
   python src/models/eval_footprints.py --ckpt models/vegas_excl_north_strip/unet_resnet34_best.pth --tta \
@@ -80,6 +83,7 @@ def main():
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--save-masks", action="store_true", help="write predicted probability PNGs")
+    ap.add_argument("--mask-nodata", action="store_true", help="ignore predictions where the image is no-data")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     model, arch = load_any(a.ckpt, "cuda")
@@ -98,6 +102,8 @@ def main():
         gt = np.array(Image.open(mpath)) > 127
         prob = predict(model, img, a.tta)
         pr = prob > a.threshold
+        if a.mask_nodata:
+            pr &= img.any(0)
         tp += int((pr & gt).sum()); fp_ += int((pr & ~gt).sum()); fn += int((~pr & gt).sum())
         if a.save_masks:
             Image.fromarray((prob * 255).astype(np.uint8)).save(a.out / mpath.name)
@@ -132,7 +138,7 @@ def main():
 
     iou = tp / max(tp + fp_ + fn, 1)
     prec, rec = tp / max(tp + fp_, 1), tp / max(tp + fn, 1)
-    res = {"ckpt": str(a.ckpt), "arch": arch, "tta": a.tta, "tiles": len(masks),
+    res = {"ckpt": str(a.ckpt), "arch": arch, "tta": a.tta, "mask_nodata": a.mask_nodata, "tiles": len(masks),
            "pixel": {"iou": round(iou, 4), "f1": round(2 * prec * rec / max(prec + rec, 1e-9), 4),
                      "precision": round(prec, 4), "recall": round(rec, 4)},
            "object_precision": round(n_pred_match / max(n_pred, 1), 4),

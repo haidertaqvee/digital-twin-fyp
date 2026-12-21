@@ -115,6 +115,15 @@ th{text-align:left;color:var(--dim);font-weight:500;padding:10px 12px;border-bot
 td{padding:11px 12px;border-bottom:1px solid #1c1338}
 td:not(:first-child),th:not(:first-child){text-align:right}
 tr.best td{color:var(--vio2)}
+.rleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 14px;font:12px 'JetBrains Mono',monospace;color:#d9d3f0}
+.rleg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c);vertical-align:-1px}
+.gate{display:flex;flex-direction:column;gap:6px;padding:14px 16px;margin-bottom:14px;border-radius:6px;background:rgba(6,38,40,.72);border:1px solid rgba(45,212,191,.38)}
+.gate b{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#2dd4bf}
+.gate span{font-size:15px;color:#e8fffb}
+figure.shot{margin:18px auto 0;padding:0;overflow:hidden;max-width:860px}
+#r3tab td:nth-child(n+2),#r3tab th:nth-child(n+2){white-space:nowrap}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{padding:12px 16px;font-size:14px;color:var(--mut,#b9b3d6)}
 
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:28px}
 .gal figure{flex:0 0 min(86%,720px);margin:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2)}
@@ -273,7 +282,7 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid 
     <circle class="pl p3" cx="847.8" cy="111.4" r="16" fill="#2f7cf6"/>
     <circle cx="842.8" cy="106.4" r="5" fill="#9cc4ff" opacity=".55"/>
   </g></svg>
-        <div class="plate" role="status"><i aria-hidden="true"></i><b>LIVE</b><span>Pilot city: Las Vegas</span><span class="sep" aria-hidden="true"></span><span>6,933 buildings mapped</span><span class="sep" aria-hidden="true"></span><span>Model IoU 0.848</span></div>
+        <div class="plate" role="status"><i aria-hidden="true"></i><b>LIVE</b><span>Pilot city: Las Vegas</span><span class="sep" aria-hidden="true"></span><span>6,315 buildings with heights &amp; roofs</span><span class="sep" aria-hidden="true"></span><span>Pilot-city IoU 0.802</span></div>
         <h1>A digital twin of the planet, powered by satellite data and AI</h1>
         <p class="lede">We turn satellite imagery into semantic 3D maps: every building detected from orbit, each given a structure and an address. Scroll to fly in.</p>
       </div>
@@ -291,7 +300,8 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid 
       </div>
       <div class="cap" data-at="0.88">
         <h2>Every building, detected from orbit</h2>
-        <p class="lede">6,933 buildings found by our AI from imagery alone. Next: heights, roofs and addresses, then photorealistic interiors with 3D Gaussian Splatting.</p>
+        <p class="lede">6,315 buildings outlined by our AI from imagery, each raised to its LiDAR height and coloured by roof type. Next: 3D roof models and addresses, then photorealistic interiors with 3D Gaussian Splatting.</p>
+        <div class="rleg" aria-label="Roof colours"><span style="--c:#db7357">Hip</span><span style="--c:#f2a85c">Gable</span><span style="--c:#dbd6cc">Flat</span><span style="--c:#a88feb">Complex</span><span style="--c:#66ccbd">Shed</span></div>
         <div class="ctl"><button id="spin" aria-pressed="false">Orbit</button><a class="btn" href="#model">See the scores</a></div>
       </div>
     </div>
@@ -310,7 +320,16 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid 
 <section class="wrap" aria-label="Key figures"><div class="figs" id="figs"></div></section>
 
 <section class="band" id="model" style="margin-top:56px"><div class="wrap">
-  <h2>Latest model: IoU 0.848, and 97% of houses and medium buildings found</h2>
+  <h2>Round 3: IoU 0.802 on the pilot city, and outlines inside 1 m</h2>
+  <p class="lede">DINOv3 fine-tuned on the pilot city's own LiDAR outlines, scored on 148 held-out tiles (1,110 buildings) in blocks it never trained on. The ground truth is those LiDAR outlines: machine-made, not hand-checked.</p>
+  <div class="two">
+    <div class="card scroll"><table id="r3tab" class="stack"><thead><tr><th>Model</th><th>IoU</th><th>F1</th><th>Houses</th><th>Mid-rise</th></tr></thead><tbody></tbody></table>
+      <p class="note">Houses and mid-rise columns: median outline error (PoLiS distance) of the cleaned outlines. Houses are under 100 m², mid-rise 100–1,000 m².</p></div>
+    <div class="card"><div class="gate"><b>M2 gate passed</b><span id="gatetxt">Median outline error under 1 m for houses and mid-rise.</span></div>
+      <p class="note" id="r3note">A second run with another random seed lands within 0.002 IoU. The LiDAR labels help a plain U-Net too, but DINOv3 with them is best. The cost: on SpaceNet's hand-made labels round 3 drops slightly, because the LiDAR outlines are a little fuller. Parked trailers are still sometimes marked as buildings.</p></div>
+  </div>
+  <figure class="card one shot"><img src="r3_before_after.jpg" alt="Three held-out pilot-city tiles: LiDAR outlines, the round 2 model and the round 3 model" loading="lazy"><figcaption>Held-out blocks: LiDAR outline (gold), round 2 (middle) and round 3 (right) in teal. Round 3 follows the roofs more closely; bottom row: trailers are still partly marked.</figcaption></figure>
+  <h2 style="margin-top:64px">On SpaceNet's test tiles: IoU 0.848, and 97% of houses and medium buildings found</h2>
   <p class="lede">The DINOv3 satellite model against round 1, both on the same 135 SpaceNet test tiles neither trained on, with 8-flip averaging. "Found" means one predicted shape matches the building at IoU 0.5 or better, so a building marked in two halves counts as missed.</p>
   <div class="two">
     <div class="card">
@@ -343,6 +362,37 @@ footer{padding:40px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid 
   <div class="card one pcv"><canvas id="roofPts" aria-label="Four real houses from the 2016 LiDAR, points coloured by the roof plane our code found"></canvas>
     <div class="rlabels" id="roofLab"></div>
     <div class="pcap"><b>Roofs from LiDAR.</b> Four real houses from the pilot city. Each colour is one roof plane found by our roof step (v2), which gives the roof type, pitch and height that will teach the imagery model. Heights are drawn 1.5× so the pitch is easy to see.</div></div>
+  <h2 style="margin-top:64px">Cleaner outlines: regulariser C, checked against hand-drawn footprints</h2>
+  <p class="lede">After the model, the outline is straightened with maths: one wall direction per building, exact right angles, the street grid shared with neighbours, split roofs joined and slivers removed.</p>
+  <div class="card one scroll" style="margin-top:36px"><table id="regctab" class="stack"><thead><tr><th>Outline</th><th>Corner error</th><th>IoU</th><th>Edge IoU</th><th>Shape IoU</th><th>Corners / true</th></tr></thead><tbody>
+    <tr><td>Raw model mask</td><td>0.52 m</td><td>0.857</td><td>0.417</td><td>0.19</td><td>9.6</td></tr>
+    <tr><td>Regulariser A</td><td>0.57 m</td><td>0.857</td><td>0.405</td><td>0.73</td><td>1.02</td></tr>
+    <tr class="best"><td>Regulariser C</td><td>0.55 m</td><td>0.859</td><td>0.425</td><td>0.73</td><td>1.02</td></tr>
+  </tbody></table>
+    <p class="note">67 SpaceNet test tiles held out from all tuning, against hand-drawn footprints. The raw mask hugs every pixel, so it sits closest, but it has ten corners for each real one, which is unusable for a 3D model. We also tried moving each wall onto the strongest edge in the photo. At 0.3 m that edge is as often a shadow or the ridge as the wall, so it made outlines worse and stays switched off.</p></div>
+  <figure class="card one shot"><img src="regc_before_after.jpg" alt="Held-out tiles: hand-drawn outlines in gold, regulariser A in teal on top, regulariser C in pink below" loading="lazy"><figcaption>Held-out tiles: hand-drawn in gold, regulariser A in teal (top), regulariser C in pink (bottom). On C outlines the LoD2 roof error falls from 0.49 m to 0.45 m.</figcaption></figure>
+  <h2 style="margin-top:64px">LoD2: 6,513 buildings with real roof shapes, within 0.5 m of the LiDAR</h2>
+  <p class="lede">Every round 3 building rebuilt in 3D with its measured roof planes: ridges, hips and flat levels, exported as CityJSON and a GLB model for the Unity twin.</p>
+  <div class="two">
+    <div class="card"><div class="legend"><span style="--c:var(--vio)">LoD1 block</span><span style="--c:#f2c14e">LoD2 roof planes</span></div><div class="bars" id="lod2bars"></div>
+      <p class="note">Median per-building roof error against the LiDAR surface (RMSE). A flat block at the measured height is the LoD1 comparison. The roofs are built from the same LiDAR, so this checks the modelling step, not independent ground truth.</p></div>
+    <div class="card"><div class="gate"><b>Reference twin ready</b><span>4,582 multi-plane roofs, 1,787 flat roofs, 144 blocks where no LiDAR reached.</span></div>
+      <p class="note">Faces come from plane assignment: each half-metre of roof takes the fitted plane that best matches the LiDAR there. A simpler lower-envelope rule sank two-wing hip houses by 0.9 m, so it was dropped.</p></div>
+  </div>
+  <figure class="card one shot"><img src="lod2_relief.jpg" alt="Shaded relief of the LiDAR surface above the LoD2 model for two house blocks and a large complex roof" loading="lazy"><figcaption>Shaded relief on the same 0.5 m grid: LiDAR surface (top) and the LoD2 roofs (bottom). Trees and clutter drop out; the roof planes stay.</figcaption></figure>
+  <h2 style="margin-top:64px">Roof type from the image alone: 77% right on held-out blocks</h2>
+  <p class="lede">Where LiDAR never flew, the roof shape has to come from the photo. A small network looks at each building's crop and outline and names its roof; the LiDAR labels taught it and graded it.</p>
+  <div class="card one scroll" style="margin-top:36px"><table id="rttab" class="stack"><thead><tr><th>Method</th><th>Right</th><th>Macro F1</th><th>Flat</th><th>Gable</th><th>Hip</th><th>Complex</th></tr></thead><tbody>
+      <tr><td>Size rule (big = flat, small = hip)</td><td>58%</td><td>0.25</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+      <tr><td>DINOv3 features + small head</td><td>74%</td><td>0.54</td><td>0.78</td><td>0.24</td><td>0.88</td><td>0.28</td></tr>
+      <tr class="best"><td>ResNet34, image + outline</td><td>77%</td><td>0.62</td><td>0.80</td><td>0.40</td><td>0.89</td><td>0.38</td></tr>
+    </tbody></table>
+      <p class="note">1,047 test buildings on blocks the model never saw; the model was picked on the validation blocks. F1 per roof type.</p></div>
+  <div class="two">
+    <div class="card"><div class="gate"><b>Flat and hip are solid</b><span>Gable and complex are the weak classes.</span></div>
+      <p class="note">At 0.3 m a low gable looks like a hip, and a third of the test gables were called hip. Complex roofs are mixed by nature, and many were called flat. Where the twin has no LiDAR, these two classes are the ones to treat with care.</p></div>
+    <div class="card"><p class="note" style="margin-top:0">The network sees a 224 px crop: the RGB photo plus the building outline as a fourth channel, so it knows which roof to name. Four rotations are averaged at test time. The size rule is the bar to beat: it only knows how big a building is.</p></div>
+  </div>
 </div></section>
 
 <section class="band" id="data"><div class="wrap">
@@ -371,7 +421,7 @@ const num = (v, d = 3) => (v == null || isNaN(+v)) ? '–' : (+v).toFixed(d);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- page data ---------- */
-Promise.all(['data.json', 'evals.json', 'r2_training.json', 'r1_shots.json', 'r2_shots.json'].map(f => fetch(f, { cache: 'no-cache' }).then(r => r.json()))).then(([D, E, TR1, SH1, SH2]) => {
+Promise.all(['data.json', 'evals.json', 'r2_training.json', 'r1_shots.json', 'r2_shots.json', 'r3_eval.json'].map(f => fetch(f, { cache: 'no-cache' }).then(r => r.json()))).then(([D, E, TR1, SH1, SH2, R3]) => {
   const rows = k => Array.isArray(D[k]) ? D[k] : ((D[k] && D[k].rows) || []);
   const ev = Object.fromEntries(E.map(e => [e.run, e]));
   const base = ev.old_unet, prev = ev.round1_tta, r1 = ev.round2_dinov3_tta || ev.round1_tta, tta = ev.old_unet_tta;
@@ -379,12 +429,17 @@ Promise.all(['data.json', 'evals.json', 'r2_training.json', 'r1_shots.json', 'r2
   const lidr = rows('lidar'), tuned = lidr[lidr.length - 1] || {}, first = lidr[0] || {};
 
   $('figs').innerHTML = [
-    ['6,933', '', 'buildings the model found in the pilot city'],
-    [r1 ? num(r1.pixel.iou) : '–', '', 'pixel IoU, latest model, unseen test tiles', 1],
-    [r1 ? num(r1.pixel.precision) : '–', '', r1 ? `precision · recall ${num(r1.pixel.recall)}` : 'precision'],
-    [lid ? lid.pct.toFixed(0) : '–', '%', 'of the study-area LiDAR downloaded'],
+    ['6,315', '', 'pilot-city buildings with LiDAR height and roof type'],
+    [num(R3.rows[2].pixel.iou), '', 'pixel IoU, round 3, held-out pilot-city blocks', 1],
+    [num(R3.m2_gate.medium, 2), ' m', 'median outline error, mid-rise (gate: 1 m)'],
+    [r1 ? num(r1.pixel.iou) : '–', '', 'pixel IoU on SpaceNet test tiles (DINOv3)'],
   ].map(([n, u, l, h]) => `<div class="fig${h ? ' hot' : ''}"><div class="n">${esc(n)}<small>${esc(u)}</small></div><div class="l">${esc(l)}</div></div>`).join('');
 
+  { const L = [['Hip roofs', 1.039, 0.454], ['Gable roofs', 0.833, 0.410], ['Complex roofs', 0.913, 0.543], ['Flat roofs', 0.601, 0.565], ['All buildings', 0.912, 0.489]];
+    $('lod2bars').innerHTML = L.map(([n, a, b]) => `<div class="bar"><div class="t"><span>${esc(n)}</span><span>${a.toFixed(2)} m → <b class="up">${b.toFixed(2)} m</b></span></div>
+      <div class="track"><i style="width:${a / 1.1 * 100}%"></i></div><div class="track"><i class="g" style="width:${b / 1.1 * 100}%"></i></div></div>`).join(''); }
+  $('r3tab').tBodies[0].innerHTML = R3.rows.map((r, i) => `<tr${i === 2 ? ' class="best"' : ''}><td>${esc(r.name)}</td><td>${num(r.pixel.iou)}</td><td>${num(r.pixel.f1)}</td><td>${num(r.polis['small <100 m2'], 2)} m</td><td>${num(r.polis['medium 100-1000 m2'], 2)} m</td></tr>`).join('');
+  $('gatetxt').textContent = `Median outline error ${num(R3.m2_gate.small, 2)} m for houses and ${num(R3.m2_gate.medium, 2)} m for mid-rise; the gate is 1 m.`;
   if (prev && r1) {
     $('sizebars').innerHTML = Object.keys(prev.by_size).map(b => {
       const a = prev.by_size[b], t = r1.by_size[b];
@@ -954,10 +1009,44 @@ const clouds = new THREE.Mesh(new THREE.SphereGeometry(1.006, 96, 96), new THREE
   fragmentShader: 'uniform sampler2D cl;uniform vec3 sun;uniform float mid;varying vec2 vUv;varying vec3 nW;varying vec3 pW;void main(){float a=texture2D(cl,vUv).r;float l=dot(normalize(nW),sun);gl_FragColor=vec4(vec3(1.0)*(0.06+0.94*max(l,0.0)),(a*0.85*smoothstep(-0.3,0.1,l)+a*0.05)*(1.0-0.4*mid));}',
 }));
 earth.add(clouds);
-earth.add(new THREE.Mesh(new THREE.SphereGeometry(1.016, 160, 160), new THREE.ShaderMaterial({
-  uniforms: { sun: { value: sun }, hz: hzU }, transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
-  vertexShader: 'varying vec3 nV;varying vec3 nW;varying vec3 pW;void main(){nV=normalize(normalMatrix*normal);nW=normalize(mat3(modelMatrix)*normal);pW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'uniform vec3 sun;uniform float hz;varying vec3 nV;varying vec3 nW;varying vec3 pW;void main(){float e=clamp(1.0+dot(nV,vec3(0,0,1.)),0.0,1.0);float i=pow(e,5.0)*1.6+pow(e,1.6)*0.25;float l=dot(normalize(nW),sun);float day=smoothstep(-0.30,0.25,l);vec3 c=vec3(0.36,0.62,1.0)*day+vec3(0.10,0.06,0.30)*(1.0-day)*0.6;c+=vec3(1.0,0.48,0.22)*exp(-pow((l+0.05)/0.11,2.0))*0.55;vec3 vd=normalize(pW-cameraPosition);float mu=max(dot(vd,sun),0.0);vec3 fw=(vec3(0.55,0.75,1.0)*pow(e,6.0)*(0.16+2.4*pow(mu,16.0))+vec3(1.0,0.72,0.42)*pow(mu,70.0)*pow(e,5.0)*3.5)*hz;gl_FragColor=vec4(c*i*(1.0-hz)+fw,1.0);}',
+// atmosphere: single scattering (Rayleigh + Mie) through air whose density falls off exponentially with height,
+// ray-marched per pixel, so the air fades smoothly into space: blue limb by day, orange at sunrise, haze near the edge.
+// Heights are exaggerated ~8x for a cinematic look; the planet radius is 1.
+const ATM = { RA: 1.10 };
+const atmU = { sun: { value: sun }, hz: hzU, uE: { value: 30.0 }, uB: { value: 1.0 }, HR: { value: 0.024 }, HM: { value: 0.004 }, kR: { value: 0.75 } };
+window.ATMU = atmU;
+earth.add(new THREE.Mesh(new THREE.SphereGeometry(ATM.RA, 160, 160), new THREE.ShaderMaterial({
+  uniforms: atmU, transparent: true, side: THREE.BackSide, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+  vertexShader: 'varying vec3 pW;varying vec3 cW;varying float sW;void main(){pW=(modelMatrix*vec4(position,1.)).xyz;cW=(modelMatrix*vec4(0.,0.,0.,1.)).xyz;sW=length(modelMatrix[0].xyz);gl_Position=projectionMatrix*viewMatrix*vec4(pW,1.);}',
+  fragmentShader: `uniform vec3 sun;uniform float hz;uniform float uE;uniform float uB;uniform float HR;uniform float HM;uniform float kR;varying vec3 pW;varying vec3 cW;varying float sW;
+const float RA=${ATM.RA.toFixed(4)};
+#define BR (vec3(0.30,0.70,1.72)*kR)
+const float BM=2.0;
+vec2 rs(vec3 o,vec3 d,float r){float b=dot(o,d);float c=dot(o,o)-r*r;float h=b*b-c;if(h<0.)return vec2(1e9,-1e9);h=sqrt(h);return vec2(-b-h,-b+h);}
+void main(){
+  vec3 o=(cameraPosition-cW)/sW;vec3 d=normalize(pW-cameraPosition);
+  vec2 a=rs(o,d,RA);if(a.x>a.y)discard;
+  float t0=max(a.x,0.);float t1=a.y;vec2 g=rs(o,d,1.);if(g.x>0.)t1=min(t1,g.x);
+  if(t1<=t0)discard;
+  float ds=(t1-t0)/16.;vec3 sR=vec3(0.);vec3 sM=vec3(0.);float oR=0.,oM=0.;
+  for(int k=0;k<16;k++){
+    vec3 q=o+d*(t0+ds*(float(k)+0.5));float h=length(q)-1.;
+    float dr=exp(-h/HR)*ds,dm=exp(-h/HM)*ds;oR+=dr;oM+=dm;
+    float b=dot(q,sun);float cl=sqrt(max(dot(q,q)-b*b,0.));
+    float lit=b>0.?1.:smoothstep(0.985,1.012,cl);          // soft Earth shadow (twilight wedge)
+    if(lit<=0.)continue;
+    float tl=rs(q,sun,RA).y;float dl=tl/6.;float lR=0.,lM=0.;
+    for(int m=0;m<6;m++){vec3 u=q+sun*(dl*(float(m)+0.5));float hu=max(length(u)-1.,0.);lR+=exp(-hu/HR)*dl;lM+=exp(-hu/HM)*dl;}
+    vec3 att=exp(-(BR*(oR+lR)+BM*1.1*(oM+lM)));
+    sR+=att*dr*lit;sM+=att*dm*lit;
+  }
+  float mu=dot(d,sun);float pR=0.0597*(1.+mu*mu);
+  float gg=0.76;float pM=0.1194*((1.-gg*gg)*(1.+mu*mu))/((2.+gg*gg)*pow(1.+gg*gg-2.*gg*mu,1.5));
+  vec3 col=uE*(sR*BR*pR+sM*BM*pM);
+  col+=vec3(0.30,0.16,0.75)*oR*0.035*(1.-hz*0.5);            // faint violet airglow so the night limb is not black
+  col=1.-exp(-col*uB);
+  gl_FragColor=vec4(col,1.);
+}`,
 })));
 // the AOI on the globe: a 4 km square and a pulse
 const aoiM = new THREE.LineBasicMaterial({ color: 0x4cc9ff, transparent: true });
@@ -1035,22 +1124,36 @@ fetch('ns_roads.json').then(r => r.json()).then(rd => {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aR', new THREE.Float32BufferAttribute(A, 4));
   const m = new THREE.Mesh(g, roadMatB); m.frustumCulled = false; m.renderOrder = 2; B.add(m);
 }).catch(e => console.warn('roads', e));
-fetch('ns_buildings.json').then(r => r.json()).then(b => {
-  const cen = p => { let x = 0, y = 0; const r = p[0]; for (let i = 0; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; } return Math.hypot(x / (r.length / 2) / 10 - half, y / (r.length / 2) / 10 - half); };
-  const polys = b.polys.slice().sort((a, c) => cen(a) - cen(c));  // reveal from the centre outwards
+fetch('ns_buildings.json', { cache: 'no-cache' }).then(r => r.json()).then(b => {
+  // round 3 outlines raised to their LiDAR height (true scale), coloured by LiDAR roof type
+  const cen = r => { let x = 0, y = 0; for (let i = 0; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; } return Math.hypot(x / (r.length / 2) / 10 - half, y / (r.length / 2) / 10 - half); };
+  const idx = b.polys.map((_, i) => i).sort((a, c) => cen(b.polys[a][0]) - cen(b.polys[c][0]));   // reveal from the centre outwards
+  const ROOF = [[0.62, 0.60, 0.66], [0.86, 0.84, 0.80], [0.40, 0.80, 0.74], [0.95, 0.66, 0.36], [0.86, 0.45, 0.34], [0.66, 0.56, 0.92]];   // unknown flat shed gable hip complex
   const fills = [], segs = [];
-  for (const p of polys) {
+  for (const k of idx) {
+    const p = b.polys[k], hgt = Math.max(2, (b.h ? b.h[k] : 30) / 10), col = ROOF[b.t ? b.t[k] : 0];
     const rings = p.map(r => { const pts = []; for (let i = 0; i < r.length; i += 2) pts.push(new THREE.Vector2(r[i] / 10 - half, r[i + 1] / 10 - half)); return pts; });
     const sh = new THREE.Shape(rings[0]); rings.slice(1).forEach(h => sh.holes.push(new THREE.Path(h)));
-    fills.push(new THREE.ShapeGeometry(sh));
-    for (const r of rings) for (let i = 0; i < r.length; i++) { const q = r[i], w = r[(i + 1) % r.length]; segs.push(q.x, 1.6, -q.y, w.x, 1.6, -w.y); }
+    const roof = new THREE.ShapeGeometry(sh); roof.rotateX(-Math.PI / 2); roof.translate(0, hgt + 1, 0);
+    const P = [], C = [];
+    for (const r of rings) for (let i = 0; i < r.length; i++) {
+      const q = r[i], w = r[(i + 1) % r.length];
+      const sh2 = 0.42 + 0.3 * Math.abs(Math.cos(Math.atan2(w.y - q.y, w.x - q.x) - 0.6));   // fake sun: walls shade by direction
+      P.push(q.x, 1, -q.y, w.x, 1, -w.y, w.x, hgt + 1, -w.y, q.x, 1, -q.y, w.x, hgt + 1, -w.y, q.x, hgt + 1, -q.y);
+      for (let v = 0; v < 6; v++) C.push(col[0] * sh2, col[1] * sh2, col[2] * sh2);
+      segs.push(q.x, hgt + 1.3, -q.y, w.x, hgt + 1.3, -w.y);
+    }
+    const wall = new THREE.BufferGeometry(); wall.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); wall.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+    const n = roof.attributes.position.count, rc = new Float32Array(n * 3); for (let v = 0; v < n; v++) rc.set(col, v * 3);
+    roof.setAttribute('color', new THREE.BufferAttribute(rc, 3)); roof.deleteAttribute('normal'); roof.deleteAttribute('uv');
+    fills.push(roof.toNonIndexed ? roof.toNonIndexed() : roof, wall);
   }
-  const fg = THREE.BufferGeometryUtils.mergeBufferGeometries(fills); fg.rotateX(-Math.PI / 2); fg.translate(0, 1, 0);
-  fillMat = new THREE.MeshBasicMaterial({ color: 0xfff1dc, transparent: true, opacity: 0, depthWrite: false });
+  const fg = THREE.BufferGeometryUtils.mergeBufferGeometries(fills);
+  fillMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, side: THREE.DoubleSide });
   B.add(new THREE.Mesh(fg, fillMat));
   const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(segs, 3));
   nSegVerts = segs.length / 3;
-  outline = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xfff3e0, transparent: true, opacity: 0.55 }));
+  outline = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xfff3e0, transparent: true, opacity: 0.35 }));
   B.add(outline);
 }).catch(e => { prog.textContent = 'Buildings did not load: ' + e.message; });
 
@@ -1092,6 +1195,7 @@ function tick(now) {
     rise.position.set(T.gx, earth.position.y + T.gy, T.gz); rise.scale.set(1.6 * T.gs, 0.42 * T.gs, 1);
     rise.material.opacity = hz;
     hzU.value = hz;
+    atmU.uE.value = 11 + 19 * hz;                                                     // cinematic air at sunrise, lighter haze over the globe
     const mid = seg(p, 0.24, 0.32) * (1 - seg(p, 0.41, 0.46));     // the globe-in-the-centre moment
     bldU.uGrow.value = 1.35 * seg(p, 0.29, 0.385) * (1 - seg(p, 0.42, 0.48));         // towers rise after the points settle
     ptsU.uCount.value = 0.0025 + 0.9975 * Math.pow(seg(p, 0.04, 0.27), 1.6);          // ~150 motes at the start, all by mid
@@ -1147,7 +1251,7 @@ function tick(now) {
     cam.position.set(Math.sin(a) * Math.cos(el) * dist, H, Math.cos(a) * Math.cos(el) * dist);
     cam.lookAt(0, 0, 0); cam.near = 5; cam.far = 120000; cam.updateProjectionMatrix();
     const rev = seg(p, 0.86, 0.97);
-    if (outline) { outline.geometry.setDrawRange(0, Math.floor(nSegVerts * rev / 2) * 2); fillMat.opacity = 0.16 * rev; }
+    if (outline) { outline.geometry.setDrawRange(0, Math.floor(nSegVerts * rev / 2) * 2); fillMat.opacity = 0.92 * rev; }
     roadU.uRev.value = 1.05 * seg(p, 0.82, 0.94); roadU.uTime.value = reduce ? 0 : t;
     scan.visible = !reduce; scan.position.z = ((t * 300) % (S + 400)) - half - 200;
     R.render(B, cam);

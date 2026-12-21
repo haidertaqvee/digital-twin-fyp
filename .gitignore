@@ -45,3 +45,13 @@ data/processed_*/
 results/geometry/roofs_north_strip_v2/ndsm05_*.npy
 results/geometry/roofs_north_strip_v2_12tiles/ndsm05_*.npy
 results/geometry/lidar_summerlin_v2/surfaces.npz
+results/geometry/roofs_north_strip_round3*/ndsm05_*.npy
+results/geometry/lidar_north_strip/dsm.tif
+results/geometry/lidar_north_strip/dtm.tif
+results/geometry/lidar_north_strip/ndsm.tif
+results/geometry/lidar_north_strip/mask_labels.npy
+results/geometry/lidar_north_strip/surfaces.npz
+results/geometry/lod2_north_strip_round3*/buildings_lod2.city.json
+results/geometry/lod2_north_strip_round3*/buildings_lod2.glb
+results/models/roof_type/crops.npz
+results/models/roof_type/dino_feats.npz

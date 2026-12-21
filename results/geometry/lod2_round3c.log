@@ -1,0 +1,67 @@
+  1,000/6,296 buildings (20s)
+  2,000/6,296 buildings (38s)
+  3,000/6,296 buildings (56s)
+  4,000/6,296 buildings (73s)
+  5,000/6,296 buildings (90s)
+  6,000/6,296 buildings (105s)
+{
+ "buildings": 6296,
+ "scored": 6277,
+ "triangles": 1049244,
+ "by_method": {
+  "lidar_planes": 4453,
+  "lidar_flat_plane": 1716,
+  "block_fallback": 127
+ },
+ "all": {
+  "buildings": 6277,
+  "rmse_lod2_median_m": 0.453,
+  "rmse_lod1_median_m": 0.867,
+  "abs_err_lod2_median_m": 0.07,
+  "abs_err_lod1_median_m": 0.487
+ }
+}
+by roof type {
+ "complex": {
+  "buildings": 849,
+  "rmse_lod2_median_m": 0.509,
+  "rmse_lod1_median_m": 0.881,
+  "abs_err_lod2_median_m": 0.066,
+  "abs_err_lod1_median_m": 0.443
+ },
+ "flat": {
+  "buildings": 1709,
+  "rmse_lod2_median_m": 0.535,
+  "rmse_lod1_median_m": 0.579,
+  "abs_err_lod2_median_m": 0.077,
+  "abs_err_lod1_median_m": 0.125
+ },
+ "gable": {
+  "buildings": 1052,
+  "rmse_lod2_median_m": 0.383,
+  "rmse_lod1_median_m": 0.784,
+  "abs_err_lod2_median_m": 0.065,
+  "abs_err_lod1_median_m": 0.457
+ },
+ "hip": {
+  "buildings": 2529,
+  "rmse_lod2_median_m": 0.427,
+  "rmse_lod1_median_m": 0.991,
+  "abs_err_lod2_median_m": 0.069,
+  "abs_err_lod1_median_m": 0.63
+ },
+ "shed": {
+  "buildings": 34,
+  "rmse_lod2_median_m": 0.66,
+  "rmse_lod1_median_m": 0.969,
+  "abs_err_lod2_median_m": 0.072,
+  "abs_err_lod1_median_m": 0.419
+ },
+ "unknown": {
+  "buildings": 104,
+  "rmse_lod2_median_m": 3.0,
+  "rmse_lod1_median_m": 3.0,
+  "abs_err_lod2_median_m": 3.0,
+  "abs_err_lod1_median_m": 3.0
+ }
+}

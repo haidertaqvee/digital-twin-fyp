@@ -1,0 +1,30 @@
+{
+ "pixel": {
+  "iou": 0.7996,
+  "f1": 0.8886,
+  "precision": 0.8836,
+  "recall": 0.8938
+ },
+ "object_precision": 0.7007,
+ "by_size": {
+  "small <200 m2": {
+   "buildings": 2131,
+   "found": 0.549
+  },
+  "medium 200-1k m2": {
+   "buildings": 3630,
+   "found": 0.884
+  },
+  "large 1k-5k m2": {
+   "buildings": 482,
+   "found": 0.8382
+  },
+  "very large >5k m2": {
+   "buildings": 72,
+   "found": 0.8472
+  }
+ },
+ "lidar_buildings": 6317,
+ "region_km2": 15.434
+}
+regA objects {'n_pred': 6517, 'n_gt': 6317, 'tp': 4843, 'precision': 0.743, 'recall': 0.767, 'f1': 0.755} | PoLiS median all 0.813
